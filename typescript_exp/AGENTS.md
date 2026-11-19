@@ -22,6 +22,8 @@
 - The skip-copy fast path may copy neighboring animated background cells, but never across visible text/link cells. Recalculate exact characters for text/style cells and restore cached text characters before writing the frame when no white-in/whiteout overlay is active.
 - Preserve the historical frame-cell stringification behavior. If the background character map returns `undefined`, the visible ASCII output should show the literal text `undefined`; do not serialize frame rows with `Array.join('')` or `?? ''` because those collapse undefined cells to empty space.
 
+- The ASCII renderer counts trailing spaces when centering text. Give table rows equal widths to keep their columns aligned, and cap the last column at its longest displayed value so blank cells do not shift the visible table.
+
 ## Local Serving And Verification
 - Design regression tests before implementation changes, then run the relevant suite and the real browser path. Unit tests alone do not verify touch scrolling, photo-layer event forwarding, rendering cadence or deployment caching. Use the project-root `.venv` for any Python commands.
 - The app is served locally at `http://localhost:3000/`. Do not assume Vite defaults to `5173`; `vite.config.ts` pins the dev server to `3000`.

@@ -184,7 +184,6 @@ function AboutPage() {
     const tableMaxWidthPercent = isWideAspect ? bioMaxWidthPercent : 94;
     const maxTableWidth = Math.max(20, Math.floor(columnCount * (tableMaxWidthPercent / 100)));
     const awardsMaxWidth = Math.max(15, Math.floor(columnCount * (tableMaxWidthPercent / 100)));
-    const presentationsAnchorOffsetX = -Math.floor(maxTableWidth / 2);
 
     const janText = [
       janArt,
@@ -322,12 +321,11 @@ function AboutPage() {
         text: presentationsBlobText,
         x: exhibitionsXPercent,
         y: 0,
-        centered: false,
+        centered: true,
         fixed: false,
         anchorTo: 'bio-middle',
         anchorPoint: 'bottomCenter',
         anchorOffsetY: exhibitionsAnchorOffsetY,
-        anchorOffsetX: presentationsAnchorOffsetX,
         maxWidthPercent: exhibitionsMaxWidthPercent,
         alignment: 'center'
       },

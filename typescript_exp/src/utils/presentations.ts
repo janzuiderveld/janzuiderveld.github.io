@@ -140,56 +140,17 @@ const clampColumnWidths = (
     return sizes;
   }
 
-  const availableForText = Math.max(3, maxWidth - separatorWidth);
-  const minYear = Math.max(4, Math.min(sizes.year, 6));
-  const flexibleBudget = Math.max(3, availableForText - minYear);
-  const totalFlexible = sizes.title + sizes.venue + sizes.location || 1;
-  const minColumnWidth = Math.max(2, Math.floor(flexibleBudget / 3));
+  const adjusted = { ...sizes, year: Math.max(4, Math.min(sizes.year, 6)) };
+  const columns = (['title', 'venue', 'location'] as const)
+    .slice().sort((a, b) => sizes[a] - sizes[b]);
+  let remaining = Math.max(columns.length, maxWidth - separatorWidth - adjusted.year);
 
-  const scaledTitle = Math.max(
-    minColumnWidth,
-    Math.floor((sizes.title / totalFlexible) * flexibleBudget)
-  );
-  const scaledVenue = Math.max(
-    minColumnWidth,
-    Math.floor((sizes.venue / totalFlexible) * flexibleBudget)
-  );
-  const scaledLocation = Math.max(
-    minColumnWidth,
-    Math.floor((sizes.location / totalFlexible) * flexibleBudget)
-  );
-
-  const adjusted = {
-    year: minYear,
-    title: scaledTitle,
-    venue: scaledVenue,
-    location: scaledLocation
-  };
-
-  const targetTotal = Math.max(1, maxWidth - separatorWidth);
-  let currentTotal = adjusted.year + adjusted.title + adjusted.venue + adjusted.location;
-
-  while (currentTotal > targetTotal) {
-    const largestKey = (['title', 'venue', 'location'] as const).reduce((maxKey, key) => {
-      return adjusted[key] >= adjusted[maxKey] ? key : maxKey;
-    }, 'title' as const);
-
-    if (adjusted[largestKey] <= minColumnWidth) {
-      break;
-    }
-
-    adjusted[largestKey] -= 1;
-    currentTotal -= 1;
-  }
-
-  while (currentTotal < targetTotal) {
-    const smallestKey = (['title', 'venue', 'location'] as const).reduce((minKey, key) => {
-      return adjusted[key] <= adjusted[minKey] ? key : minKey;
-    }, 'title' as const);
-
-    adjusted[smallestKey] += 1;
-    currentTotal += 1;
-  }
+  // Give short columns only the space they use, then share the rest among longer ones.
+  columns.forEach((column, index) => {
+    const share = Math.floor(remaining / (columns.length - index));
+    adjusted[column] = Math.min(sizes[column], share);
+    remaining -= adjusted[column];
+  });
 
   return adjusted;
 };
@@ -216,7 +177,7 @@ export const formatPresentationsTable = (
         location: Math.max(acc.location, location.length),
       };
     },
-    { year: 4, title: 10, venue: 10, location: 10 }
+    { year: 4, title: 10, venue: 10, location: 0 }
   );
 
   const sizes = clampColumnWidths(orderedSizes, maxWidth);
