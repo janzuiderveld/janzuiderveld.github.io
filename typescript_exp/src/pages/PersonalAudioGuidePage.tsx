@@ -1,3 +1,4 @@
+import calloutText from '../assets/audio-guide/public-callout.txt?raw';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import ProjectPage from '../components/ProjectPage';
@@ -16,7 +17,7 @@ const AUDIO_GUIDE_ALIGN_DEFAULT = {
 } as const;
 
 const DISPLAY_TITLE = 'PERSONAL AUDIO GUIDE';
-const SALES_REPRESENTATIVE_CALLOUT = 'Call +31 97010223622 to speak to our Sales Representative';
+const SALES_REPRESENTATIVE_CALLOUT = calloutText.trimEnd();
 const VIMEO_AUDIO_GUIDE_SRC = 'https://player.vimeo.com/video/1171945928?app_id=122963&autoplay=1&muted=0&loop=1&autopause=0&playsinline=1&title=0&byline=0&portrait=0&controls=1';
 
 function PersonalAudioGuidePage() {

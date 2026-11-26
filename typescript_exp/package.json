@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/build-readable.mjs",
     "lint": "eslint .",
     "test": "vitest run",
     "sync:presentations": "node scripts/sync-upcoming-presentations.mjs",
@@ -23,7 +23,8 @@
     "render:project-pdf-collection": "node scripts/render-project-pdf-collection.mjs",
     "safari:webkit": "node scripts/safari-webkit-check.mjs",
     "safari:real": "node scripts/safari-real-check.mjs",
-    "safari:stp": "node scripts/safari-real-check.mjs --technology-preview"
+    "safari:stp": "node scripts/safari-real-check.mjs --technology-preview",
+    "test:readable": "node --test scripts/check-readable.mjs"
   },
   "dependencies": {
     "core-js": "^3.51.0",

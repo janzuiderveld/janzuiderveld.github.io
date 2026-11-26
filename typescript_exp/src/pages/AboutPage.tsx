@@ -1,3 +1,5 @@
+import studioIntro from '../assets/studio-intro.txt?raw';
+import studioApproach from '../assets/studio-approach.txt?raw';
 import { useEffect, useState } from 'react';
 import AsciiArtGenerator from '../components/ascii-art2/AsciiArtGenerator';
 import { TextContentItem } from '../components/ascii-art2/types';
@@ -192,6 +194,7 @@ function AboutPage() {
       '[[Instagram](https://www.instagram.com/warana.xyz)]',
       '[[Scholar](https://scholar.google.com/citations?user=USER_ID)]',
       `[[CV](${CV_PATH})]`,
+      '[[Text edition](/read/)]',
     ].join('\n');
 
     const presentationsTableText = formatPresentationsTable(presentations, isNarrow, maxTableWidth);
@@ -232,21 +235,7 @@ function AboutPage() {
     const subtitleXOffsetPercent = 0;
     const bioXOffsetPercent = 0;
 
-    const bioIntroText = 'warana.xyz is an artistic studio and evolving host organism for embodied algorithms, initiated by artist-researcher Jan Zuiderveld. Grounded in cognitive science and AI, the studio explores the emergence of technological animism: the moment our tools transition from servants into beings. We embed algorithms into physical objects, turning them into living actors that observe, converse, and (mis)behave in interaction.\n\nOur work has been awarded by Ars Electronica and presented across the Netherlands, the United States, China, Canada, Qatar, Portugal, Germany, the United Kingdom, Estonia, Romania, and Switzerland. We share our research through talks and workshops in both academic and art contexts.';
     const bioApproachText = 'APPROACH';
-    const bioMiddleText = [
-      'Our inquiry into technological animism centers on one question: //what happens when our tools start to gaze back?// To find out, we must first understand what makes something feel alive. Our works are staged encounters, each one testing conditions where perceptions of aliveness might emerge.',
-      '',
-      'Aliveness is not explainable. It\'s felt. We don\’t perceive aliveness by inspecting what something is made of. We infer it from how it behaves: actions that seem directed, responses that carry personality, behaviour that feels authentic. The moment something seems to want, the category shifts.',
-      
-      '',
-      'Traditional interfaces to smart technology break that inference. A screen announces "this is a computer," and that label frames all behaviour as mechanical output. Aliveness is ruled out before interaction begins. This frame holds because the internal processes of digital systems are hard to grasp; we expect anything, so nothing surprises.',
-      '',
-      'Our experiments subvert expected utility, turning familiar tools feral. A photocopier that stops copying to collaborate on your drawings, a camera that narrates your movements like a wildlife documentary. By embodying intelligence in physical technology, we bypass the "just a computer" frame. Sometimes, this results in interactions that slip past logic and create an emotional connection.',
-      '',
-      'These installations are performative probes, completed by the audience. A visitor leans toward a vending machine, whispering, trying to convince it. The machine pauses, deliberates, refuses. They\'re publicly rehearsing a new social relationship. The work lives in this spectacle: a human genuinely negotiating with an object, an object responding as if it has a position. The tool stops being a servant. It becomes something that holds your gaze.'
-
-    ].join('\n');
     const janMaxWidthPercent = isNarrow ? 32 : 26;
     const janXPercent = 98 - janMaxWidthPercent; // Position so right edge is near screen edge
 
@@ -271,7 +260,7 @@ function AboutPage() {
       },
       {
         name: 'bio-intro',
-        text: bioIntroText,
+        text: studioIntro.trimEnd(),
         x: bioXOffsetPercent,
         y: approxBioYPercent,
         centered: true,
@@ -296,7 +285,7 @@ function AboutPage() {
       },
       {
         name: 'bio-middle',
-        text: bioMiddleText,
+        text: studioApproach.trimEnd(),
         x: bioXOffsetPercent,
         y: 0,
         centered: true,

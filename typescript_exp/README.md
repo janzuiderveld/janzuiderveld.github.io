@@ -46,3 +46,18 @@ Each build emits `site-version.json` and embeds the same build ID into the clien
 - [MDN: wheel delta units](https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaMode)
 - [Vite 6: production browser targets and API polyfills](https://v6.vite.dev/guide/build)
 - [MDN: HTTP caching](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching) and [request cache modes](https://developer.mozilla.org/en-US/docs/Web/API/Request/cache)
+
+### Text edition and agent access
+
+The production build generates a JavaScript-free edition at `/read/`, a Markdown
+copy of each page, a JSON link catalog, `/llms.txt`, `/llms-full.txt` and a
+sitemap. The ASCII site remains the primary experience. The text edition uses
+the same public project text, studio copy, and CSVs as the visual site; it is
+not a separate set of project descriptions to maintain.
+
+When adding a public work, add its readable slug and source text to the allowlist
+in `scripts/build-readable.mjs`. Keep drafts and non-public assets off that
+list. Build with `npm run build`, then serve the production output with
+`npm run preview`. Run `npm run test:readable` for generator checks.
+Crawler permissions are separate from this edition; the build preserves
+robots directives supplied in `public/robots.txt` and adds sitemap discovery.
