@@ -1,0 +1,152 @@
+{
+  "publisher": "Warana Studio",
+  "language": "en",
+  "visualHome": "https://warana.xyz/",
+  "textHome": "https://warana.xyz/read/",
+  "pages": [
+    {
+      "slug": "",
+      "title": "Warana Studio · Text edition",
+      "url": "https://warana.xyz/read/",
+      "markdown": "https://warana.xyz/read/index.md",
+      "visual": "https://warana.xyz/#/",
+      "indexable": true
+    },
+    {
+      "slug": "personal-audio-guide",
+      "title": "Personal Audio Guide",
+      "url": "https://warana.xyz/read/personal-audio-guide/",
+      "markdown": "https://warana.xyz/read/personal-audio-guide/index.md",
+      "visual": "https://warana.xyz/#/guide",
+      "indexable": true
+    },
+    {
+      "slug": "biodiesellm",
+      "title": "B10d13$3L-LLM",
+      "url": "https://warana.xyz/read/biodiesellm/",
+      "markdown": "https://warana.xyz/read/biodiesellm/index.md",
+      "visual": "https://warana.xyz/#/biodiesellm",
+      "indexable": true
+    },
+    {
+      "slug": "vending-machine-organoid",
+      "title": "Vending Machine Organoid",
+      "url": "https://warana.xyz/read/vending-machine-organoid/",
+      "markdown": "https://warana.xyz/read/vending-machine-organoid/index.md",
+      "visual": "https://warana.xyz/#/vending",
+      "indexable": true
+    },
+    {
+      "slug": "life-on",
+      "title": "Life on _",
+      "url": "https://warana.xyz/read/life-on/",
+      "markdown": "https://warana.xyz/read/life-on/index.md",
+      "visual": "https://warana.xyz/#/camera",
+      "indexable": true
+    },
+    {
+      "slug": "coffee-machine",
+      "title": "Coffee Machine",
+      "url": "https://warana.xyz/read/coffee-machine/",
+      "markdown": "https://warana.xyz/read/coffee-machine/index.md",
+      "visual": "https://warana.xyz/#/coffee",
+      "indexable": true
+    },
+    {
+      "slug": "copy-machine",
+      "title": "Copy Machine",
+      "url": "https://warana.xyz/read/copy-machine/",
+      "markdown": "https://warana.xyz/read/copy-machine/index.md",
+      "visual": "https://warana.xyz/#/copy",
+      "indexable": true
+    },
+    {
+      "slug": "microwave",
+      "title": "Microwave",
+      "url": "https://warana.xyz/read/microwave/",
+      "markdown": "https://warana.xyz/read/microwave/index.md",
+      "visual": "https://warana.xyz/#/microwave",
+      "indexable": true
+    },
+    {
+      "slug": "this-is-not-a-fish",
+      "title": "This is not a fish",
+      "url": "https://warana.xyz/read/this-is-not-a-fish/",
+      "markdown": "https://warana.xyz/read/this-is-not-a-fish/index.md",
+      "visual": "https://warana.xyz/#/fish",
+      "indexable": true
+    },
+    {
+      "slug": "conversations-beyond-the-ordinary",
+      "title": "Conversations Beyond the Ordinary",
+      "url": "https://warana.xyz/read/conversations-beyond-the-ordinary/",
+      "markdown": "https://warana.xyz/read/conversations-beyond-the-ordinary/index.md",
+      "visual": "https://warana.xyz/#/conversations-beyond-the-ordinary",
+      "indexable": true
+    },
+    {
+      "slug": "shedrick",
+      "title": "Shedrick",
+      "url": "https://warana.xyz/read/shedrick/",
+      "markdown": "https://warana.xyz/read/shedrick/index.md",
+      "visual": "https://warana.xyz/#/shedrick",
+      "indexable": true
+    },
+    {
+      "slug": "touching-distance",
+      "title": "Touching Distance",
+      "url": "https://warana.xyz/read/touching-distance/",
+      "markdown": "https://warana.xyz/read/touching-distance/index.md",
+      "visual": "https://warana.xyz/#/touching",
+      "indexable": false
+    },
+    {
+      "slug": "lasers",
+      "title": "Lasers",
+      "url": "https://warana.xyz/read/lasers/",
+      "markdown": "https://warana.xyz/read/lasers/index.md",
+      "visual": "https://warana.xyz/#/lasers",
+      "indexable": false
+    },
+    {
+      "slug": "about",
+      "title": "About Warana",
+      "url": "https://warana.xyz/read/about/",
+      "markdown": "https://warana.xyz/read/about/index.md",
+      "visual": "https://warana.xyz/#/about",
+      "indexable": true
+    },
+    {
+      "slug": "upcoming",
+      "title": "Upcoming and ongoing",
+      "url": "https://warana.xyz/read/upcoming/",
+      "markdown": "https://warana.xyz/read/upcoming/index.md",
+      "visual": "https://warana.xyz/#/up",
+      "indexable": true
+    },
+    {
+      "slug": "presentations",
+      "title": "All presentations",
+      "url": "https://warana.xyz/read/presentations/",
+      "markdown": "https://warana.xyz/read/presentations/index.md",
+      "visual": "https://warana.xyz/#/presentations",
+      "indexable": true
+    },
+    {
+      "slug": "construction",
+      "title": "Under construction",
+      "url": "https://warana.xyz/read/construction/",
+      "markdown": "https://warana.xyz/read/construction/index.md",
+      "visual": "https://warana.xyz/#/construction",
+      "indexable": false
+    },
+    {
+      "slug": "vending-demo",
+      "title": "Vending demo video",
+      "url": "https://warana.xyz/read/vending-demo/",
+      "markdown": "https://warana.xyz/read/vending-demo/index.md",
+      "visual": "https://warana.xyz/#/vending-demo",
+      "indexable": false
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# Warana Studio
+
+> Public website of Warana, the artistic research studio initiated by Jan Zuiderveld. These links mirror the official site text in formats that do not require JavaScript.
+
+For citations, use the per-page HTML URL given at the top of each Markdown page. For curatorial, commissioning or other inquiries, see About.
+
+## Studio
+
+- [Warana Studio · Text edition](<https://warana.xyz/read/index.md>)
+- [About Warana](<https://warana.xyz/read/about/index.md>)
+- [Upcoming and ongoing](<https://warana.xyz/read/upcoming/index.md>)
+- [All presentations](<https://warana.xyz/read/presentations/index.md>)
+
+## Works
+
+- [Personal Audio Guide](<https://warana.xyz/read/personal-audio-guide/index.md>)
+- [B10d13$3L-LLM](<https://warana.xyz/read/biodiesellm/index.md>)
+- [Vending Machine Organoid](<https://warana.xyz/read/vending-machine-organoid/index.md>)
+- [Life on _](<https://warana.xyz/read/life-on/index.md>)
+- [Coffee Machine](<https://warana.xyz/read/coffee-machine/index.md>)
+- [Copy Machine](<https://warana.xyz/read/copy-machine/index.md>)
+- [Microwave](<https://warana.xyz/read/microwave/index.md>)
+- [This is not a fish](<https://warana.xyz/read/this-is-not-a-fish/index.md>)
+- [Conversations Beyond the Ordinary](<https://warana.xyz/read/conversations-beyond-the-ordinary/index.md>)
+- [Shedrick](<https://warana.xyz/read/shedrick/index.md>)
+
+## Optional
+
+- [Full text](<https://warana.xyz/llms-full.txt>)
+- [JSON catalog](<https://warana.xyz/read/catalog.json>)
+- [ASCII edition](<https://warana.xyz/>)
