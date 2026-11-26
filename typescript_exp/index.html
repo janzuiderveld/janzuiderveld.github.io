@@ -6,18 +6,40 @@
     <link rel="icon" type="image/png" href="/icon_small.png" />
     <title>w̵̧̢̛͚͈̱͈̙̯̰̜̦͙͍̥͈͎̯̪͎̱̰̥͔̙̦̮͔̩̭͇̱͓̗̫̟̰̮̆̓͛̈́͐́̂̑̿̆̐̋̇̈́̋̏̉̇̆͐́̒̀͊͌̇̐̃̍̒́̀̏͋̿̏̚͘̕̕͜͝͝͝͝ä̴̛̛̫͚͇̤͖́̃͒̄̅̋̊̎͒͆̽̿̋̈́̊̀͊̈̎̎̽̒̊̔̃̀̄̉̓̄͊́̈́̄͆͌͘̕̕̚̕͘͝͝͝͠͝r̸̡̢̛̹̗͉͔̩͇̟͍̫̭̹̳̱̥̙̭̖͔͇̙͛̅̓̓͆̍̒͐͝ͅa̵̢̨̛̛̤̼̭̰͕̭̼̬͔̟̺͈̟̖̹͉͔͍̝͙̤̜̤̠̖͎̟̗̰̭̘̭̻̜͕͈̣̖̅̔̀̑̾̀̌͒͐̔́̕͜͜͜͝͝͝n̶̨̧̨̨̢̨̛̼̹̹͕̖͈̻̪̥͓̮̘͇͖̤͕̼͔͍͎͔̻͇͎͔̰͎̥͇͈̭̣̦̠̓͂͑͌̄̇͜͝à̶̗̖͚̱̜̟̺̥̤̰̣̝̳́̈́͆͌̒̔̀̓̒̏͗͒̑͝.̴̨̢̡͇̹̳̫̻̫̟̩̮̱̩͙̰̅̏̏̉̈́̉̓̇̀͝͝ͅx̵̛̰͇̠̦̝̫͉͇̰̹̤͓̳̩̹̞͚̺̫͓̭̱͙̲͇̖̳͙̲̰̤͖̯͓̆͌̀̔̾̇̃̈́͊͊͆͐͆̈̄̐͑́̀̓̍̈́͆́̒́̓́̑̃̀̋̕̚͘͘̕͜͜͠͝͝͝͠͝ý̷̧̧̛̙̤̹̭̱̟̞̣͍̫̘͚͚̼͎̥͙̭̥̤̲̥̥̦̰̮̭͖̠̪͒̐̆̿͂́̄̉͘͘͜͝͝ͅͅz̶̛̛̟̀̓̊̔̆̈́̇̀̓̓͂̒̈́̿͌̌͒͗̀͘͘͘͝</title>
     <meta name="description" content="Warana, the artistic research studio initiated by Jan Zuiderveld. Explore works, exhibitions, publications and the text edition." />
+    <link rel="canonical" href="https://warana.xyz/" />
     <link rel="alternate" href="/read/" type="text/html" title="Warana text edition" />
     <link rel="alternate" href="/llms.txt" type="text/plain" title="Warana agent index" />
+    <style>
+      /* The text index is a real fallback, not a second layout over the artwork. */
+      #root:empty, #root:not(:empty) + #site-text-index { display: none; }
+      #site-text-index {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 46rem;
+        margin: 0 auto;
+        padding: 2rem 1.25rem;
+        font: 1rem/1.6 system-ui, sans-serif;
+        color: #171717;
+        background: white;
+      }
+      #site-text-index h1 { font-size: 2rem; }
+      #site-text-index p, #site-text-index nav { margin: 1rem 0; }
+      #site-text-index ul { padding-inline-start: 1.5rem; }
+      #site-text-index a { color: #234ea3; text-decoration: underline; }
+      /* Normal JS startup keeps the existing intro. On a failed load, show the fallback. */
+      @media (scripting: enabled) {
+        #root:empty + #site-text-index { animation: warana-show-text 0s 2s backwards; }
+        @keyframes warana-show-text { from { visibility: hidden; } to { visibility: visible; } }
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>
-      <main>
-        <h1>Warana Studio</h1>
-        <p>The artistic research studio initiated by Jan Zuiderveld. The ASCII edition uses JavaScript.</p>
-        <p><a href="/read/">Browse the text edition</a> · <a href="/read/about/">About Warana</a> · <a href="/llms.txt">Agent index</a></p>
-      </main>
-    </noscript>
+    <main id="site-text-index">
+      <h1>Warana Studio</h1>
+      <!-- WARANA_PUBLIC_WORK_LINKS -->
+      <p>The ASCII edition uses JavaScript. <a href="/read/">Browse the text edition</a>.</p>
+    </main>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

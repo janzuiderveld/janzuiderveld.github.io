@@ -109,6 +109,10 @@ const html = page => `<!doctype html>
 <title>${xml(page.slug ? page.title + ' | ' + siteTitle : page.title)}</title>
 <meta name="description" content="${xml(page.title + ' — readable edition of Warana Studio’s public website.')}">
 <link rel="canonical" href="${page.url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${siteTitle}">
+<meta property="og:title" content="${xml(page.title)}">
+<meta property="og:url" content="${page.url}">
 <link rel="alternate" type="text/markdown" href="index.md" title="Markdown">
 ${page.indexable ? '' : '<meta name="robots" content="noindex,follow">'}
 <style>${styles}</style>
@@ -181,6 +185,24 @@ export async function buildReadable(out) {
     await put(out, route(page.slug).slice(1) + 'index.html', html(page));
     await put(out, route(page.slug).slice(1) + 'index.md', markdown(page));
   }
+  // Generate normal links in the initial home page for no-JS readers and failed app loads.
+  const home = await has(join(out, 'index.html'));
+  if (home) {
+    const marker = '<!-- WARANA_PUBLIC_WORK_LINKS -->';
+    if (!home.includes(marker)) throw new Error('The homepage is missing its text index marker');
+    const homeLinks = [
+      ...projects.filter(p => p.indexable).map(p => [p.title, route(p.slug)]),
+      ...[about, upcoming, talks].map(p => [p.title, route(p.slug)]),
+    ];
+    const content = [
+      prose(paragraphs(intro)[0]).html,
+      '<nav aria-label="Works and studio text">',
+      links(homeLinks).html,
+      '</nav>',
+    ].join('\n');
+    await put(out, 'index.html', home.replace(marker, () => content));
+  }
+
   const listed = pages.filter(p => p.indexable);
   await put(out, 'read/catalog.json', JSON.stringify({
     publisher: siteTitle, language: 'en', visualHome: origin + '/', textHome: index.url,

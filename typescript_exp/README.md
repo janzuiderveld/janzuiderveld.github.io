@@ -61,3 +61,10 @@ list. Build with `npm run build`, then serve the production output with
 `npm run preview`. Run `npm run test:readable` for generator checks.
 Crawler permissions are separate from this edition; the build preserves
 robots directives supplied in `public/robots.txt` and adds sitemap discovery.
+
+The generated homepage contains a normal HTML index of works, so readers can
+find the text pages without running the app or looking up `llms.txt`. That
+index is a fallback when the ASCII app cannot load; the default visual layout
+and legacy hash links are unchanged. Use the stable `/read/…/` URLs for
+sharing and citations. They carry canonical and social preview URLs and link
+back to the corresponding visual experience.
