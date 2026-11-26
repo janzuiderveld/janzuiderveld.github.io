@@ -6,19 +6,58 @@
     <link rel="icon" type="image/png" href="/assets/icon_small-DmqzwbVR.png" />
     <title>w̵̧̢̛͚͈̱͈̙̯̰̜̦͙͍̥͈͎̯̪͎̱̰̥͔̙̦̮͔̩̭͇̱͓̗̫̟̰̮̆̓͛̈́͐́̂̑̿̆̐̋̇̈́̋̏̉̇̆͐́̒̀͊͌̇̐̃̍̒́̀̏͋̿̏̚͘̕̕͜͝͝͝͝ä̴̛̛̫͚͇̤͖́̃͒̄̅̋̊̎͒͆̽̿̋̈́̊̀͊̈̎̎̽̒̊̔̃̀̄̉̓̄͊́̈́̄͆͌͘̕̕̚̕͘͝͝͝͠͝r̸̡̢̛̹̗͉͔̩͇̟͍̫̭̹̳̱̥̙̭̖͔͇̙͛̅̓̓͆̍̒͐͝ͅa̵̢̨̛̛̤̼̭̰͕̭̼̬͔̟̺͈̟̖̹͉͔͍̝͙̤̜̤̠̖͎̟̗̰̭̘̭̻̜͕͈̣̖̅̔̀̑̾̀̌͒͐̔́̕͜͜͜͝͝͝n̶̨̧̨̨̢̨̛̼̹̹͕̖͈̻̪̥͓̮̘͇͖̤͕̼͔͍͎͔̻͇͎͔̰͎̥͇͈̭̣̦̠̓͂͑͌̄̇͜͝à̶̗̖͚̱̜̟̺̥̤̰̣̝̳́̈́͆͌̒̔̀̓̒̏͗͒̑͝.̴̨̢̡͇̹̳̫̻̫̟̩̮̱̩͙̰̅̏̏̉̈́̉̓̇̀͝͝ͅx̵̛̰͇̠̦̝̫͉͇̰̹̤͓̳̩̹̞͚̺̫͓̭̱͙̲͇̖̳͙̲̰̤͖̯͓̆͌̀̔̾̇̃̈́͊͊͆͐͆̈̄̐͑́̀̓̍̈́͆́̒́̓́̑̃̀̋̕̚͘͘̕͜͜͠͝͝͝͠͝ý̷̧̧̛̙̤̹̭̱̟̞̣͍̫̘͚͚̼͎̥͙̭̥̤̲̥̥̦̰̮̭͖̠̪͒̐̆̿͂́̄̉͘͘͜͝͝ͅͅz̶̛̛̟̀̓̊̔̆̈́̇̀̓̓͂̒̈́̿͌̌͒͗̀͘͘͘͝</title>
     <meta name="description" content="Warana, the artistic research studio initiated by Jan Zuiderveld. Explore works, exhibitions, publications and the text edition." />
+    <link rel="canonical" href="https://warana.xyz/" />
     <link rel="alternate" href="/read/" type="text/html" title="Warana text edition" />
     <link rel="alternate" href="/llms.txt" type="text/plain" title="Warana agent index" />
-    <script type="module" crossorigin src="/assets/index-BmuYsb19.js"></script>
+    <style>
+      /* The text index is a real fallback, not a second layout over the artwork. */
+      #root:empty, #root:not(:empty) + #site-text-index { display: none; }
+      #site-text-index {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 46rem;
+        margin: 0 auto;
+        padding: 2rem 1.25rem;
+        font: 1rem/1.6 system-ui, sans-serif;
+        color: #171717;
+        background: white;
+      }
+      #site-text-index h1 { font-size: 2rem; }
+      #site-text-index p, #site-text-index nav { margin: 1rem 0; }
+      #site-text-index ul { padding-inline-start: 1.5rem; }
+      #site-text-index a { color: #234ea3; text-decoration: underline; }
+      /* Normal JS startup keeps the existing intro. On a failed load, show the fallback. */
+      @media (scripting: enabled) {
+        #root:empty + #site-text-index { animation: warana-show-text 0s 2s backwards; }
+        @keyframes warana-show-text { from { visibility: hidden; } to { visibility: visible; } }
+      }
+    </style>
+    <script type="module" crossorigin src="/assets/index-DcArKpcW.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-BA7hdwzO.css">
   </head>
   <body>
     <div id="root"></div>
-    <noscript>
-      <main>
-        <h1>Warana Studio</h1>
-        <p>The artistic research studio initiated by Jan Zuiderveld. The ASCII edition uses JavaScript.</p>
-        <p><a href="/read/">Browse the text edition</a> · <a href="/read/about/">About Warana</a> · <a href="/llms.txt">Agent index</a></p>
-      </main>
-    </noscript>
+    <main id="site-text-index">
+      <h1>Warana Studio</h1>
+      <p>warana.xyz is an artistic studio and evolving host organism for embodied algorithms, initiated by artist-researcher Jan Zuiderveld. Grounded in cognitive science and AI, the studio explores the emergence of technological animism: the moment our tools transition from servants into beings. We embed algorithms into physical objects, turning them into living actors that observe, converse, and (mis)behave in interaction.</p>
+<nav aria-label="Works and studio text">
+<ul>
+<li><a href="/read/personal-audio-guide/">Personal Audio Guide</a></li>
+<li><a href="/read/biodiesellm/">B10d13$3L-LLM</a></li>
+<li><a href="/read/vending-machine-organoid/">Vending Machine Organoid</a></li>
+<li><a href="/read/life-on/">Life on _</a></li>
+<li><a href="/read/coffee-machine/">Coffee Machine</a></li>
+<li><a href="/read/copy-machine/">Copy Machine</a></li>
+<li><a href="/read/microwave/">Microwave</a></li>
+<li><a href="/read/this-is-not-a-fish/">This is not a fish</a></li>
+<li><a href="/read/conversations-beyond-the-ordinary/">Conversations Beyond the Ordinary</a></li>
+<li><a href="/read/shedrick/">Shedrick</a></li>
+<li><a href="/read/about/">About Warana</a></li>
+<li><a href="/read/upcoming/">Upcoming and ongoing</a></li>
+<li><a href="/read/presentations/">All presentations</a></li>
+</ul>
+</nav>
+      <p>The ASCII edition uses JavaScript. <a href="/read/">Browse the text edition</a>.</p>
+    </main>
   </body>
 </html>
