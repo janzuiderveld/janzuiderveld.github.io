@@ -194,7 +194,6 @@ function AboutPage() {
       '[[Instagram](https://www.instagram.com/warana.xyz)]',
       '[[Scholar](https://scholar.google.com/citations?user=USER_ID)]',
       `[[CV](${CV_PATH})]`,
-      '[[Text edition](/read/)]',
     ].join('\n');
 
     const presentationsTableText = formatPresentationsTable(presentations, isNarrow, maxTableWidth);
