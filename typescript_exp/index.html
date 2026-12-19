@@ -5,9 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" type="image/png" href="/icon_small.png" />
     <title>w̵̧̢̛͚͈̱͈̙̯̰̜̦͙͍̥͈͎̯̪͎̱̰̥͔̙̦̮͔̩̭͇̱͓̗̫̟̰̮̆̓͛̈́͐́̂̑̿̆̐̋̇̈́̋̏̉̇̆͐́̒̀͊͌̇̐̃̍̒́̀̏͋̿̏̚͘̕̕͜͝͝͝͝ä̴̛̛̫͚͇̤͖́̃͒̄̅̋̊̎͒͆̽̿̋̈́̊̀͊̈̎̎̽̒̊̔̃̀̄̉̓̄͊́̈́̄͆͌͘̕̕̚̕͘͝͝͝͠͝r̸̡̢̛̹̗͉͔̩͇̟͍̫̭̹̳̱̥̙̭̖͔͇̙͛̅̓̓͆̍̒͐͝ͅa̵̢̨̛̛̤̼̭̰͕̭̼̬͔̟̺͈̟̖̹͉͔͍̝͙̤̜̤̠̖͎̟̗̰̭̘̭̻̜͕͈̣̖̅̔̀̑̾̀̌͒͐̔́̕͜͜͜͝͝͝n̶̨̧̨̨̢̨̛̼̹̹͕̖͈̻̪̥͓̮̘͇͖̤͕̼͔͍͎͔̻͇͎͔̰͎̥͇͈̭̣̦̠̓͂͑͌̄̇͜͝à̶̗̖͚̱̜̟̺̥̤̰̣̝̳́̈́͆͌̒̔̀̓̒̏͗͒̑͝.̴̨̢̡͇̹̳̫̻̫̟̩̮̱̩͙̰̅̏̏̉̈́̉̓̇̀͝͝ͅx̵̛̰͇̠̦̝̫͉͇̰̹̤͓̳̩̹̞͚̺̫͓̭̱͙̲͇̖̳͙̲̰̤͖̯͓̆͌̀̔̾̇̃̈́͊͊͆͐͆̈̄̐͑́̀̓̍̈́͆́̒́̓́̑̃̀̋̕̚͘͘̕͜͜͠͝͝͝͠͝ý̷̧̧̛̙̤̹̭̱̟̞̣͍̫̘͚͚̼͎̥͙̭̥̤̲̥̥̦̰̮̭͖̠̪͒̐̆̿͂́̄̉͘͘͜͝͝ͅͅz̶̛̛̟̀̓̊̔̆̈́̇̀̓̓͂̒̈́̿͌̌͒͗̀͘͘͘͝</title>
-    <meta name="description" content="Warana, the artistic research studio initiated by Jan Zuiderveld. Explore works, exhibitions, publications and the text edition." />
+    <meta name="description" content="Interactive installations by Jan Zuiderveld. A vending machine can refuse you coffee, a camera narrates your visit and a photocopier draws with you." />
+    <link rel="author" href="/read/about/" />
     <link rel="canonical" href="https://warana.xyz/" />
     <link rel="alternate" href="/read/" type="text/html" title="Warana text edition" />
+    <link rel="alternate" href="/read/index.md" type="text/markdown" title="Works and writing in Markdown" />
     <link rel="alternate" href="/llms.txt" type="text/plain" title="Warana agent index" />
     <style>
       /* The text index is a real fallback, not a second layout over the artwork. */
@@ -18,25 +20,35 @@
         max-width: 46rem;
         margin: 0 auto;
         padding: 2rem 1.25rem;
-        font: 1rem/1.6 system-ui, sans-serif;
+        font: 1rem/1.55 ui-monospace, monospace;
+        height: 100dvh;
+        overflow: auto;
         color: #171717;
         background: white;
       }
       #site-text-index h1 { font-size: 2rem; }
       #site-text-index p, #site-text-index nav { margin: 1rem 0; }
-      #site-text-index ul { padding-inline-start: 1.5rem; }
-      #site-text-index a { color: #234ea3; text-decoration: underline; }
+      #site-text-index .languages { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .88rem; }
+      #site-text-index .languages > * { white-space: nowrap; padding: .2rem 0; }
+      #site-text-index ul, #site-text-index ol { padding-inline-start: 1.5rem; }
+      #site-text-index li { padding: .25rem 0; }
+      #site-text-index h2 { margin: 2rem 0 .75rem; }
+      #site-text-index li p { margin: .2rem 0 1rem; }
+      #site-text-index li > a { font-weight: 600; }
+      #site-text-index .disclosure { font-size: .87rem; }
+      #site-text-index a { color: #3f34db; text-decoration: underline; }
       /* Normal JS startup keeps the existing intro. On a failed load, show the fallback. */
       @media (scripting: enabled) {
         #root:empty + #site-text-index { animation: warana-show-text 0s 2s backwards; }
         @keyframes warana-show-text { from { visibility: hidden; } to { visibility: visible; } }
       }
     </style>
+    <!-- WARANA_METADATA -->
   </head>
   <body>
     <div id="root"></div>
     <main id="site-text-index">
-      <h1>Warana Studio</h1>
+      <h1>Jan Zuiderveld · Warana Studio</h1>
       <!-- WARANA_PUBLIC_WORK_LINKS -->
       <p>The ASCII edition uses JavaScript. <a href="/read/">Browse the text edition</a>.</p>
     </main>

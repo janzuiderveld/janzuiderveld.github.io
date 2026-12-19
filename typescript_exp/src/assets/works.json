@@ -1,0 +1,205 @@
+{
+  "personal-audio-guide": {
+    "summary": "The museum offers you a free audio guide. An hour after you leave, your phone rings. You recognise the voice immediately. It’s yours.",
+    "detail": "Throughout the exhibition, the guide has been taking an interest in you. It has paid enough attention to put together a copy. Now the copy would like a say in what happens to it when you hang up.",
+    "medium": "Interactive sound installation, telephone, conversational AI and voice cloning",
+    "topics": [
+      "museum interpretation",
+      "surveillance",
+      "consent",
+      "synthetic voices"
+    ],
+    "description": "Jan Zuiderveld’s Personal Audio Guide turns a museum visit into a conversation about privacy and consent. The guide calls back in the visitor’s own voice.",
+    "video": "1171945928",
+    "photo": {
+      "file": "audio-guide/guide_gallery.jpg",
+      "alt": "The Personal Audio Guide sign installed in a gallery"
+    }
+  },
+  "biodiesellm": {
+    "summary": "How much machinery does it take to keep a conversation going? A small refinery, a diesel engine, a dynamo, some discarded computers and a person to ask the next question.",
+    "detail": "Language models hold a conversation. A printer records the exchange. A person reads the transcript and comes up with something else for the machines to talk about.",
+    "medium": "Performative installation with biodiesel, salvaged hardware, language models and a printer",
+    "topics": [
+      "energy use",
+      "material infrastructure of AI",
+      "human labour"
+    ],
+    "creators": [
+      "Gökay Atabek",
+      "Jan Zuiderveld",
+      "Ritsert Mans"
+    ],
+    "role": "Initiated by Gökay Atabek in collaboration with Jan Zuiderveld and Ritsert Mans",
+    "aliases": [
+      "BiodieseLLM"
+    ],
+    "description": "B10d13$3L-LLM by Gökay Atabek with Jan Zuiderveld and Ritsert Mans runs language models on homemade biodiesel, making the energy costs of AI visible.",
+    "photo": {
+      "file": "biodiesellm/pictures/biodiesellm_ars2026_overview.jpg",
+      "alt": "B10d13$3L-LLM at Ars Electronica 2026",
+      "credit": "Tom Mesic, Ars Electronica 2026 · CC BY-NC-ND 4.0"
+    }
+  },
+  "vending-machine-organoid": {
+    "summary": "The vending machine did away with the shopkeeper. Xinyi Zhang and Jan Zuiderveld have put human brain cells to work behind the counter.",
+    "detail": "Your credit depends on the activity of living neural tissue. There is a perfectly ordinary row of buttons in front of you. It takes a little while to work out when to press them.",
+    "medium": "Interactive bioart installation with a vending machine and living neural tissue",
+    "creators": [
+      "Xinyi Zhang",
+      "Jan Zuiderveld"
+    ],
+    "aliases": [
+      "Organoid Vending Machine"
+    ],
+    "topics": [
+      "biological computing",
+      "automation",
+      "labour",
+      "organoid intelligence"
+    ],
+    "description": "In Vending Machine Organoid by Xinyi Zhang and Jan Zuiderveld, an everyday purchase depends on fluctuations in the activity of living human neural tissue.",
+    "video": "1179367379",
+    "photo": {
+      "file": "vending/pictures/conflux_installation_Gaiadrr.jpg",
+      "alt": "Vending Machine Organoid at Conflux in Rotterdam",
+      "credit": "Gaia D’Arrigo, Conflux 2026"
+    }
+  },
+  "life-on": {
+    "summary": "A television camera narrates the visitors to an exhibition as if they were wildlife. The camera would like to get a little closer. Would you mind pushing it?",
+    "detail": "You take hold of the pedestal and wheel it across the gallery. You can choose whom to look at. What the narrator makes of them is out of your hands.",
+    "medium": "Performative installation, broadcast camera, computer vision and AI-generated speech",
+    "aliases": [
+      "Life on FACT"
+    ],
+    "topics": [
+      "the museum gaze",
+      "live narration",
+      "spectatorship",
+      "documentary"
+    ],
+    "description": "Jan Zuiderveld’s Life on _ turns a gallery into a live nature documentary. A mobile broadcast camera uses AI to narrate the behaviour of museum visitors.",
+    "video": "1070684213",
+    "photo": {
+      "file": "camera/pictures/Camera_void (1).png",
+      "alt": "Broadcast television camera on a mobile studio pedestal"
+    }
+  },
+  "coffee-machine": {
+    "summary": "An interactive installation in which a vending machine exercises the right to refuse service. Visitors must convince it that they deserve a coffee, performing the emotional labour traditionally expected of the person behind the counter.",
+    "detail": "The queue becomes an audience. Strangers watch one another negotiate with an algorithm, discovering how quickly they are willing to adapt their behaviour to the perceived desires of a machine.",
+    "medium": "Performative installation, coffee vending machine and conversational AI",
+    "topics": [
+      "emotional labour",
+      "automated decision-making",
+      "participatory art",
+      "humour"
+    ],
+    "year": 2023,
+    "description": "In Coffee Machine (2023) by Jan Zuiderveld, visitors have to persuade a talking vending machine to serve them. The queue becomes an audience.",
+    "video": "897392617",
+    "photo": {
+      "file": "coffee/pictures/coffee_placeholder.png",
+      "alt": "The vending machine in Coffee Machine"
+    }
+  },
+  "copy-machine": {
+    "summary": "You make a drawing. The photocopier takes a few liberties. The print comes out looking considerably more accomplished. Is it still yours?",
+    "detail": "A person at a drawing table makes a decision that’s remarkably difficult to get at in a discussion about the value of generative art. Do you take the print home?",
+    "medium": "Participatory installation with a Xerox photocopier, paper, drawing materials and generative AI",
+    "topics": [
+      "authorship",
+      "printmaking",
+      "human–computer collaboration",
+      "machine learning"
+    ],
+    "aliases": [
+      "Dream Machine"
+    ],
+    "description": "Visitors feed hand-drawn sketches into Jan Zuiderveld’s Copy Machine. A modified Xerox photocopier prints its own interpretation of each drawing.",
+    "photo": {
+      "file": "copy/pictures/copy_placeholder.png",
+      "alt": "A modified Xerox photocopier in Copy Machine"
+    },
+    "film": "copy/pictures/copy_machine_sequence_720p.mp4"
+  },
+  "microwave": {
+    "summary": "You put two objects in a microwave and close the door. They’re on a podcast. The host is delighted to have them and particularly enthusiastic about their manufacturers.",
+    "detail": "The guests may have reservations about the conditions under which they were made. It takes a very good interviewer to turn a complaint about a product into an advertisement for it.",
+    "medium": "Interactive sound installation, microwave oven and AI-generated conversation",
+    "topics": [
+      "synthetic media",
+      "consumer culture",
+      "advertising",
+      "satire"
+    ],
+    "description": "In Jan Zuiderveld’s Microwave, visitors put objects inside a kitchen appliance that interviews them for a live AI-generated podcast about consumer culture.",
+    "video": "897392617",
+    "photo": {
+      "file": "microwave/pictures/microwave_placeholder.png",
+      "alt": "The microwave oven that hosts a podcast"
+    },
+    "film": "microwave/pictures/microwave_sample.mp4"
+  },
+  "this-is-not-a-fish": {
+    "summary": "A plastic fish on the wall sings a song about something you’ve just told it. The tune is for you. The performance is for everybody else.",
+    "detail": "The fish has a remarkably good idea of what interests its audience. It asks.",
+    "medium": "Interactive installation with an animatronic singing fish, conversation and generated music",
+    "topics": [
+      "personalisation",
+      "social media",
+      "parasocial relationships",
+      "performance"
+    ],
+    "description": "Jan Zuiderveld turns a Big Mouth Billy Bass into a performer. The animatronic fish improvises songs from visitors’ stories in This is not a fish.",
+    "video": "1153081771",
+    "photo": {
+      "file": "fish/pictures/fish_placeholder.png",
+      "alt": "An animatronic singing fish mounted on a plaque"
+    }
+  },
+  "conversations-beyond-the-ordinary": {
+    "summary": "Three appliances share an office break room. You have to win over the coffee machine, share authorship with the photocopier and find a guest for the microwave’s podcast.",
+    "detail": "A drawing from the copier and a cup from the coffee machine both fit inside the microwave. There’s the first episode.",
+    "medium": "Ensemble of three interactive installations with embodied AI",
+    "topics": [
+      "everyday technology",
+      "technological animism",
+      "office rituals",
+      "participation"
+    ],
+    "description": "Jan Zuiderveld’s Conversations Beyond the Ordinary brings a talking coffee machine, a creative photocopier and a podcasting microwave into an office break room.",
+    "related": [
+      "coffee-machine",
+      "copy-machine",
+      "microwave"
+    ],
+    "award": "Honorary Mention, Interactive Art +, Prix Ars Electronica 2024",
+    "photo": {
+      "file": "conversations/pictures/conversations_placeholder.png",
+      "alt": "The three machines in Conversations Beyond the Ordinary"
+    },
+    "film": "conversations/pictures/iii_mini_docu_1080p_AdobeExpress_h264.mp4"
+  },
+  "shedrick": {
+    "summary": "You ring the doorbell. The shed wakes up and asks what you want. It would help to think of something a shed can give you without having to leave the premises.",
+    "detail": "At Waking Life in 2024, the conversation took place through a closed door. If you managed to say what you really wanted, Shedrick could let you in.",
+    "medium": "Interactive architectural installation with a talking shed, doorbell and lock",
+    "topics": [
+      "hospitality",
+      "access",
+      "conversation",
+      "intimacy"
+    ],
+    "year": 2024,
+    "additionalPresentations": [
+      { "year": "2024", "title": "Waking Life", "venue": "Waking Life", "location": "Crato (PT)" }
+    ],
+    "description": "Shedrick, a talking shed by Jan Zuiderveld at Waking Life 2024, asks visitors what they want before deciding whether to unlock the door.",
+    "photo": {
+      "file": "shedrick/pictures/shedrick_placeholder.png",
+      "alt": "Shedrick at Waking Life in Portugal"
+    }
+  }
+}

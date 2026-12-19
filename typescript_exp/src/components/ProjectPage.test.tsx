@@ -1,4 +1,4 @@
-import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, render, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import ProjectPage from './ProjectPage';
@@ -25,10 +25,12 @@ describe('ProjectPage photo entry targets', () => {
   it.each([390, 430, 820])('gives touch titles side margins and wraps Audio below Personal at %i px', async width => {
     vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() })));
     render(<MemoryRouter><ProjectPage title="Personal Audio Guide" displayTitle="PERSONAL AUDIO GUIDE"
-      titleFontName="ascii" text="Body" asciiArt="@@" photo={{src:'/photo.png',alt:'Guide'}}
+      hashPathOverride="guide" titleFontName="ascii" text="Body" asciiArt="@@" photo={{src:'/photo.png',alt:'Guide'}}
       align={{offsetX:0,offsetY:0,scaleX:1,scaleY:1}} /></MemoryRouter>);
     await waitFor(() => expect(photoModeSceneSpy).toHaveBeenCalled());
-    const title = (photoModeSceneSpy.mock.calls.at(-1)![0].textContent as TextContentItem[]).find(i=>i.name==='title')!;
+    const items = photoModeSceneSpy.mock.calls.at(-1)![0].textContent as TextContentItem[];
+    expect(items.find(item=>item.name==='back')!.text).toBe('[[<<<]](#/)');
+    const title = items.find(item=>item.name==='title')!;
     const cellWidth = width < 760 ? 5.4 : 7.8;
     const cols = Math.ceil(width / cellWidth);
     const maxWidth = Math.floor(cols * (title.maxWidthPercent ?? 100) / 100);
@@ -83,6 +85,8 @@ describe('ProjectPage photo entry targets', () => {
     });
     const lastCall = photoModeSceneSpy.mock.calls.at(-1)?.[0] as { asciiClickTargets?: string[] };
     expect(lastCall.asciiClickTargets).toEqual(['hero']);
+    const items = photoModeSceneSpy.mock.calls.at(-1)![0].textContent as TextContentItem[];
+    expect(items.find(item => item.name === 'back')!.text).toBe('[[<<<]](#/)');
   });
 
   it('forwards custom supplemental photo items and layout augmentation to the shared photo scene', async () => {

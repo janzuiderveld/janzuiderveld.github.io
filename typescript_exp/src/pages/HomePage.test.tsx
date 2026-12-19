@@ -48,6 +48,9 @@ describe('HomePage', () => {
       }>;
     };
 
+    const menu = lastCall.textContent?.find(item => item.name === 'about')?.text;
+    expect(menu).toBe('–   [ABOUT](#/about)   –');
+    expect(lastCall.textContent?.some(item => item.text?.includes('/read/'))).toBe(false);
     const workItems = (lastCall.textContent ?? []).filter(item => item.name?.startsWith('work-'));
 
     expect(workItems.slice(0, 4)).toEqual([

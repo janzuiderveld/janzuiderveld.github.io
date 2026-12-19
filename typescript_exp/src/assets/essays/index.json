@@ -1,0 +1,122 @@
+{
+  "who-serves-whom": {
+    "title": "Who Serves Whom?",
+    "subject": "The emotional labour of automation",
+    "summary": "In the time it takes a vending machine to reject one customer, it can train an entire queue.",
+    "description": "Jan Zuiderveld’s Coffee Machine turns a queue into an audience. An essay on hospitality, emotional labour and the peculiar demands of automated service.",
+    "topics": [
+      "emotional labour",
+      "hospitality",
+      "automation",
+      "refusal"
+    ]
+  },
+  "when-objects-start-wanting-things": {
+    "title": "When Objects Start Wanting Things",
+    "subject": "How objects come to feel alive",
+    "summary": "A shed acquires a private life through the addition of a doorbell.",
+    "description": "What makes an everyday object feel alive? Jan Zuiderveld’s talking shed and a coffee machine complicate the usual tests for agency and machine consciousness.",
+    "topics": [
+      "perceived aliveness",
+      "agency",
+      "machine consciousness",
+      "anthropomorphism"
+    ]
+  },
+  "the-audience-is-the-performance": {
+    "title": "The Audience Is the Performance",
+    "subject": "Participation and embarrassment",
+    "summary": "An animatronic fish performs a song about you. Everybody turns to watch your face.",
+    "description": "A singing fish, a sitcom and an involuntary audience. An essay on audience participation, embarrassment and the people just outside the frame of interactive art.",
+    "topics": [
+      "participatory art",
+      "public performance",
+      "social choreography",
+      "personalisation"
+    ]
+  },
+  "the-intimacy-of-surveillance": {
+    "title": "The Intimacy of Surveillance",
+    "subject": "Voice cloning and consent",
+    "summary": "How do you withdraw consent from someone who’s afraid to die?",
+    "description": "On surveillance, consent and synthetic voices in Jan Zuiderveld’s Personal Audio Guide and the people behind the smart home in Lauren Lee McCarthy’s SOMEONE.",
+    "topics": [
+      "surveillance",
+      "consent",
+      "algorithmic intimacy",
+      "voice cloning"
+    ]
+  },
+  "artificial-intelligence-beyond-the-screen": {
+    "title": "Artificial Intelligence Beyond the Screen",
+    "subject": "Embodied AI in a gallery",
+    "summary": "Give a camera a motor and you’ll have to teach it to avoid people. Give it a voice and it can ask for a lift.",
+    "description": "How does an AI installation move? On embodied intelligence, a broadcast camera that recruits its own crew and the hinges of a sculpture by Lygia Clark.",
+    "topics": [
+      "embodied AI",
+      "interactive sculpture",
+      "physical computing",
+      "human–robot interaction"
+    ]
+  },
+  "can-a-machine-have-a-bad-day": {
+    "title": "Can a Machine Have a Bad Day?",
+    "subject": "Empathy for machines",
+    "summary": "An appliance with a personality makes an excellent alibi for its engineer.",
+    "description": "A small maintenance problem in interactive art. How can you tell a faulty vending machine from one that has decided to take the afternoon off?",
+    "topics": [
+      "humour",
+      "empathy",
+      "human–computer interaction",
+      "maintenance"
+    ]
+  },
+  "the-museum-looks-back": {
+    "title": "The Museum Looks Back",
+    "subject": "Machine vision and museum labour",
+    "summary": "Two people are standing very still in a gallery. One is looking at a painting. The other is paid to be there.",
+    "description": "Life on FACT, Jan Zuiderveld’s live nature documentary in Liverpool, looks at museum visitors, exhibition staff and the authority of a disembodied voice.",
+    "topics": [
+      "institutional critique",
+      "computer vision",
+      "the museum gaze",
+      "documentary"
+    ]
+  },
+  "who-gets-to-be-creative": {
+    "title": "Who Gets to Be Creative?",
+    "subject": "Authorship in generative art",
+    "summary": "The collection left behind by visitors to a modified Xerox photocopier has a very strict acquisitions policy.",
+    "description": "What do discarded drawings tell us about generative art? Jan Zuiderveld’s Copy Machine and the problem of measuring creativity in large language models.",
+    "topics": [
+      "generative art",
+      "authorship",
+      "machine creativity",
+      "printmaking"
+    ]
+  },
+  "the-metabolism-of-intelligence": {
+    "title": "The Metabolism of Intelligence",
+    "subject": "Bioart and the energy cost of AI",
+    "summary": "A machine that runs on waste, a machine that runs on living tissue and a customer whose money has a metabolism.",
+    "description": "Biodiesel, discarded computers and a vending machine with living neural tissue. Two installations by Jan Zuiderveld and collaborators on the material costs of computation.",
+    "topics": [
+      "bioart",
+      "energy consumption",
+      "biological computing",
+      "human labour"
+    ]
+  },
+  "the-politics-of-convenience": {
+    "title": "The Politics of Convenience",
+    "subject": "Advertising and synthetic media",
+    "summary": "A microwave gives consumer goods a voice. Fortunately for their manufacturers, it also conducts the interview.",
+    "description": "Jan Zuiderveld’s Microwave interviews everyday objects for a podcast. An essay on convenience, consumer culture and the commercial possibilities of criticism.",
+    "topics": [
+      "consumer culture",
+      "synthetic media",
+      "advertising",
+      "platform capitalism"
+    ]
+  }
+}

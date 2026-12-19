@@ -20,14 +20,24 @@ test('all editorial routes generate equivalent HTML and source Markdown', async 
   await writeFile(join(out, 'robots.txt'), 'User-agent: GPTBot\nDisallow: /\n');
   await writeFile(join(out, 'index.html'), await readFile(new URL('../index.html', import.meta.url), 'utf8'));
   const pages = await buildReadable(out);
-  assert.equal(pages.length, 18);
+  assert.equal(pages.length, 34);
+  assert.ok((await readFile(join(out, 'docs/Jan_Thesis_MMu.pdf'))).subarray(0,5).toString()==='%PDF-');
+  assert.ok((await readFile(join(out, 'icon_small.png'))).length>0);
   const read = name => readFile(join(out, name), 'utf8');
+  const cv = await readFile(new URL('../src/assets/CV_minimal_NOV25.pdf', import.meta.url));
+  assert.deepEqual(await readFile(join(out, 'docs/jzuiderveld_CV.pdf')), cv);
+  assert.match(await read('read/about/index.html'), /href="\/docs\/jzuiderveld_CV.pdf"/);
+  const lost = await readFile(new URL('../../404.html', import.meta.url),'utf8');
+  assert.match(lost, /href="\/"/);
+  assert.doesNotMatch(lost, /href="\/read\//);
+  assert.match(lost, /name="robots" content="noindex"/);
+  assert.doesNotMatch(lost, /\/assets\/index-/);
   const index = await read('read/index.html');
   const sitemap = await read('sitemap.xml');
   const home = await read('index.html');
   const fallback = home.match(/<main id="site-text-index">([\s\S]+?)<\/main>/)?.[1];
   assert.ok(fallback?.includes('artistic studio and evolving host organism'));
-  assert.ok(fallback?.includes('<a href="/read/about/">About Warana</a>'));
+  assert.ok(fallback?.includes('<a href="/read/about/">Jan Zuiderveld</a>'));
   assert.ok(!home.includes('<noscript>'));
   assert.ok(!home.includes('WARANA_PUBLIC_WORK_LINKS'));
   assert.match(home, /href="https:\/\/warana\.xyz\/"\s*\/?>/);
@@ -37,7 +47,7 @@ test('all editorial routes generate equivalent HTML and source Markdown', async 
     const html = await read(prefix + 'index.html');
     assert.ok(html.includes(`rel="canonical" href="${url}"`));
     assert.ok(html.includes('href="index.md"'));
-    assert.ok(!html.includes('<script'));
+    assert.ok(!/<script(?! type="application\/ld\+json")/i.test(html));
     assert.ok((await read(prefix + 'index.md')).startsWith('# ' + title));
     assert.ok(markdown.endsWith(prefix + 'index.md'));
     assert.equal(sitemap.includes(url + '</loc>'), indexable);
@@ -53,4 +63,76 @@ test('all editorial routes generate equivalent HTML and source Markdown', async 
   assert.match(await read('llms-full.txt'), /November|You thanked it/);
   assert.match(await read('robots.txt'), /^User-agent: GPTBot\nDisallow: \/\n\nSitemap:/);
   assert.ok(!JSON.stringify(inventory).includes('old_text'));
+  const listed = inventory.pages.filter(p => p.indexable);
+  const articles = listed.filter(p => p.kind === 'essay');
+  const works = listed.filter(p => p.kind === 'work');
+  assert.equal(articles.length, 10);
+  assert.equal(works.length, 10);
+  assert.equal(new Set(listed.map(p => p.description)).size, listed.length);
+  const llms = await read('llms.txt');
+  const full = await read('llms-full.txt');
+  assert.ok(!full.includes('placeholder page'));
+  assert.ok(!llms.includes('Under construction'));
+  assert.equal(home.match(/<title>(.+?)<\/title>/)[1].normalize('NFD').replace(/\p{M}/gu,''),'warana.xyz');
+  assert.match(home, /property="og:title" content="Jan Zuiderveld · Warana Studio"/);
+  assert.match(home, /rel="author" href="\/read\/about\/"/);
+  assert.match(home, /rel="alternate" href="\/read\/"/);
+  assert.match(home, /rel="alternate" href="\/llms.txt"/);
+  assert.match(llms.slice(0,1200),/\/read\/essays\/index.md/);
+  assert.match(llms.slice(0,900),/\/read\/about\/index.md/);
+  assert.match(llms.slice(0,500),/technological animism in everyday life/);
+  assert.match(await read('read/presentations/index.md'), /Ai or Nay\? Artificial vs. Intelligent/);
+  assert.match(await read('read/presentations/index.md'), /Waking Life/);
+  assert.match(await read('read/upcoming/index.md'), /Conversations Beyond the Ordinary/);
+  assert.match(await read('read/shedrick/index.md'), /Crato \(PT\)/);
+  assert.match(await read('read/coffee-machine/index.md'), /The queue becomes an audience/);
+  assert.match(await read('read/coffee-machine/index.md'), /emotional labour/);
+  assert.doesNotMatch(await read('read/coffee-machine/index.md'),/An interactive AI installation/);
+  assert.match(await read('read/press/index.html'), /Art in Liverpool/);
+  assert.match(await read('read/press/index.html'), /publication_training-materials.pdf/);
+  assert.match(await read('read/about/index.html'), /behavioural psychology/);
+  assert.match(await read('read/about/index.html'), /publication_training-materials.pdf#page=41/);
+  assert.match(await read('read/upcoming/index.html'), /href="\/read\/conversations-beyond-the-ordinary\/"/);
+  assert.match(await read('read/upcoming/index.md'), /https:\/\/warana.xyz\/read\/coffee-machine\//);
+  assert.match(await read('read/essays/who-serves-whom/index.html'), /<title>Who Serves Whom\? .*?emotional labour.*Jan Zuiderveld/i);
+  assert.equal(new Set(listed.map(p=>p.url)).size,listed.length);
+  assert.ok(articles.every(p=>p.subject && llms.includes(p.subject)));
+  assert.match(await read('read/coffee-machine/index.html'), /<title>.*Coffee Machine.*Jan Zuiderveld/i);
+  const known = new Set(works.map(w=>w.slug));
+  const referenceData = JSON.parse(await readFile(new URL('../src/assets/references.json',import.meta.url)));
+  const records = Object.values(referenceData).flat();
+  assert.equal(new Set(records.map(r=>r.url)).size,records.length);
+  const sourceRows = async name => parseCsv(await readFile(new URL('../public/'+name+'.csv',import.meta.url), 'utf8'));
+  const allRows = [...await sourceRows('all_presentations'), ...await sourceRows('selected_presentations')];
+  const awardRows = await sourceRows('selected_awards');
+  for (const ref of records) {
+    for (const [source, examples] of [[ref.presentations,allRows],[ref.awards,awardRows]]) {
+      for (const row of source || []) {
+        assert.ok(examples.some(e=>e.year===row.year&&e.title===(row.sourceTitle||row.title)), 'Unknown archive row: '+row.year+' '+row.title);
+      }
+    }
+    assert.equal(new URL(ref.url).protocol,'https:');
+    assert.ok((ref.works||[]).every(k=>known.has(k)),ref.title);
+    if(ref.event) {
+      assert.ok(ref.works.length && ref.event.location && ref.event.name);
+      assert.ok(Date.parse(ref.event.startDate)<=Date.parse(ref.event.endDate),ref.title);
+    }
+  }
+  const before = await read('index.html');
+  await buildReadable(out);
+  assert.equal(await read('index.html'), before);
+  assert.equal((await read('robots.txt')).split('Sitemap:').length, 2);
+  for (const [slug,alias] of [['copy-machine','Dream Machine'], ['life-on','Life on FACT'], ['vending-machine-organoid','Organoid Vending Machine'], ['biodiesellm','BiodieseLLM']]) {
+    const work = works.find(w=>w.slug===slug);
+    const data = await read('read/'+slug+'/index.html');
+    const graph = JSON.parse(data.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
+    const art = graph.find(e=>e['@type']==='VisualArtwork');
+    assert.ok(art.alternateName.includes(alias), 'Exact title needed for ' + slug);
+    assert.ok(llms.split('\n').some(line=>line.includes(work.markdown) && line.includes(alias)),alias);
+    assert.ok((await read('read/'+slug+'/index.md')).includes('Also presented as '+alias));
+    assert.deepEqual(art.alternateName,work.aliases);
+  }
+  assert.match(await read('read/copy-machine/index.md'), /Dream Machine/);
+  assert.match(await read('read/life-on/index.md'), /Life on FACT/);
+  assert.match(await read('read/presentations/index.html'), /href="\/read\/coffee-machine\/"/);
 });

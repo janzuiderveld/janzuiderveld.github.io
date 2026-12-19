@@ -1,0 +1,17 @@
+At the end of an exhibition of [[Copy Machine]](/read/copy-machine/) I’m left with a collection of works selected by the public.
+
+These are the ones nobody wanted.
+
+Visitors sit at a communal table, make a drawing and feed it into a modified Xerox photocopier. The machine returns an elaborate interpretation of the original. Some prints leave the exhibition carefully held by their edges. Others accumulate on the floor, where they serve as examples for the next person wondering what to draw.
+
+The most influential works in the exhibition may well be the ones their authors rejected.
+
+In the 1970s, Sonia Landy Sheridan and her students explored the creative possibilities of office equipment in [[Generative Systems]](https://www.fondation-langlois.org/html/e/page.php?NumPage=2003). An image produced by one machine could become the input for another. In my installation, the shortest route between two drawings goes via the floor.
+
+I’ve also worked on the somewhat less forgiving problem of [[measuring creativity in language models]](https://aclanthology.org/2026.findings-eacl.138/). With Kumiko Nakajima and Sandro Pezzelle, I found that two procedures with no particular claim to creativity could outperform the models on a widely used test of divergent thinking. It’s surprisingly easy to come up with something unexpected if it doesn’t have to be appropriate to anything in particular.
+
+In Doha, [[the curator Jack Thomas Taylor]](https://www.stirworld.com/see-features-ai-or-nay-at-media-majlis-examines-ai-s-place-in-art-and-media) was interested in what people did with their prints. I’d be wary of measuring success by counting how many they took home.
+
+There’s a perfectly good reason to leave a successful print on the floor.
+
+You need both hands to make another one.

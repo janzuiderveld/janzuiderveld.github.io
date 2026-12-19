@@ -1,0 +1,797 @@
+{
+  "Conversations and criticism": [
+    {
+      "title": "Ars Electronica · When Machines Step Out of Line",
+      "note": "Museum educator Sonja Bailer describes the moments between confusion and laughter in front of three appliances.",
+      "url": "https://ars.electronica.art/aeblog/en/2026/11/23/cutting-edge-when-machines-step-out-of-line/",
+      "works": [
+        "conversations-beyond-the-ordinary",
+        "coffee-machine",
+        "copy-machine",
+        "microwave"
+      ]
+    },
+    {
+      "title": "SIGN · Breathing Life into the Machine",
+      "note": "Martina Denegri and Jemin Kim discuss the camera, its dependence on visitors and what happens when it sees its own thought process.",
+      "url": "https://sign2.nl/websign/publicaties/breathing-life-into-the-machine-by-martina-denegri-and-jemin-kim/",
+      "works": [
+        "life-on"
+      ]
+    },
+    {
+      "title": "Arab News · The photocopier in Doha",
+      "note": "Hams Saleh asks Jan Zuiderveld why an image on a screen became more persuasive on a sheet of paper. The article calls the installation Machine-Aided Creativity.",
+      "url": "https://www.arabnews.com/art-culture/jan-zuiderveld-blends-ai-and-creativity-in-interactive-installation-in-qatar-2589912",
+      "works": [
+        "copy-machine"
+      ]
+    },
+    {
+      "title": "STIRworld · Ai or Nay?",
+      "note": "Curator Jack Thomas Taylor asks what people in Doha do with the drawings they get back from Dream Machine.",
+      "url": "https://www.stirworld.com/see-features-ai-or-nay-at-media-majlis-examines-ai-s-place-in-art-and-media",
+      "works": [
+        "copy-machine"
+      ]
+    },
+    {
+      "title": "FACT · Interview with Milia Xin Bi",
+      "note": "The curator of Can Meeple Escape the Neurophoria? on exchanging roles with an intelligent system.",
+      "url": "https://www.fact.co.uk/news/2026/03/interview-with-curator-in-residence-milia-xin-bi",
+      "works": [
+        "life-on",
+        "coffee-machine"
+      ]
+    },
+    {
+      "title": "Arterritory · The first impulse is still human generated",
+      "note": "Anders Härm on curating Triumph of Galatea at Kumu and commissioning the wall text.",
+      "url": "https://arterritory.com/en/visual_arts/topical_qa/27845-the_first_impulse_is_still_human_generated/",
+      "works": [
+        "coffee-machine"
+      ]
+    },
+    {
+      "title": "Art in Liverpool · Can Meeple Escape the Neurophoria?",
+      "note": "A review of the group exhibition with Vytas Jankauskas and Joseph Wilk.",
+      "url": "https://www.artinliverpool.com/features/reviews/review-can-meeple-escape-the-neurophoria-at-fact/",
+      "works": [
+        "life-on",
+        "coffee-machine"
+      ]
+    },
+    {
+      "title": "Cross Pollination · Artificial Intelligence, Autonomous Objects & Algorithmic Violence",
+      "note": "A conversation with Ahnjili ZhuParris and Jan Zuiderveld.",
+      "url": "https://podcasts.apple.com/qa/podcast/ahnjili-zhuparris-jan-zuiderveld-artificial-intelligence/id1632059837?i=1000639042537",
+      "presentations": [
+        {
+          "year": "2023",
+          "title": "Interview on Current Practice"
+        }
+      ]
+    },
+    {
+      "title": "Simon Fraser University · Jan Zuiderveld",
+      "note": "A conversation about what makes an ordinary object seem alive.",
+      "url": "https://www.sfu.ca/gradstudies/life-community/people-research/profiles/fcat/2026/jan-zuiderveld.html",
+      "works": [
+        "coffee-machine"
+      ]
+    },
+    {
+      "title": "Gonzo (circus) · De Gonzoroute",
+      "note": "A Dutch preview of Conflux and a machine in which the customer’s credit can decay.",
+      "url": "https://www.gonzocircus.com/blog/conflux-festival-2026-de-gonzoroute/",
+      "works": [
+        "vending-machine-organoid"
+      ]
+    },
+    {
+      "title": "plusinsight · Conversations Beyond the Ordinary",
+      "note": "A German account of the encounter with three unruly appliances at Lentos.",
+      "url": "https://plusinsight.de/2024/09/ars-electronica-2024-conversations-beyond-the-ordinary-jan-zuiderveld-nl/",
+      "works": [
+        "conversations-beyond-the-ordinary",
+        "coffee-machine",
+        "copy-machine",
+        "microwave"
+      ]
+    },
+    {
+      "title": "ART.5|III · Mensch, Maschine und eine eigensinnige Kaffeemaschine",
+      "note": "The coffee machine alongside a humanoid robot at the Deutsches Museum Nürnberg.",
+      "url": "https://www.art5drei.de/artikel/7627-mensch-maschine-und-eine-eigensinnige-kaffeemaschine",
+      "works": [
+        "coffee-machine"
+      ]
+    },
+    {
+      "title": "Marktspiegel · Zwischen Koffein und Existenzkrise",
+      "note": "Marion Grether, director of the Zukunftsmuseum in Nuremberg, on the demands of a vending machine. In German.",
+      "url": "https://www.marktspiegel.de/nuernberg/c-freizeit-und-sport/eigensinnige-kaffeemaschine-im-zukunftsmuseum-fordert-mehr-respekt_a121383",
+      "works": [
+        "coffee-machine"
+      ]
+    },
+    {
+      "title": "Info-Lux · KIKK Festival in Namur",
+      "note": "A photographic tour of the festival with a stop at Le Delta. In French.",
+      "event": {
+        "name": "KIKK Festival",
+        "location": "Le Delta, Namur, Belgium",
+        "startDate": "2026-10-22",
+        "endDate": "2026-10-25"
+      },
+      "url": "https://www.info-lux.com/kikk-festival-namur-2026-reportage-photos/pays/belgique/wallonie/province-de-namur/namur/",
+      "works": [
+        "coffee-machine"
+      ],
+      "presentations": [
+        {
+          "year": "2026",
+          "title": "KIKK Festival 2026"
+        }
+      ]
+    },
+    {
+      "title": "Creative Tourist · The exhibition at FACT",
+      "note": "A visitor’s introduction to the works in Liverpool.",
+      "url": "https://www.creativetourist.com/event/can-meeple-escape-the-neurophoria/",
+      "works": [
+        "coffee-machine",
+        "life-on"
+      ]
+    },
+    {
+      "title": "Kronen Zeitung · At the Lentos Kunstmuseum",
+      "note": "A brief encounter with Coffee Machine at the Prix Ars Electronica exhibition. In German.",
+      "url": "https://www.krone.at/3512803",
+      "works": [
+        "coffee-machine"
+      ]
+    },
+    {
+      "title": "Glamcult · BODEGA is here",
+      "note": "Grace Powell talks to the organisers of a club night in Amsterdam with a photocopier on the bill.",
+      "url": "https://www.glamcult.com/articles/bodega-is-here/",
+      "works": [
+        "copy-machine"
+      ]
+    }
+  ],
+  "Exhibitions and commissions": [
+    {
+      "title": "FACT · Life on FACT",
+      "note": "The Liverpool edition of Life on _, produced with support from SIGN.",
+      "featured": true,
+      "url": "https://www.fact.co.uk/artwork/life-on-fact",
+      "works": [
+        "life-on"
+      ]
+    },
+    {
+      "title": "SIGN · Respirare",
+      "note": "The television camera in Groningen with works by Abel Kamps and Finn Stevenhagen.",
+      "event": {
+        "name": "Respirare",
+        "location": "SIGN, Groningen, Netherlands",
+        "startDate": "2024-10-20",
+        "endDate": "2024-11-17"
+      },
+      "url": "https://sign2.nl/events/respirare-20-10-17-11-2-24/",
+      "works": [
+        "life-on"
+      ],
+      "presentations": [
+        {
+          "year": "2024",
+          "title": "Respirare"
+        }
+      ]
+    },
+    {
+      "title": "SIGN · Camera + Cartesiaans Theater (PDF)",
+      "note": "The camera and the exhibition’s computer-generated opening address. In Dutch, page 24.",
+      "url": "https://sign2.nl/websign/wp-content/uploads/Jaarverslag-2024-Sign.pdf#page=24",
+      "works": [
+        "life-on"
+      ]
+    },
+    {
+      "title": "FACT · Coffee Machine",
+      "note": "The museum’s record of the 2023 installation and its production with support from iii.",
+      "featured": true,
+      "url": "https://www.fact.co.uk/artwork/coffee-machine-2023",
+      "works": [
+        "coffee-machine"
+      ]
+    },
+    {
+      "title": "FACT · Can Meeple Escape the Neurophoria?",
+      "note": "Life on FACT and Coffee Machine in the same exhibition, Liverpool, 2026.",
+      "event": {
+        "name": "Can Meeple Escape the Neurophoria?",
+        "location": "FACT, Liverpool, UK",
+        "startDate": "2026-02-06",
+        "endDate": "2026-04-26"
+      },
+      "url": "https://www.fact.co.uk/event/can-meeple-escape-the-neurophoria",
+      "works": [
+        "life-on",
+        "coffee-machine"
+      ],
+      "presentations": [
+        {
+          "year": "2026",
+          "title": "Can Meeple Escape the Neurophoria?",
+          "sourceTitle": "Can Meeple Escape the Neurophia?"
+        }
+      ]
+    },
+    {
+      "title": "FACT · Exhibition guide (PDF)",
+      "note": "The Liverpool gallery texts on Coffee Machine and Life on FACT. See pages 6 and 7.",
+      "url": "https://cdn.fact.co.uk/uploads/documents/Can-Meeple-Escape-the-Neurophoria-Gallery-Guide.pdf?v=1777027930#page=6",
+      "works": [
+        "coffee-machine",
+        "life-on"
+      ],
+      "presentations": [
+        {
+          "year": "2026",
+          "title": "FACT's Spring 2026 exhibition programme"
+        }
+      ]
+    },
+    {
+      "title": "Prix Ars Electronica · Interactive Art +",
+      "note": "The archive entry for Conversations Beyond the Ordinary, awarded an Honorary Mention in 2024.",
+      "url": "https://archive.aec.at/prix/290645/",
+      "works": [
+        "conversations-beyond-the-ordinary",
+        "coffee-machine",
+        "copy-machine",
+        "microwave"
+      ],
+      "awards": [
+        {
+          "year": "2024",
+          "title": "Prix Ars Electronica Exhibition"
+        }
+      ]
+    },
+    {
+      "title": "Prix Ars Electronica · Jury statements, 2024",
+      "note": "The jury on the appeal of anthropomorphic appliances. See Interactive Art +.",
+      "url": "https://ars.electronica.art/prix/en/jurystatements/statements2024/",
+      "works": [
+        "conversations-beyond-the-ordinary"
+      ]
+    },
+    {
+      "title": "Prix Ars Electronica · Festival catalogue (PDF)",
+      "note": "The illustrated entry for Conversations Beyond the Ordinary, printed page 76.",
+      "url": "https://ars.electronica.art/hope/files/2024/08/prix2024.pdf#page=77",
+      "works": [
+        "conversations-beyond-the-ordinary",
+        "coffee-machine",
+        "copy-machine",
+        "microwave"
+      ]
+    },
+    {
+      "title": "Ars Electronica · Conversations Beyond the Ordinary",
+      "note": "The break room at the 2024 festival in Linz.",
+      "event": {
+        "name": "Prix Ars Electronica Exhibition",
+        "location": "Lentos Kunstmuseum, Linz, Austria",
+        "startDate": "2024-09-04",
+        "endDate": "2024-09-08"
+      },
+      "url": "https://ars.electronica.art/hope/en/conversations-beyond-the-ordinary/",
+      "works": [
+        "conversations-beyond-the-ordinary",
+        "coffee-machine",
+        "copy-machine",
+        "microwave"
+      ],
+      "presentations": [
+        {
+          "year": "2024",
+          "title": "Prix Ars Electronica Exhibition"
+        }
+      ]
+    },
+    {
+      "title": "Lentos Kunstmuseum · Prix Ars Electronica Exhibition (PDF)",
+      "note": "The three appliances and the break room at the museum in Linz. Page 13.",
+      "url": "https://www.lentos.at/assets/media/Pressetext-EN-Prix-Ars-Electronica-Ausstellung_2024-09-02-103957_fkej.pdf#page=13",
+      "works": [
+        "conversations-beyond-the-ordinary",
+        "coffee-machine",
+        "copy-machine",
+        "microwave"
+      ]
+    },
+    {
+      "title": "iii · Conversations Beyond the Ordinary (film)",
+      "note": "A short documentary about Coffee Machine, Copy Machine and Microwave, published by Jan Zuiderveld.",
+      "url": "https://www.youtube.com/watch?v=D5lX7_8Jlz0",
+      "works": [
+        "conversations-beyond-the-ordinary",
+        "coffee-machine",
+        "copy-machine",
+        "microwave"
+      ]
+    },
+    {
+      "title": "Ars Electronica Center · Hello Worlds!",
+      "note": "The three machines in the museum’s Hello Worlds, Hello You section.",
+      "url": "https://ars.electronica.art/center/en/conversations-beyond-the-ordinary/",
+      "works": [
+        "conversations-beyond-the-ordinary",
+        "coffee-machine",
+        "copy-machine",
+        "microwave"
+      ],
+      "presentations": [
+        {
+          "year": "2026",
+          "title": "Hello Worlds!",
+          "work": "Conversations Beyond the Ordinary"
+        }
+      ]
+    },
+    {
+      "title": "Ars Electronica · B10d13$3L-LLM",
+      "note": "The installation initiated by Gökay Atabek with Jan Zuiderveld and Ritsert Mans.",
+      "featured": true,
+      "url": "https://ars.electronica.art/negotiatinghumanity/en/view/b10d133l-llm-37a38ddb450c81dba99fd76d813af131/",
+      "works": [
+        "biodiesellm"
+      ]
+    },
+    {
+      "title": "Ars Electronica · B10d13$3L-LLM in performance",
+      "note": "The live performance at the 2026 festival in Linz.",
+      "event": {
+        "name": "B10d13$3L-LLM in performance",
+        "location": "Francisco Carolinum, Park, Linz, Austria",
+        "startDate": "2026-09-09",
+        "endDate": "2026-09-13"
+      },
+      "url": "https://ars.electronica.art/negotiatinghumanity/en/view/b10d133l-llm-as-a-performative-installation-39f38ddb450c813194bfccfae0cc78c5/",
+      "works": [
+        "biodiesellm"
+      ]
+    },
+    {
+      "title": "Creative Industries Fund NL · Grounding the Cloud",
+      "note": "An early scenario for B10d13$3L-LLM in which the last available source of energy is the local snack bar.",
+      "url": "https://www.stimuleringsfonds.nl/en/grants-issued/b10di3-ellm-biodiesellm",
+      "works": [
+        "biodiesellm"
+      ]
+    },
+    {
+      "title": "V2_ Lab for the Unstable Media · Organoid Vending Machine",
+      "note": "The co-producer’s account of the collaboration with Xinyi Zhang.",
+      "featured": true,
+      "url": "https://v2.nl/works/organoid-vending-machine/",
+      "works": [
+        "vending-machine-organoid"
+      ]
+    },
+    {
+      "title": "Xinyi Zhang · Organoid Vending Machine",
+      "note": "The artist’s account of the short life of a unit of credit.",
+      "url": "https://www.artofxinyi.com/organoid-vending-machine",
+      "works": [
+        "vending-machine-organoid"
+      ]
+    },
+    {
+      "title": "KeileCollectief · Conflux Festival",
+      "note": "The exhibition of Vending Machine Organoid in the Keilezaal, Rotterdam, with Xinyi Zhang.",
+      "event": {
+        "name": "Conflux Festival · Talent Exhibition",
+        "location": "Keilepand, Rotterdam, Netherlands",
+        "startDate": "2026-09-26",
+        "endDate": "2026-09-27"
+      },
+      "url": "https://www.keilecollectief.nl/evenementen/conflux-festival",
+      "works": [
+        "vending-machine-organoid"
+      ],
+      "presentations": [
+        {
+          "year": "2026",
+          "title": "Conflux Festival 2026",
+          "work": "Vending Machine Organoid"
+        }
+      ]
+    },
+    {
+      "title": "Northwestern University in Qatar · Ai or Nay? Artificial vs. Intelligent",
+      "note": "The Media Majlis Museum lists the photocopier under its earlier name, Dream Machine.",
+      "event": {
+        "name": "Ai or Nay? Artificial vs. Intelligent",
+        "location": "Media Majlis Museum, Northwestern University in Qatar, Doha, Qatar",
+        "startDate": "2025-01-15",
+        "endDate": "2025-05-15"
+      },
+      "url": "https://www.qatar.northwestern.edu/news/articles/2025/1-mm-ai-or-nay.html",
+      "works": [
+        "copy-machine"
+      ],
+      "presentations": [
+        {
+          "year": "2025",
+          "title": "Ai or Nay? Artificial vs. Intelligent",
+          "sourceTitle": "Artificial vs. Intelligence"
+        }
+      ]
+    },
+    {
+      "title": "Royal Academy of Art, The Hague · Dream Machine",
+      "note": "The 2023 graduation catalogue describes the drawing table and points visitors towards a second machine.",
+      "url": "https://graduation.kabk.nl/2023/jan-zuiderveld",
+      "works": [
+        "copy-machine",
+        "coffee-machine"
+      ],
+      "presentations": [
+        {
+          "year": "2023",
+          "title": "Graduation Show"
+        }
+      ]
+    },
+    {
+      "title": "Deutsches Museum Nürnberg · Eigensinnige Kaffeemaschine",
+      "note": "A vending machine with a will of its own in the Zukunftsmuseum. In German.",
+      "event": {
+        "name": "Eigensinnige Kaffeemaschine",
+        "location": "Deutsches Museum Nürnberg, Germany",
+        "startDate": "2025-04-29",
+        "endDate": "2025-06-29"
+      },
+      "url": "https://www.deutsches-museum.de/nuernberg/aktuell/eigensinnige-ki-kaffeemaschine",
+      "works": [
+        "coffee-machine"
+      ],
+      "presentations": [
+        {
+          "year": "2025",
+          "title": "New Food"
+        }
+      ]
+    },
+    {
+      "title": "Kumu Art Museum · Triumph of Galatea",
+      "note": "The artists and curatorial premise of the exhibition on art in the age of artificial intelligence in Tallinn.",
+      "event": {
+        "name": "Triumph of Galatea. Art in the Age of Artificial Intelligence",
+        "location": "Kumu Art Museum, Tallinn, Estonia",
+        "startDate": "2026-02-13",
+        "endDate": "2026-08-09"
+      },
+      "url": "https://kunstimuuseum.ekm.ee/en/syndmus/triumph-of-galatea-art-in-the-age-of-artificial-intelligence/",
+      "works": [
+        "coffee-machine"
+      ],
+      "presentations": [
+        {
+          "year": "2026",
+          "title": "Triumph of Galatea. Art in the Age of AI"
+        }
+      ]
+    },
+    {
+      "title": "De Brakke Grond · Beyond the Black Box",
+      "note": "An encounter with a coffee machine in Amsterdam.",
+      "url": "https://brakkegrond.nl/agenda/614/jan-zuiderveld",
+      "works": [
+        "coffee-machine"
+      ],
+      "presentations": [
+        {
+          "year": "2024",
+          "title": "Beyond the Black Box"
+        }
+      ]
+    },
+    {
+      "title": "Arti et Amicitiae · Big DaDa",
+      "note": "A camera, an exhibition and a discussion about art, science and hacking. In Dutch.",
+      "url": "https://arti.nl/agenda/31-10-2025/big-dada",
+      "works": [
+        "life-on"
+      ],
+      "presentations": [
+        {
+          "year": "2025",
+          "title": "Big Dada",
+          "work": "Life on _"
+        }
+      ]
+    },
+    {
+      "title": "iii · Coffee Machine",
+      "note": "The project at the Instrument Inventors Initiative in The Hague.",
+      "url": "https://instrumentinventors.org/project/coffee-machine/",
+      "works": [
+        "coffee-machine"
+      ]
+    },
+    {
+      "title": "iii · Residency report (PDF)",
+      "note": "The development of Microwave alongside the coffee machine and photocopier. Printed page 37.",
+      "url": "https://instrumentinventors.org/wp-content/uploads/2025/02/iii-annual-report_241209_resized_with_tables.pdf#page=39",
+      "works": [
+        "coffee-machine",
+        "copy-machine",
+        "microwave"
+      ],
+      "presentations": [
+        {
+          "year": "2023",
+          "title": "Residency at iii"
+        },
+        {
+          "year": "2023",
+          "title": "Flipchart"
+        }
+      ]
+    },
+    {
+      "title": "PublicSpaces · Coffee Machine",
+      "note": "The installation at a conference about the public internet.",
+      "url": "https://conference.publicspaces.net/en/session/coffee-machine",
+      "works": [
+        "coffee-machine"
+      ],
+      "presentations": [
+        {
+          "year": "2024",
+          "title": "PublicSpaces"
+        }
+      ]
+    },
+    {
+      "title": "PublicSpaces · Dream Machine",
+      "note": "A hacked photocopier in the 2023 art programme at Pakhuis de Zwijger, Amsterdam.",
+      "url": "https://conference.publicspaces.net/en/session/art-fair-2",
+      "works": [
+        "copy-machine"
+      ],
+      "presentations": [
+        {
+          "year": "2023",
+          "title": "PublicSpaces"
+        }
+      ]
+    },
+    {
+      "title": "Amsterdams Fonds voor de Kunst · BODEGA",
+      "note": "Dream Machine at ISO Amsterdam on 17 December 2022. In Dutch.",
+      "url": "https://www.amsterdamsfondsvoordekunst.nl/over-afk/meer-informatie-over-het-fonds/kalender/bodega/",
+      "works": [
+        "copy-machine"
+      ],
+      "presentations": [
+        {
+          "year": "2022",
+          "title": "BODEGA"
+        }
+      ]
+    },
+    {
+      "title": "38C3 · Coffee Machine",
+      "note": "The vending machine at Chaos Communication Congress in Hamburg. In German.",
+      "url": "https://events.ccc.de/congress/2024/hub/de/project/coffee-machine/",
+      "works": [
+        "coffee-machine"
+      ],
+      "presentations": [
+        {
+          "year": "2024",
+          "title": "Chaos Communication Congress"
+        }
+      ]
+    },
+    {
+      "title": "re:publica · Coffee Machine",
+      "note": "The Berlin programme entry for the installation.",
+      "url": "https://re-publica.com/en/node/10763",
+      "works": [
+        "coffee-machine"
+      ],
+      "presentations": [
+        {
+          "year": "2026",
+          "title": "re:publica",
+          "work": "Coffee Machine"
+        }
+      ]
+    },
+    {
+      "title": "Maker Faire · Coffee Machine",
+      "note": "The Delft presentation of Coffee Machine. In Dutch.",
+      "url": "https://makerfaire.com/yearbook/projects/coffeemachine-2026/",
+      "works": [
+        "coffee-machine"
+      ],
+      "presentations": [
+        {
+          "year": "2026",
+          "title": "Delft Maker Faire 2026",
+          "work": "Coffee Machine & Copy Machine"
+        }
+      ]
+    },
+    {
+      "title": "Maker Faire · Copy Machine",
+      "note": "The Delft presentation of the photocopier. In Dutch.",
+      "url": "https://makerfaire.com/yearbook/projects/copymachine-2026/",
+      "works": [
+        "copy-machine"
+      ]
+    },
+    {
+      "title": "Royal Academy of Art · iii Residency Award",
+      "note": "The 2023 selection and the jury’s motivation for the residency.",
+      "url": "https://www.kabk.nl/en/news/encouragement-opportunities-and-grants-to-graduates-of-2023",
+      "awards": [
+        {
+          "year": "2023",
+          "title": "iii Research Residency Award"
+        }
+      ]
+    },
+    {
+      "title": "Ars Electronica Festival · Hello Worlds!",
+      "note": "A return to Linz for the 2026 festival programme.",
+      "url": "https://ars.electronica.art/negotiatinghumanity/en/view/conversations-beyond-the-ordinary-3d438ddb450c8023be28fa1d5e6650db/",
+      "works": [
+        "conversations-beyond-the-ordinary"
+      ]
+    },
+    {
+      "title": "Traumburg Festival · Coffee Machine",
+      "note": "A conversation about the machine’s working conditions at the festival in Dornburg.",
+      "url": "https://www.traumburg.net/artist/jan-zuiderveld",
+      "works": [
+        "coffee-machine"
+      ],
+      "presentations": [
+        {
+          "year": "2024",
+          "title": "Traumburg Festival"
+        }
+      ]
+    },
+    {
+      "title": "Oyfo · AI-Catcher (PDF)",
+      "note": "The museum in Hengelo on an exhibition bringing together Tom White, Telemagic and Jan Zuiderveld. In Dutch, printed pages 22 and 23.",
+      "url": "https://www.oyfo.nl/download/92c22ea7201dcdb66c7fb20ead89dc6d42041.pdf#page=12",
+      "works": [
+        "coffee-machine"
+      ],
+      "presentations": [
+        {
+          "year": "2023",
+          "title": "AI-Catcher"
+        }
+      ]
+    }
+  ],
+  "Research, talks and workshops": [
+    {
+      "title": "ACL Anthology · Beyond Divergent Creativity",
+      "note": "Kumiko Nakajima, Jan Zuiderveld and Sandro Pezzelle on how to evaluate creativity in language models. Findings of EACL, 2026.",
+      "url": "https://aclanthology.org/2026.findings-eacl.138/",
+      "presentations": [
+        {
+          "year": "2026",
+          "title": "19th Conference of the European Chapter of the Association for Computational Linguistics"
+        }
+      ]
+    },
+    {
+      "title": "CINETic · Perceiving Aliveness in Embodied AI",
+      "note": "A keynote on the possibilities of an artwork as an experiment in perception. Bucharest, 2025.",
+      "url": "https://cinetic.arts.ro/en/evenimente/perceiving-aliveness-in-embodied-ai-keynote/",
+      "presentations": [
+        {
+          "year": "2025",
+          "title": "Keynote \"Perceiving Aliveness in Embodied AI\""
+        },
+        {
+          "year": "2025",
+          "title": "AI in art Practices and Research Conference"
+        }
+      ]
+    },
+    {
+      "title": "CINETic · Creating Presence in Embodied AI",
+      "note": "A practical workshop on giving an object a presence. Bucharest, 2025.",
+      "url": "https://cinetic.arts.ro/en/evenimente/perceiving-aliveness-in-embodied-ai-workshop/"
+    },
+    {
+      "title": "Ars Electronica · Artificial Physical Intelligence",
+      "note": "A workshop on bringing artificial intelligence into physical objects. Linz, 2024.",
+      "url": "https://ars.electronica.art/hope/en/events/artificial-physical-intelligence/",
+      "presentations": [
+        {
+          "year": "2024",
+          "title": "Interactive Lecture: Artificial Physical Intelligence"
+        },
+        {
+          "year": "2024",
+          "title": "Ars Electronica Workshops"
+        }
+      ]
+    },
+    {
+      "title": "European Digital Deal · Workshop materials (PDF)",
+      "note": "Jan Zuiderveld’s Artificial Physical Intelligence workshop on voices, sensors and language models. See printed pages 40 and 41.",
+      "url": "https://ars.electronica.art/eudigitaldeal/files/2025/12/publication_training-materials.pdf#page=41"
+    },
+    {
+      "title": "ShanghaiTech University · Beyond Silos 跨越界线",
+      "note": "The Future Sensing workshop at the School of Creativity and Art, 2025. In Chinese.",
+      "url": "https://www.shanghaitech.edu.cn/2025/0425/c14750a1110475/page.htm"
+    },
+    {
+      "title": "ShanghaiTech University · Future Sensing 感知未来",
+      "note": "A panel on art, science and technology, 2025. In Chinese.",
+      "url": "https://www.shanghaitech.edu.cn/2025/0507/c9a1110697/page.htm",
+      "presentations": [
+        {
+          "year": "2025",
+          "title": "Future Sensing"
+        }
+      ]
+    },
+    {
+      "title": "FACT and School of Digital Arts · Double Agents",
+      "note": "Milia Xin Bi and Jan Zuiderveld on play and performance in digital worlds, 2026.",
+      "url": "https://www.fact.co.uk/event/double-agents",
+      "presentations": [
+        {
+          "year": "2026",
+          "title": "SoDA x FACT Seminar Series"
+        }
+      ]
+    },
+    {
+      "title": "Kumu Art Museum · Galatea triumf",
+      "note": "Artist tour and panel in Tallinn with curator Anders Härm, 2026. In Estonian.",
+      "url": "https://kunstimuuseum.ekm.ee/syndmus/avaprogramm-naitusel-galatea-triumf-kunst-tehisaru-ajastul/",
+      "presentations": [
+        {
+          "year": "2026",
+          "title": "Panel Discussion - art in the age of artificial intelligence"
+        }
+      ]
+    },
+    {
+      "title": "Dutch Design Week · Over Intelligentie",
+      "note": "Jan Zuiderveld on artificial intelligence in Waag Futurelab’s programme in Eindhoven, 26 October 2023. In Dutch.",
+      "url": "https://ddw.nl/nl/programma/archief/2023/over-intelligentie",
+      "presentations": [
+        {
+          "year": "2023",
+          "title": "Waag Futurelab"
+        },
+        {
+          "year": "2023",
+          "title": "Artificial Intelligence - Beyond the Doomsday Scenarios, Back to Reality"
+        }
+      ]
+    }
+  ]
+}

@@ -24,7 +24,8 @@
     "safari:webkit": "node scripts/safari-webkit-check.mjs",
     "safari:real": "node scripts/safari-real-check.mjs",
     "safari:stp": "node scripts/safari-real-check.mjs --technology-preview",
-    "test:readable": "node --test scripts/check-readable.mjs"
+    "check:reading": "node scripts/check-reading-browser.mjs",
+    "test:readable": "node --test scripts/check-readable.mjs scripts/check-readable-dev.mjs"
   },
   "dependencies": {
     "core-js": "^3.51.0",

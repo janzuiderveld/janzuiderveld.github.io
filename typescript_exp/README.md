@@ -4,7 +4,7 @@ React/TypeScript artwork website. Source is in `src/`; Vite builds `dist/`. The 
 
 ## Development and verification
 
-Use `npm ci`, then `npm run dev` (port 3000). Routes use hashes, for example `/#/coffee` and `/#/coffee?photo=1`. Use the project-root `.venv` for any Python work.
+Use Node 22.13+ in the 22.x series or Node 24 for local tests. Run `npm ci`, then `npm run dev` (port 3000). Routes use hashes, for example `/#/coffee` and `/#/coffee?photo=1`. Use the project-root `.venv` for any Python work.
 
 Design tests before changes. Run `npm test` and `npm run build`. On Node 25, supply an explicit local-storage file as described in AGENTS.md. For production browser checks, run `npm run preview -- --port 8000 --strictPort` and install the test engines once with `npx playwright install chromium firefox webkit`.
 
@@ -28,6 +28,8 @@ The fixed ASCII canvas uses virtual scrolling, so the browser cannot supply nati
 
 Wheel events already contain trackpad/OS inertia. Normalize their pixel/line/page units, but do not add another fling to each event. The renderer maintains a fractional 60 Hz deadline with a small clock tolerance, and pauses work when hidden. Do not change fonts, glyph maps, saved alignment, image assets or grid sizes as a performance shortcut.
 
+The static generator and `npm run test:readable` also work on Node 18, the Pages build runtime. Run `npm test` locally on a supported Node version for the additional DOM, content, and navigation checks.
+
 ## Build compatibility and caching
 
 Vite targets Chrome 64, Edge 79, Firefox 67 and Safari 12 syntax. This is the compilation baseline, not a claim that those old engines or every phone have been tested. Avoid APIs missing from that baseline in startup code. Project pages load lazily; Home stays eager. The generated Vite preloader uses Promise.allSettled independently of the syntax target; main.tsx loads its core-js polyfill before the application.
@@ -49,22 +51,46 @@ Each build emits `site-version.json` and embeds the same build ID into the clien
 
 ### Text edition and agent access
 
-The production build generates a JavaScript-free edition at `/read/`, a Markdown
-copy of each page, a JSON link catalog, `/llms.txt`, `/llms-full.txt` and a
-sitemap. The ASCII site remains the primary experience. The text edition uses
-the same public project text, studio copy, and CSVs as the visual site; it is
-not a separate set of project descriptions to maintain.
+The visual site's menu and controls remain unchanged. The original Warana
+introduction and Approach lead into a separate Jan Zuiderveld section on
+About. Both versions use `src/assets/artist-bio.txt` for Jan’s biography
+and `src/assets/artist-profiles.json` for verified profile addresses.
 
-When adding a public work, add its readable slug and source text to the allowlist
-in `scripts/build-readable.mjs`. Keep drafts and non-public assets off that
-list. Build with `npm run build`, then serve the production output with
-`npm run preview`. Run `npm run test:readable` for generator checks.
-Crawler permissions are separate from this edition; the build preserves
-robots directives supplied in `public/robots.txt` and adds sitemap discovery.
+The homepage contains a plain HTML fallback, with links and summaries for
+all ten public works and ten essays. The document head points to the text
+edition, Markdown index, author profile and guide. Each `/read/…/` page has a canonical
+address, a Markdown copy and links back to the visual site. The same
+public documents are served to people and crawlers.
 
-The generated homepage contains a normal HTML index of works, so readers can
-find the text pages without running the app or looking up `llms.txt`. That
-index is a fallback when the ASCII app cannot load; the default visual layout
-and legacy hash links are unchanged. Use the stable `/read/…/` URLs for
-sharing and citations. They carry canonical and social preview URLs and link
-back to the corresponding visual experience.
+- `src/assets/work-routes.json` maps visual routes to titles, slugs and public
+  originals. `src/assets/works.json` holds short descriptions, credits, media
+  paths relative to `src/assets`, subjects and alternative titles. Add new
+  public works to the thematic index in `scripts/build-readable.mjs`.
+- `src/assets/essays/index.json` sets reading order, descriptions, summaries
+  and subjects. Store each essay beside it as `slug.txt`. Separate paragraphs
+  with blank lines. Use `[[Coffee Machine]](/read/coffee-machine/)` for a work
+  and `[[source title]](https://…)` for a reference. Work links generate the
+  reverse links. Keep the generation credit with these essays.
+- `src/assets/index-translations.json` contains the Dutch, German, French
+  and Simplified Chinese introductions. Each index has its own URL, language
+  switch and Markdown. Maintain one summary per work and essay, keyed by
+  its full slug. Keep titles consistent with the exhibition records. The
+  linked works and essays are in English. Only the indexes share `hreflang`.
+- `src/assets/references.json` holds selected exhibition records, interviews,
+  criticism and research. A `works` array links a record to one or more works.
+  Use `presentations` or `awards` with `{ "year": "2024", "title": "Respirare" }`
+  rows to link exact titles in the CSV tables to the same source. Where
+  a title differs in the original table, supply `sourceTitle` and keep
+  the verified title for the text edition. Use `additionalPresentations`
+  on a work for a documented presentation outside the studio table.
+  Include an `event` only with verified dates and a venue.
+- `npm run dev` serves the same generated pages in memory. Refresh to see
+  edits. `npm run build` writes the complete publication to `dist`, including
+  `/read/catalog.json`, `/llms.txt`, `/llms-full.txt`, the sitemap and the
+  public CV and thesis at their established addresses. Supply any crawler
+  directives separately in `public/robots.txt`.
+- Run `npm run test:readable` for dev and build checks. Use `npm run preview`
+  and `npm run check:reading` for keyboard, pointer, touch and no-script tests
+  with Playwright. Set `PREVIEW_URL` if the server is outside port 8000.
+  Generated files, local reports, trace data and unpublished notes do not
+  belong in the tracked public inputs.

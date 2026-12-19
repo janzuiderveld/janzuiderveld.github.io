@@ -1,0 +1,232 @@
+// @vitest-environment node
+import { JSDOM } from 'jsdom';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { test } from 'vitest';
+import { renderEdition } from './build-readable.mjs';
+
+// Vitest owns the DOM environment. The build and node:test checks must also run
+// on the older Pages build runtime without loading jsdom.
+test('the rendered catalogue, citations and reading links describe the public HTML', async () => {
+  const { files, pages } = await renderEdition({
+    home: await readFile(new URL('../index.html', import.meta.url), 'utf8'),
+    robots: '',
+    media: name => '/assets/' + encodeURIComponent(name),
+  });
+  const read = name => {
+    assert.ok(files.has(name), name);
+    return files.get(name);
+  };
+  const home = read('index.html');
+  const inventory = JSON.parse(read('read/catalog.json'));
+  const listed = pages.filter(p => p.indexable);
+  const works = listed.filter(p => p.kind === 'work');
+  const llms = read('llms.txt');
+  const full = read('llms-full.txt');
+  const { DOMParser } = new JSDOM('').window;
+  const parser = new DOMParser();
+  const parse = html => parser.parseFromString(html, 'text/html');
+  const landing = parse(home);
+  assert.ok(JSON.parse(landing.querySelector('script[type="application/ld+json"]').textContent)['@graph'].some(n=>n['@type']==='WebSite'));
+  for (const p of listed) {
+    const file = new URL(p.url).pathname.slice(1);
+    const doc = parse(read(file + 'index.html'));
+    const md = read(file + 'index.md');
+    assert.equal(doc.querySelectorAll('h1').length,1);
+    assert.ok(doc.title.includes('Jan Zuiderveld'),p.slug);
+    assert.ok(p.description.length >= 40 && p.description.length <= 200,p.slug);
+    assert.equal(doc.querySelector('meta[name="description"]').content,p.description);
+    const graph = JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+    assert.ok(graph.find(n=>n.name==='Jan Zuiderveld'&&n['@type']==='Person'));
+    assert.ok(graph.some(n=>n.url===p.url));
+    assert.ok(llms.includes(p.markdown));
+    assert.ok(full.includes(md.trim()));
+    assert.ok(!md.includes('undefined'));
+    for (const a of doc.links) {
+      const href = a.getAttribute('href');
+      if(href.startsWith('/read/')&&!href.endsWith('.json')) assert.ok(inventory.pages.some(x=>x.url==='https://warana.xyz'+href),href);
+    }
+    if (!['work','essay'].includes(p.kind)) continue;
+    assert.ok(p.summary.length>55 && p.topics.length >= 2,p.slug);
+    assert.ok(landing.querySelector('a[href="/'+file+'"]').closest('li').textContent.includes(p.summary),p.slug);
+    assert.ok(llms.includes(p.summary));
+    assert.ok(doc.querySelector('main').textContent.includes('Jan Zuiderveld'));
+    assert.ok(doc.querySelector('main').textContent.includes(p.summary));
+    assert.ok(md.includes(p.summary));
+    assert.ok(p.topics.every(t=>md.includes(t)&&doc.querySelector('main').textContent.includes(t)));
+    if (p.kind==='work') {
+      const work = graph.find(n=>n['@type']==='VisualArtwork');
+      assert.ok(work?.creator?.length);
+      for (const ref of p.references) {
+        assert.ok([...doc.links].some(a=>a.href===ref.url), p.slug+' missing '+ref.title);
+      }
+      assert.ok(work.artMedium && doc.querySelector('main').textContent.includes(work.artMedium));
+      if(p.slug==='coffee-machine') {
+        assert.match(md,/Can Meeple Escape the Neurophoria\?/);
+        assert.ok(graph.find(n=>n['@type']==='ExhibitionEvent'&&n.name.includes('Neurophoria')&&n.workFeatured['@id']===work['@id']));
+      }
+      assert.ok(doc.querySelector('main a[href^="/read/essays/"]'));
+      assert.ok(!md.startsWith('An interactive AI installation'));
+      if (p.slug==='biodiesellm') assert.equal(work.creator.length,3);
+      if (p.slug==='vending-machine-organoid') assert.equal(work.creator.length,2);
+    } else {
+      const article = graph.find(n=>n['@type']==='Article');
+      assert.equal(article.headline,doc.querySelector('h1').textContent);
+      assert.deepEqual(article.citation.map(x=>x.url),Array.from(doc.querySelectorAll('article a[href^="https:"]'),a=>a.href));
+      assert.ok(doc.querySelector('.disclosure').textContent.includes('language model'));
+      assert.match(md,/generated/i);
+      const words = doc.querySelector('article').textContent.trim().split(/\s+/).length;
+      assert.ok(words >= 150 && words <= 350, `${p.slug}: expected a short curatorial essay, got ${words} words`);
+      assert.ok(doc.querySelector('article a[href^="https:"]'),p.slug + ' needs a reference in the text');
+      const connected = works.filter(w=>doc.querySelector('article a[href="'+new URL(w.url).pathname+'"]'));
+      assert.ok(connected.length,p.slug);
+      for(const w of connected) assert.ok((read('read/'+w.slug+'/index.html')).includes('href="/'+file+'"'),w.slug+' -> '+p.slug);
+    }
+  }
+});
+
+test('venue titles lead to the relevant year and source, while work titles lead to the studio', async () => {
+  const { files, pages } = await renderEdition({home:'',robots:'',media:()=>''});
+  const read = slug => new JSDOM(files.get('read/'+slug+'/index.html')).window.document;
+  const all = read('presentations');
+  const anchors = [...all.querySelectorAll('tbody td:nth-child(2) a')];
+  assert.ok(anchors.length>=20);
+  const external = href => new URL(href).protocol === 'https:';
+  const press = new Set([...read('press').querySelectorAll('li > a')].map(a=>a.href));
+  for (const a of anchors) {
+    assert.ok(external(a.href)&&press.has(a.href),a.href);
+    const md = files.get('read/presentations/index.md');
+    assert.ok(md.includes('['+a.textContent+'](<'+a.href+'>)'));
+  }
+  const byTitle=(doc,title)=>[...doc.links].find(a=>a.textContent===title)?.getAttribute('href');
+  assert.match(byTitle(all,'Respirare'),/^https:\/\/sign2\.nl\/events\//);
+  assert.match(byTitle(all,'Big Dada'),/^https:\/\/arti\.nl\//);
+  assert.match(byTitle(read('life-on'),'Respirare'),/^https:\/\/sign2\.nl\/events\//);
+  assert.equal(byTitle(all,'Life on _'),'/read/life-on/');
+  assert.match(byTitle(read('upcoming'),'KIKK Festival 2026'),/^https:\/\/www\.info-lux\.com\//);
+  assert.match(byTitle(read('upcoming'),'Hello Worlds!'),/^https:\/\/ars\.electronica\.art\//);
+  const lookup=doc=>[...doc.querySelectorAll('tbody tr')].filter(tr=>tr.cells[1].textContent==='PublicSpaces');
+  const rows=lookup(all);
+  assert.equal(rows.length,2);
+  assert.match(rows.find(tr=>tr.cells[0].textContent==='2024').cells[1].querySelector('a').href,/conference\.publicspaces\.net\/en\/session\/coffee-machine$/);
+  assert.match(rows.find(tr=>tr.cells[0].textContent==='2023').cells[1].querySelector('a')?.href,/conference\.publicspaces\.net\/en\/session\/art-fair-2$/);
+  assert.match(byTitle(all,'BODEGA'),/amsterdamsfondsvoordekunst\.nl/);
+  assert.match(byTitle(read('copy-machine'),'BODEGA'),/amsterdamsfondsvoordekunst\.nl/);
+  assert.match(byTitle(read('about'),'Waag Futurelab'),/ddw\.nl\/nl\/programma\/archief\/2023/);
+  assert.match(byTitle(all,'Artificial Intelligence - Beyond the Doomsday Scenarios, Back to Reality'),/ddw\.nl\//);
+  assert.match(byTitle(read('about'),'iii Research Residency Award'),/kabk\.nl/);
+  assert.match(byTitle(read('about'),'Ars Electronica Workshops'),/ars\.electronica\.art/);
+  const about=read('about');
+  const award=[...about.querySelectorAll('table')].find(t=>t.caption.textContent==='Selected awards');
+  assert.ok(award.querySelector('a[href*="archive.aec.at/prix/"]'));
+  const listed=pages.filter(p=>p.kind==='work');
+  assert.ok(listed.every(p=>p.references.every(r=>!('presentations' in r)&&!('awards' in r))), 'build-only row names stay out of public JSON');
+});
+
+test('only the index has parallel languages, with real text, reciprocal links and English destinations', async () => {
+  const { files, pages } = await renderEdition({home:'',robots:'',media:()=>''});
+  const names = {en:'English', nl:'Nederlands', de:'Deutsch', fr:'Français', 'zh-Hans':'简体中文'};
+  const root = lang => lang==='en' ? '/read/' : '/read/'+lang.toLowerCase()+'/';
+  const address = lang => 'https://warana.xyz'+root(lang);
+  const versions = Object.keys(names);
+  const expected = new Map(versions.map(lang=>[lang,address(lang)]));
+  expected.set('x-default',address('en'));
+  const all = pages.filter(p=>p.indexable&&['work','essay'].includes(p.kind));
+  const texts = new Map(all.map(p=>[p.slug,new Set()]));
+  for (const [lang,name] of Object.entries(names)) {
+    const prefix = root(lang).slice(1);
+    const doc = new JSDOM(files.get(prefix+'index.html')).window.document;
+    const md = files.get(prefix+'index.md');
+    assert.equal(doc.documentElement.lang,lang);
+    assert.equal(doc.querySelector('link[rel="canonical"]').href,address(lang));
+    assert.equal(doc.querySelector('meta[property="og:url"]').content,address(lang));
+    assert.ok(doc.querySelector('meta[property="og:locale"]'));
+    const alternate = [...doc.querySelectorAll('head link[rel="alternate"][hreflang]')];
+    assert.equal(alternate.length,expected.size);
+    assert.deepEqual(new Map(alternate.map(a=>[a.hreflang,a.href])),expected);
+    const graph = JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+    const index = graph.find(n=>n['@type']==='CollectionPage');
+    assert.equal(index.inLanguage,lang);
+    assert.equal(index.mainEntity.itemListElement.length,20);
+    const chooser = doc.querySelector('nav.languages[aria-label]');
+    assert.equal(chooser.querySelector('[aria-current="page"]').textContent,name);
+    assert.equal(chooser.querySelectorAll('a').length,4);
+    for(const to of versions.filter(v=>v!==lang)){
+      const a=chooser.querySelector('a[hreflang="'+to+'"]');
+      assert.equal(a.lang,to);
+      assert.equal(a.textContent,names[to]);
+      assert.equal(a.getAttribute('href'),root(to));
+      assert.ok(md.includes(address(to)));
+    }
+    const items = [...doc.querySelectorAll('main .summaries li')];
+    assert.equal(items.length,20);
+    assert.ok(!doc.querySelector('meta[name=robots]'));
+    assert.ok(!/undefined|null/.test(md));
+    assert.ok(files.get('sitemap.xml').includes('<loc>'+address(lang)+'</loc>'));
+    assert.ok(files.get('llms.txt').includes(address(lang)+'index.md'));
+    assert.ok(files.get('llms-full.txt').includes(md.trim()));
+    assert.equal(JSON.parse(files.get('read/catalog.json')).pages.find(p=>p.url===address(lang)).language,lang);
+    for(const page of all) {
+      const link = doc.querySelector('main .summaries li > a[href="'+new URL(page.url).pathname+'"]');
+      assert.equal(link.textContent,page.title);
+      const copy=link.closest('li').querySelector('p').textContent;
+      assert.ok(copy.length>=14,page.slug);
+      assert.ok(md.includes(copy));
+      texts.get(page.slug).add(copy);
+      if(lang!=='en'){
+        assert.equal(link.hreflang,'en');
+        assert.equal(link.lang,'en');
+        assert.ok(link.closest('li').textContent.includes('[EN]'));
+      }
+    }
+    if(lang!=='en'){
+      assert.ok(doc.querySelector('.scope').textContent.includes('[EN]'));
+      for(const author of ['Jan Zuiderveld','Gökay Atabek','Ritsert Mans','Xinyi Zhang'])assert.ok(md.includes(author));
+      assert.ok(!md.includes('Visual edition:'));
+      assert.ok(!md.includes('Under construction'));
+      assert.ok(doc.querySelector('main .disclosure'));
+    }
+  }
+  for(const [key,translations] of texts)assert.equal(translations.size,5,key);
+  for(const page of pages.filter(p=>!versions.some(lang=>address(lang)===p.url))){
+    const source=files.get(new URL(page.url).pathname.slice(1)+'index.html');
+    assert.doesNotMatch(source,/<link [^>]*hreflang=/,page.slug);
+  }
+});
+
+test('the artist bio is a single, complete source across HTML, Markdown and structured discovery', async () => {
+  const { files } = await renderEdition({home:await readFile(new URL('../index.html', import.meta.url),'utf8'),robots:'',media:()=>''});
+  const read = prefix=>new JSDOM(files.get(prefix+'index.html')).window.document;
+  const about=read('read/about/');
+  const home=read('');
+  const biography=(await readFile(new URL('../src/assets/artist-bio.txt',import.meta.url),'utf8')).trim();
+  assert.equal(biography.split('\n\n').length,3);
+  assert.match(biography,/emergence of technological animism in everyday life/);
+  assert.match(biography,/surveillance cameras and other familiar infrastructures/);
+  assert.match(biography,/algorithmic intimacy, posthumanism/);
+  assert.equal(about.querySelector('h1#jan-zuiderveld').textContent,'Jan Zuiderveld');
+  assert.equal([...about.querySelectorAll('main>p:not(.folio)')].slice(0,3).map(p=>p.textContent).join('\n\n'),biography);
+  assert.ok(about.querySelector('main').textContent.includes('warana.xyz is an artistic studio'));
+  assert.ok(about.querySelector('main').textContent.includes('initiated by artist-researcher Jan Zuiderveld'));
+  for(const name of ['read/about/index.md','llms-full.txt'])assert.ok(files.get(name).includes(biography),name);
+  assert.equal(JSON.parse(files.get('read/catalog.json')).pages.find(p=>p.slug==='about').biography,biography);
+  assert.ok(home.getElementById('site-text-index').textContent.includes(biography.split('\n\n')[0]));
+  assert.equal(home.querySelectorAll('#site-text-index .summaries a').length,20);
+  assert.ok(home.querySelector('a[href="/read/essays/"]'));
+  assert.ok(home.querySelector('a[href="/read/about/"]'));
+  const graph=doc=>JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+  const person=doc=>graph(doc).find(n=>n['@type']==='Person');
+  const scholar='https://scholar.google.com/citations?user=mTZpgswAAAAJ&hl=en';
+  assert.equal([...about.links].find(a=>a.textContent==='Google Scholar')?.href,scholar);
+  assert.ok(files.get('read/about/index.md').includes('[Google Scholar](<'+scholar+'>)'));
+  assert.ok(person(home).sameAs.includes(scholar));
+  assert.deepEqual(person(about).sameAs,person(home).sameAs);
+  assert.equal(home.querySelector('link[rel="alternate"][type="text/markdown"]')?.getAttribute('href'),'/read/index.md');
+  assert.equal(person(home)['@id'],person(about)['@id']);
+  assert.equal(person(about).description,biography.split('\n\n')[0]);
+  assert.equal(graph(about).find(n=>n.url==='https://warana.xyz/read/about/'&&n.mainEntity).mainEntity['@id'],person(about)['@id']);
+  const root=graph(home).find(n=>n['@id']==='https://warana.xyz/#page');
+  assert.equal(root.mainEntity.itemListElement.filter(x=>x.url.includes('/read/essays/')).length,10);
+  assert.ok(root.hasPart.some(x=>x.url==='https://warana.xyz/read/essays/'));
+  assert.ok(root.hasPart.some(x=>x.url==='https://warana.xyz/read/about/'));
+});

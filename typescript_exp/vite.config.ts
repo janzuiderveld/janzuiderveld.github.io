@@ -1,10 +1,13 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { devReadable } from './scripts/dev-readable'
 const buildId = Date.now().toString(36);
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), {
+  // React routes use hashes. The HTTP paths are real static files on Pages.
+  appType: 'mpa',
+  plugins: [react(), devReadable(), {
     name: 'site-version',
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: 'site-version.json', source: JSON.stringify({ id: buildId }) });

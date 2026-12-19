@@ -1,0 +1,64 @@
+{
+  "/guide": {
+    "slug": "personal-audio-guide",
+    "title": "Personal Audio Guide",
+    "file": "audio-guide/audio_guide_text.txt"
+  },
+  "/biodiesellm": {
+    "slug": "biodiesellm",
+    "title": "B10d13$3L-LLM",
+    "file": "biodiesellm/biodiesellm_text.txt"
+  },
+  "/vending": {
+    "slug": "vending-machine-organoid",
+    "title": "Vending Machine Organoid",
+    "file": "vending/vending_text.txt"
+  },
+  "/camera": {
+    "slug": "life-on",
+    "title": "Life on _",
+    "file": "camera/camera_text.txt"
+  },
+  "/coffee": {
+    "slug": "coffee-machine",
+    "title": "Coffee Machine",
+    "file": "coffee/coffee_text.txt"
+  },
+  "/copy": {
+    "slug": "copy-machine",
+    "title": "Copy Machine",
+    "file": "copy/copy_text.txt"
+  },
+  "/microwave": {
+    "slug": "microwave",
+    "title": "Microwave",
+    "file": "microwave/microwave_text.txt"
+  },
+  "/fish": {
+    "slug": "this-is-not-a-fish",
+    "title": "This is not a fish",
+    "file": "fish/fish_text.txt"
+  },
+  "/conversations-beyond-the-ordinary": {
+    "slug": "conversations-beyond-the-ordinary",
+    "title": "Conversations Beyond the Ordinary",
+    "file": "conversations/conversations_text.txt"
+  },
+  "/shedrick": {
+    "slug": "shedrick",
+    "title": "Shedrick",
+    "file": "shedrick/shedrick_text.txt"
+  },
+  "/touching": {
+    "slug": "touching-distance",
+    "title": "Touching Distance",
+    "file": "touching/touching_text.txt",
+    "indexable": false
+  },
+  "/lasers": {
+    "slug": "lasers",
+    "title": "Lasers",
+    "file": "lasers/lasers_text.txt",
+    "indexable": false
+  }
+}

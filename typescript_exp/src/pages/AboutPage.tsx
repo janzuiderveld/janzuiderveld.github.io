@@ -1,9 +1,11 @@
 import studioIntro from '../assets/studio-intro.txt?raw';
+import artistBio from '../assets/artist-bio.txt?raw';
+import artistProfiles from '../assets/artist-profiles.json';
 import studioApproach from '../assets/studio-approach.txt?raw';
 import { useEffect, useState } from 'react';
 import AsciiArtGenerator from '../components/ascii-art2/AsciiArtGenerator';
 import { TextContentItem } from '../components/ascii-art2/types';
-import { updateCharMetricsForViewport } from '../components/ascii-art2/constants';
+import { BLOB_PADDING, updateCharMetricsForViewport } from '../components/ascii-art2/constants';
 import { loadCsv } from '../utils/csv';
 import {
   FALLBACK_PRESENTATIONS,
@@ -192,7 +194,7 @@ function AboutPage() {
       '==~JAN ZUIDERVELD~==',
       '[[jan@warana.xyz](mailto:jan@warana.xyz)]',
       '[[Instagram](https://www.instagram.com/warana.xyz)]',
-      '[[Scholar](https://scholar.google.com/citations?user=USER_ID)]',
+      `[[Scholar](${artistProfiles.scholar})]`,
       `[[CV](${CV_PATH})]`,
     ].join('\n');
 
@@ -295,6 +297,32 @@ function AboutPage() {
         alignment: 'left'
       },
       {
+        name: 'artist-heading',
+        text: 'JAN ZUIDERVELD',
+        x: 0,
+        y: 0,
+        centered: false,
+        fontName: 'microAscii',
+        anchorTo: 'bio-middle',
+        anchorPoint: 'bottomLeft',
+        anchorOffsetX: BLOB_PADDING,
+        anchorOffsetY: 0,
+        maxWidthPercent: bioMaxWidthPercent,
+        alignment: 'left'
+      },
+      {
+        name: 'artist-bio',
+        text: artistBio.trimEnd(),
+        x: bioXOffsetPercent,
+        y: 0,
+        centered: true,
+        anchorTo: 'artist-heading',
+        anchorPoint: 'bottomCenter',
+        anchorOffsetY: -10,
+        maxWidthPercent: bioMaxWidthPercent,
+        alignment: 'left'
+      },
+      {
         name: 'jan',
         text: janText,
         x: janXPercent,
@@ -311,7 +339,7 @@ function AboutPage() {
         y: 0,
         centered: true,
         fixed: false,
-        anchorTo: 'bio-middle',
+        anchorTo: 'artist-bio',
         anchorPoint: 'bottomCenter',
         anchorOffsetY: exhibitionsAnchorOffsetY,
         maxWidthPercent: exhibitionsMaxWidthPercent,

@@ -85,6 +85,14 @@ vi.mock('./pages/BiodieseLLMPage', () => ({
 }));
 
 describe('App routes', () => {
+  it.each(['/', '/coffee', '/about', '/presentations'])(
+    'keeps the separate reading edition out of the ASCII interface at %s',
+    (path) => {
+      const view = render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
+      expect(view.container.querySelector('.reading-links, a[href^="/read/"]')).toBeNull();
+      view.unmount();
+    }
+  );
   it('does not gate the site behind the old browser allowlist warning', () => {
     render(<MemoryRouter><App /></MemoryRouter>);
     expect(screen.getByText('Home Page')).toBeInTheDocument();
