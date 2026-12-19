@@ -40,6 +40,9 @@ test('development navigation serves the same text routes before a production bui
   assert.match(await get('/', 'text/html'), /\/read\/essays\/who-serves-whom\//);
   assert.match(await get('/llms.txt', 'text/plain'), /Who Serves Whom/);
   assert.match(await get('/sitemap.xml', 'xml'), /\/read\/coffee-machine\//);
+  assert.match(await get('/BingSiteAuth.xml', 'xml'), /<users>\s*<user>[\da-f]{32}<\/user>\s*<\/users>/i);
+  const cv = await readFile(new URL('../src/assets/Jan-Zuiderveld-CV.pdf', import.meta.url));
+  assert.deepEqual(Buffer.from(await (await fetch(url + '/docs/jzuiderveld_CV.pdf')).arrayBuffer()), cv);
   assert.match(await get('/robots.txt', 'text/plain'), /Sitemap:/);
   assert.ok(JSON.parse(await get('/read/catalog.json', 'application/json')).pages.length > 20);
   assert.equal((await fetch(url + '/read/private-project/')).status, 404);

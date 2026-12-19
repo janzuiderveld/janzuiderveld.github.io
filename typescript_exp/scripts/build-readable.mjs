@@ -595,7 +595,7 @@ export async function buildReadable(out) {
   await mkdir(join(out,'docs'), {recursive:true});
   await copyFile(join(source,'../docs/Jan_Thesis_MMu.pdf'),join(out,'docs/Jan_Thesis_MMu.pdf'));
   // Keep the address used by CINETic and other external biographies alive.
-  await copyFile(join(source,'src/assets/CV_minimal_NOV25.pdf'),join(out,'docs/jzuiderveld_CV.pdf'));
+  await copyFile(join(source,'src/assets/Jan-Zuiderveld-CV.pdf'),join(out,'docs/jzuiderveld_CV.pdf'));
   await copyFile(join(source,'../404.html'),join(out,'404.html'));
   await copyFile(join(source,'icon_small.png'),join(out,'icon_small.png'));
   return pages;

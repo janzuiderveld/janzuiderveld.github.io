@@ -71,6 +71,8 @@ async function inspect(browser, engine, viewport, javaScriptEnabled) {
       await paint(page);
       await checkGrid();
       await capture(page,id+'-about');
+      const cv = page.locator('#root [data-href$=".pdf"]').first();
+      assert.equal(await cv.getAttribute('data-href',{timeout:3000}),'/docs/jzuiderveld_CV.pdf');
       const scholar = page.locator('#root [data-href^="https://scholar.google.com/"]').first();
       assert.equal(await scholar.getAttribute('data-href',{timeout:3000}),'https://scholar.google.com/citations?user=mTZpgswAAAAJ&hl=en');
       const journey = [];

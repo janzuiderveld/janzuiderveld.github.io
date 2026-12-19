@@ -24,7 +24,7 @@ test('all editorial routes generate equivalent HTML and source Markdown', async 
   assert.ok((await readFile(join(out, 'docs/Jan_Thesis_MMu.pdf'))).subarray(0,5).toString()==='%PDF-');
   assert.ok((await readFile(join(out, 'icon_small.png'))).length>0);
   const read = name => readFile(join(out, name), 'utf8');
-  const cv = await readFile(new URL('../src/assets/CV_minimal_NOV25.pdf', import.meta.url));
+  const cv = await readFile(new URL('../src/assets/Jan-Zuiderveld-CV.pdf', import.meta.url));
   assert.deepEqual(await readFile(join(out, 'docs/jzuiderveld_CV.pdf')), cv);
   assert.match(await read('read/about/index.html'), /href="\/docs\/jzuiderveld_CV.pdf"/);
   const lost = await readFile(new URL('../../404.html', import.meta.url),'utf8');

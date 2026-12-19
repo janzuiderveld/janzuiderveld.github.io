@@ -29,7 +29,7 @@ import {
   mapPublication
 } from '../utils/publications';
 
-const CV_PATH = new URL('../assets/CV_minimal_NOV25.pdf', import.meta.url).href;
+const CV_PATH = '/docs/jzuiderveld_CV.pdf';
 
 const getViewportSize = () => {
   if (typeof window === 'undefined') {

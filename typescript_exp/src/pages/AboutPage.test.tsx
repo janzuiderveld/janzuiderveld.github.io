@@ -53,6 +53,7 @@ describe('ASCII About', () => {
       expect(bio.text).toContain('surveillance cameras and other familiar infrastructures');
       expect(bio.text).toMatch(/changing politics of human-machine relations\.$/);
       expect(item('jan').text).toContain('[[Scholar](https://scholar.google.com/citations?user=mTZpgswAAAAJ&hl=en)]');
+      expect(item('jan').text).toContain('[[CV](/docs/jzuiderveld_CV.pdf)]');
       expect(item('jan').fixed).toBe(width >= height);
       expect(item('exhibitions-blob').anchorTo).toBe('artist-bio');
       expect(item('awards-blob').anchorTo).toBe('exhibitions-blob');

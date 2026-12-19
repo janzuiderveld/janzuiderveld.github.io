@@ -15,7 +15,7 @@ function pathAndQuery(url = '') {
 type Edition = Map<string, string>
 const documents = new Map([
   ['/docs/Jan_Thesis_MMu.pdf', '../docs/Jan_Thesis_MMu.pdf'],
-  ['/docs/jzuiderveld_CV.pdf', 'src/assets/CV_minimal_NOV25.pdf'],
+  ['/docs/jzuiderveld_CV.pdf', 'src/assets/Jan-Zuiderveld-CV.pdf'],
 ])
 
 // Keep normal Vite handling for the React app and public assets. Generated
