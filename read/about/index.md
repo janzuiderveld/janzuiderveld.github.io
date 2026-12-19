@@ -1,7 +1,22 @@
-# About Warana
+# Jan Zuiderveld
 
 HTML: https://warana.xyz/read/about/
 Visual edition: https://warana.xyz/#/about
+
+Jan Zuiderveld is a Dutch artist and researcher working at the intersection of artificial intelligence, behavioural psychology and contemporary installation art. His practice investigates the emergence of technological animism in everyday life.
+
+Working with vending machines, photocopiers, surveillance cameras and other familiar infrastructures, Zuiderveld stages encounters in which humans find themselves negotiating new social relationships with intelligent objects. His installations explore how humour, vulnerability, authority and apparent autonomy transform our willingness to attribute agency and emotional significance to machines.
+
+His work contributes to contemporary debates around machine consciousness, algorithmic intimacy, posthumanism and the changing politics of human-machine relations.
+
+- [jan@warana.xyz](<mailto:jan@warana.xyz>)
+- [Instagram](<https://www.instagram.com/warana.xyz/>)
+- [Google Scholar](<https://scholar.google.com/citations?user=mTZpgswAAAAJ&hl=en>)
+- [CV (PDF)](<https://warana.xyz/docs/jzuiderveld_CV.pdf>)
+- [Artist profile at FACT](<https://www.fact.co.uk/artist/jan-zuiderveld>)
+- [Interviews and references](<https://warana.xyz/read/press/>)
+
+## Warana Studio
 
 warana.xyz is an artistic studio and evolving host organism for embodied algorithms, initiated by artist-researcher Jan Zuiderveld. Grounded in cognitive science and AI, the studio explores the emergence of technological animism: the moment our tools transition from servants into beings. We embed algorithms into physical objects, turning them into living actors that observe, converse, and (mis)behave in interaction.
 
@@ -19,33 +34,33 @@ Our experiments subvert expected utility, turning familiar tools feral. A photoc
 
 These installations are performative probes, completed by the audience. A visitor leans toward a vending machine, whispering, trying to convince it. The machine pauses, deliberates, refuses. They're publicly rehearsing a new social relationship. The work lives in this spectacle: a human genuinely negotiating with an object, an object responding as if it has a position. The tool stops being a servant. It becomes something that holds your gaze.
 
-## Contact and profile
+## Talks and workshops
 
-- [Jan Zuiderveld · jan@warana.xyz](<mailto:jan@warana.xyz>)
-- [Instagram](<https://www.instagram.com/warana.xyz>)
-- [CV (PDF)](<https://warana.xyz/assets/CV_minimal_NOV25-CGLxH3XK.pdf>)
+What would it take to give a language model a body? At Ars Electronica in Linz, Jan Zuiderveld’s [Artificial Physical Intelligence](<https://ars.electronica.art/hope/en/events/artificial-physical-intelligence/>) workshop introduced participants to large language models through voice, sensors, computer vision and the control of physical objects. The [workshop notes](<https://ars.electronica.art/eudigitaldeal/files/2025/12/publication_training-materials.pdf#page=41>) document the two-hour programme.
+
+In Bucharest, the keynote [Perceiving Aliveness in Embodied AI](<https://cinetic.arts.ro/en/evenimente/perceiving-aliveness-in-embodied-ai-keynote/>) and [a practical workshop at CINETic](<https://cinetic.arts.ro/en/evenimente/perceiving-aliveness-in-embodied-ai-workshop/>) approached the question from the other end. When does an object begin to feel alive?
 
 ## Selected presentations
 
-| Year | Title | Venue | Location |
-| --- | --- | --- | --- |
-| 2026 | Conflux Festival 2026 | Keilepand | Rotterdam (NL) |
-| 2026 | The Founding Assembly for Machine Consciousness Research | Lighthaven | Berkeley (US) |
-| 2026 | Can Meeple Escape the Neurophia? | FACT | Liverpool (UK) |
-| 2026 | Triumph of Galatea. Art in the Age of AI | KUMU Art Museum | Tallinn (EE) |
-| 2025 | Future Sensing | AI and Digital Art Lab, ShanghaiTech University | Shanghai (CN) |
-| 2025 | Artificial vs. Intelligence | The Media Majlis at Northwestern University in Qatar | Doha (QA) |
-| 2025 | Artificial Physical Intelligence | Hochschule Luzern | Lucerne (CH) |
-| 2025 | AI in art Practices and Research Conference | National University of Theatre and Film | Bucharest (RO) |
-| 2024 | Prix Ars Electronica Exhibition | Lentos Museum | Linz (AT) |
-| 2024 | Dutch, More or Less. Contemporary Architecture, Design and Digital Culture | Het Nieuwe Instituut | Rotterdam (NL) |
-| 2024 | Art in Postreality | USC Cinematic Arts | Los Angeles (US) |
-| 2024 | Ars Electronica Workshops | Ars Electronica | Linz (AT) |
-| 2024 | Flux Festival | Audrey Irmas Pavilion | Los Angeles (US) |
-| 2024 | GenAI on the fly | TU Delft | Delft (NL) |
-| 2024 | Het Einde | De School | Amsterdam (NL) |
-| 2023 | Waag Futurelab | Dutch Design Week | Eindhoven (NL) |
-| 2021 | Machine Learning for Creativity and Design | NeurIPS | Vancouver (CA) |
+| Year | Title | Work | Venue | Location |
+| --- | --- | --- | --- | --- |
+| 2026 | [Conflux Festival 2026](<https://www.keilecollectief.nl/evenementen/conflux-festival>) | [Vending Machine Organoid](<https://warana.xyz/read/vending-machine-organoid/>) | Keilepand | Rotterdam (NL) |
+| 2026 | The Founding Assembly for Machine Consciousness Research |  | Lighthaven | Berkeley (US) |
+| 2026 | [Can Meeple Escape the Neurophoria?](<https://www.fact.co.uk/event/can-meeple-escape-the-neurophoria>) | [Life on FACT](<https://warana.xyz/read/life-on/>) and [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) | FACT | Liverpool (UK) |
+| 2026 | [Triumph of Galatea. Art in the Age of AI](<https://kunstimuuseum.ekm.ee/en/syndmus/triumph-of-galatea-art-in-the-age-of-artificial-intelligence/>) | [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) | KUMU Art Museum | Tallinn (EE) |
+| 2025 | [Future Sensing](<https://www.shanghaitech.edu.cn/2025/0507/c9a1110697/page.htm>) |  | AI and Digital Art Lab, ShanghaiTech University | Shanghai (CN) |
+| 2025 | [Ai or Nay? Artificial vs. Intelligent](<https://www.qatar.northwestern.edu/news/articles/2025/1-mm-ai-or-nay.html>) | [Copy Machine / Dream Machine](<https://warana.xyz/read/copy-machine/>) | The Media Majlis at Northwestern University in Qatar | Doha (QA) |
+| 2025 | Artificial Physical Intelligence |  | Hochschule Luzern | Lucerne (CH) |
+| 2025 | [AI in art Practices and Research Conference](<https://cinetic.arts.ro/en/evenimente/perceiving-aliveness-in-embodied-ai-keynote/>) |  | National University of Theatre and Film | Bucharest (RO) |
+| 2024 | [Prix Ars Electronica Exhibition](<https://ars.electronica.art/hope/en/conversations-beyond-the-ordinary/>) | [Conversations Beyond the Ordinary](<https://warana.xyz/read/conversations-beyond-the-ordinary/>) ([Coffee Machine](<https://warana.xyz/read/coffee-machine/>), [Copy Machine](<https://warana.xyz/read/copy-machine/>) & [Microwave](<https://warana.xyz/read/microwave/>)) | Lentos Museum | Linz (AT) |
+| 2024 | Dutch, More or Less. Contemporary Architecture, Design and Digital Culture | [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) | Het Nieuwe Instituut | Rotterdam (NL) |
+| 2024 | Art in Postreality |  | USC Cinematic Arts | Los Angeles (US) |
+| 2024 | [Ars Electronica Workshops](<https://ars.electronica.art/hope/en/events/artificial-physical-intelligence/>) |  | Ars Electronica | Linz (AT) |
+| 2024 | Flux Festival | [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) | Audrey Irmas Pavilion | Los Angeles (US) |
+| 2024 | GenAI on the fly |  | TU Delft | Delft (NL) |
+| 2024 | Het Einde | [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) & [Copy Machine](<https://warana.xyz/read/copy-machine/>) | De School | Amsterdam (NL) |
+| 2023 | [Waag Futurelab](<https://ddw.nl/nl/programma/archief/2023/over-intelligentie>) |  | Dutch Design Week | Eindhoven (NL) |
+| 2021 | Machine Learning for Creativity and Design |  | NeurIPS | Vancouver (CA) |
 
 - [All presentations](<https://warana.xyz/read/presentations/>)
 
@@ -55,8 +70,8 @@ These installations are performative probes, completed by the audience. A visito
 | --- | --- | --- |
 | 2026 | OpenAI Artist Program | OpenAI |
 | 2025 | Talent Development Grant | Creative Industries Fund NL |
-| 2024 | Prix Ars Electronica Exhibition | Ars Electronica |
-| 2023 | iii Research Residency Award | iii |
+| 2024 | [Prix Ars Electronica Exhibition](<https://archive.aec.at/prix/290645/>) | Ars Electronica |
+| 2023 | [iii Research Residency Award](<https://www.kabk.nl/en/news/encouragement-opportunities-and-grants-to-graduates-of-2023>) | iii |
 | 2021 | Oral Presentation for Deep Generative Models and Downstream Applications | NeurIPS |
 
 ## Selected publications

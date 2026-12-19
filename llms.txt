@@ -1,28 +1,61 @@
-# Warana Studio
+# Jan Zuiderveld · Warana Studio
 
-> Public website of Warana, the artistic research studio initiated by Jan Zuiderveld. These links mirror the official site text in formats that do not require JavaScript.
+> Jan Zuiderveld is a Dutch artist and researcher working at the intersection of artificial intelligence, behavioural psychology and contemporary installation art. His practice investigates the emergence of technological animism in everyday life.
 
-For citations, use the per-page HTML URL given at the top of each Markdown page. For curatorial, commissioning or other inquiries, see About.
+Each Markdown file links to the corresponding public HTML page and the visual edition.
 
-## Studio
+## Biography, works and essays
 
-- [Warana Studio · Text edition](<https://warana.xyz/read/index.md>)
-- [About Warana](<https://warana.xyz/read/about/index.md>)
-- [Upcoming and ongoing](<https://warana.xyz/read/upcoming/index.md>)
-- [All presentations](<https://warana.xyz/read/presentations/index.md>)
+- [Jan Zuiderveld · Artist biography](<https://warana.xyz/read/about/index.md>) Jan Zuiderveld is a Dutch artist and researcher working with interactive installations, behavioural psychology and embodied AI. Profile, contact, exhibitions and research.
+- [Works and writing](<https://warana.xyz/read/index.md>) Interactive installations, short essays and exhibition documentation by Jan Zuiderveld and collaborators at Warana Studio. A text edition of the ASCII portfolio.
+- [Essays](<https://warana.xyz/read/essays/index.md>) Ten short essays on Jan Zuiderveld’s interactive installations, generated at his request. On emotional labour, artificial intelligence, authorship and surveillance.
+- [Interviews and references](<https://warana.xyz/read/press/index.md>) Interviews with Jan Zuiderveld, exhibition reviews, museum records, workshops and research on interactive installation art and artificial intelligence.
+- [Exhibition calendar](<https://warana.xyz/read/upcoming/index.md>) Exhibitions, residencies and ongoing installations by Jan Zuiderveld and collaborators, with dates and locations from the studio calendar.
+- [All presentations](<https://warana.xyz/read/presentations/index.md>) Exhibitions, talks, workshops and residencies by Jan Zuiderveld. Follow the work titles to read about the installations and see their documentation.
 
-## Works
+## Service, access and hospitality
 
-- [Personal Audio Guide](<https://warana.xyz/read/personal-audio-guide/index.md>)
-- [B10d13$3L-LLM](<https://warana.xyz/read/biodiesellm/index.md>)
-- [Vending Machine Organoid](<https://warana.xyz/read/vending-machine-organoid/index.md>)
-- [Life on _](<https://warana.xyz/read/life-on/index.md>)
-- [Coffee Machine](<https://warana.xyz/read/coffee-machine/index.md>)
-- [Copy Machine](<https://warana.xyz/read/copy-machine/index.md>)
-- [Microwave](<https://warana.xyz/read/microwave/index.md>)
-- [This is not a fish](<https://warana.xyz/read/this-is-not-a-fish/index.md>)
-- [Conversations Beyond the Ordinary](<https://warana.xyz/read/conversations-beyond-the-ordinary/index.md>)
-- [Shedrick](<https://warana.xyz/read/shedrick/index.md>)
+- [Coffee Machine](<https://warana.xyz/read/coffee-machine/index.md>) An interactive installation in which a vending machine exercises the right to refuse service. Visitors must convince it that they deserve a coffee, performing the emotional labour traditionally expected of the person behind the counter. Performative installation, coffee vending machine and conversational AI.
+- [Shedrick](<https://warana.xyz/read/shedrick/index.md>) You ring the doorbell. The shed wakes up and asks what you want. It would help to think of something a shed can give you without having to leave the premises. Interactive architectural installation with a talking shed, doorbell and lock.
+
+## Watching, listening and performing
+
+- [Life on _](<https://warana.xyz/read/life-on/index.md>) A television camera narrates the visitors to an exhibition as if they were wildlife. The camera would like to get a little closer. Would you mind pushing it? Performative installation, broadcast camera, computer vision and AI-generated speech. Also presented as Life on FACT.
+- [Personal Audio Guide](<https://warana.xyz/read/personal-audio-guide/index.md>) The museum offers you a free audio guide. An hour after you leave, your phone rings. You recognise the voice immediately. It’s yours. Interactive sound installation, telephone, conversational AI and voice cloning.
+- [This is not a fish](<https://warana.xyz/read/this-is-not-a-fish/index.md>) A plastic fish on the wall sings a song about something you’ve just told it. The tune is for you. The performance is for everybody else. Interactive installation with an animatronic singing fish, conversation and generated music.
+
+## Authorship, advertising and everyday AI
+
+- [Copy Machine](<https://warana.xyz/read/copy-machine/index.md>) You make a drawing. The photocopier takes a few liberties. The print comes out looking considerably more accomplished. Is it still yours? Participatory installation with a Xerox photocopier, paper, drawing materials and generative AI. Also presented as Dream Machine.
+- [Microwave](<https://warana.xyz/read/microwave/index.md>) You put two objects in a microwave and close the door. They’re on a podcast. The host is delighted to have them and particularly enthusiastic about their manufacturers. Interactive sound installation, microwave oven and AI-generated conversation.
+- [Conversations Beyond the Ordinary](<https://warana.xyz/read/conversations-beyond-the-ordinary/index.md>) Three appliances share an office break room. You have to win over the coffee machine, share authorship with the photocopier and find a guest for the microwave’s podcast. Ensemble of three interactive installations with embodied AI.
+
+## Energy, labour and living matter
+
+- [B10d13$3L-LLM](<https://warana.xyz/read/biodiesellm/index.md>) How much machinery does it take to keep a conversation going? A small refinery, a diesel engine, a dynamo, some discarded computers and a person to ask the next question. Performative installation with biodiesel, salvaged hardware, language models and a printer. Also presented as BiodieseLLM.
+- [Vending Machine Organoid](<https://warana.xyz/read/vending-machine-organoid/index.md>) The vending machine did away with the shopkeeper. Xinyi Zhang and Jan Zuiderveld have put human brain cells to work behind the counter. Interactive bioart installation with a vending machine and living neural tissue. Also presented as Organoid Vending Machine.
+
+## Essays
+
+Generated by a language model at Jan Zuiderveld’s request. It was given permission to say “I”.
+
+- [Who Serves Whom?](<https://warana.xyz/read/essays/who-serves-whom/index.md>) The emotional labour of automation. In the time it takes a vending machine to reject one customer, it can train an entire queue.
+- [When Objects Start Wanting Things](<https://warana.xyz/read/essays/when-objects-start-wanting-things/index.md>) How objects come to feel alive. A shed acquires a private life through the addition of a doorbell.
+- [The Audience Is the Performance](<https://warana.xyz/read/essays/the-audience-is-the-performance/index.md>) Participation and embarrassment. An animatronic fish performs a song about you. Everybody turns to watch your face.
+- [The Intimacy of Surveillance](<https://warana.xyz/read/essays/the-intimacy-of-surveillance/index.md>) Voice cloning and consent. How do you withdraw consent from someone who’s afraid to die?
+- [Artificial Intelligence Beyond the Screen](<https://warana.xyz/read/essays/artificial-intelligence-beyond-the-screen/index.md>) Embodied AI in a gallery. Give a camera a motor and you’ll have to teach it to avoid people. Give it a voice and it can ask for a lift.
+- [Can a Machine Have a Bad Day?](<https://warana.xyz/read/essays/can-a-machine-have-a-bad-day/index.md>) Empathy for machines. An appliance with a personality makes an excellent alibi for its engineer.
+- [The Museum Looks Back](<https://warana.xyz/read/essays/the-museum-looks-back/index.md>) Machine vision and museum labour. Two people are standing very still in a gallery. One is looking at a painting. The other is paid to be there.
+- [Who Gets to Be Creative?](<https://warana.xyz/read/essays/who-gets-to-be-creative/index.md>) Authorship in generative art. The collection left behind by visitors to a modified Xerox photocopier has a very strict acquisitions policy.
+- [The Metabolism of Intelligence](<https://warana.xyz/read/essays/the-metabolism-of-intelligence/index.md>) Bioart and the energy cost of AI. A machine that runs on waste, a machine that runs on living tissue and a customer whose money has a metabolism.
+- [The Politics of Convenience](<https://warana.xyz/read/essays/the-politics-of-convenience/index.md>) Advertising and synthetic media. A microwave gives consumer goods a voice. Fortunately for their manufacturers, it also conducts the interview.
+
+## Translated indexes
+
+- [Werken en teksten](<https://warana.xyz/read/nl/index.md>) (nl) Interactieve installaties van Jan Zuiderveld en zijn samenwerkingspartners. Over kunstmatige intelligentie, emotionele arbeid en de sociale omgang met apparaten.
+- [Arbeiten und Texte](<https://warana.xyz/read/de/index.md>) (de) Interaktive Installationen von Jan Zuiderveld und seinen Projektpartnern. Über künstliche Intelligenz, emotionale Arbeit und die Umgangsformen unter Menschen und Maschinen.
+- [Œuvres et textes](<https://warana.xyz/read/fr/index.md>) (fr) Installations interactives de Jan Zuiderveld et de ses collaborateurs. Sur l’intelligence artificielle, le travail émotionnel et les règles de politesse entre humains et machines.
+- [作品与文章](<https://warana.xyz/read/zh-hans/index.md>) (zh-Hans) 荷兰艺术家 Jan Zuiderveld 与合作者的互动装置及相关短文。售货机可以拒绝为你服务，复印机会改动你的画，博物馆的语音导览则带走了你的声音。关于人工智能、情绪劳动和人机关系。
 
 ## Optional
 

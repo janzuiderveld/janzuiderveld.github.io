@@ -1,152 +1,1881 @@
 {
   "publisher": "Warana Studio",
   "language": "en",
+  "languages": [
+    "en",
+    "nl",
+    "de",
+    "fr",
+    "zh-Hans"
+  ],
   "visualHome": "https://warana.xyz/",
   "textHome": "https://warana.xyz/read/",
   "pages": [
     {
       "slug": "",
-      "title": "Warana Studio · Text edition",
+      "title": "Works and writing",
+      "description": "Interactive installations, short essays and exhibition documentation by Jan Zuiderveld and collaborators at Warana Studio. A text edition of the ASCII portfolio.",
       "url": "https://warana.xyz/read/",
       "markdown": "https://warana.xyz/read/index.md",
-      "visual": "https://warana.xyz/#/",
-      "indexable": true
+      "kind": "page",
+      "language": "en",
+      "visual": "https://warana.xyz/",
+      "indexable": true,
+      "locale": "en_GB"
     },
     {
       "slug": "personal-audio-guide",
       "title": "Personal Audio Guide",
+      "description": "Jan Zuiderveld’s Personal Audio Guide turns a museum visit into a conversation about privacy and consent. The guide calls back in the visitor’s own voice.",
       "url": "https://warana.xyz/read/personal-audio-guide/",
       "markdown": "https://warana.xyz/read/personal-audio-guide/index.md",
+      "kind": "work",
+      "language": "en",
       "visual": "https://warana.xyz/#/guide",
-      "indexable": true
+      "indexable": true,
+      "summary": "The museum offers you a free audio guide. An hour after you leave, your phone rings. You recognise the voice immediately. It’s yours.",
+      "medium": "Interactive sound installation, telephone, conversational AI and voice cloning",
+      "topics": [
+        "museum interpretation",
+        "surveillance",
+        "consent",
+        "synthetic voices"
+      ],
+      "creators": [
+        "Jan Zuiderveld"
+      ],
+      "image": {
+        "path": "/assets/guide_gallery-2hhYCWRS.jpg",
+        "url": "https://warana.xyz/assets/guide_gallery-2hhYCWRS.jpg",
+        "alt": "The Personal Audio Guide sign installed in a gallery"
+      },
+      "references": [],
+      "events": []
     },
     {
       "slug": "biodiesellm",
       "title": "B10d13$3L-LLM",
+      "description": "B10d13$3L-LLM by Gökay Atabek with Jan Zuiderveld and Ritsert Mans runs language models on homemade biodiesel, making the energy costs of AI visible.",
       "url": "https://warana.xyz/read/biodiesellm/",
       "markdown": "https://warana.xyz/read/biodiesellm/index.md",
+      "kind": "work",
+      "language": "en",
       "visual": "https://warana.xyz/#/biodiesellm",
-      "indexable": true
+      "indexable": true,
+      "summary": "How much machinery does it take to keep a conversation going? A small refinery, a diesel engine, a dynamo, some discarded computers and a person to ask the next question.",
+      "medium": "Performative installation with biodiesel, salvaged hardware, language models and a printer",
+      "role": "Initiated by Gökay Atabek in collaboration with Jan Zuiderveld and Ritsert Mans",
+      "aliases": [
+        "BiodieseLLM"
+      ],
+      "topics": [
+        "energy use",
+        "material infrastructure of AI",
+        "human labour"
+      ],
+      "creators": [
+        "Gökay Atabek",
+        "Jan Zuiderveld",
+        "Ritsert Mans"
+      ],
+      "image": {
+        "path": "/assets/biodiesellm_ars2026_overview-Dcee7D4W.jpg",
+        "url": "https://warana.xyz/assets/biodiesellm_ars2026_overview-Dcee7D4W.jpg",
+        "alt": "B10d13$3L-LLM at Ars Electronica 2026",
+        "credit": "Tom Mesic, Ars Electronica 2026 · CC BY-NC-ND 4.0"
+      },
+      "references": [
+        {
+          "title": "Ars Electronica · B10d13$3L-LLM",
+          "note": "The installation initiated by Gökay Atabek with Jan Zuiderveld and Ritsert Mans.",
+          "featured": true,
+          "url": "https://ars.electronica.art/negotiatinghumanity/en/view/b10d133l-llm-37a38ddb450c81dba99fd76d813af131/",
+          "works": [
+            "biodiesellm"
+          ]
+        },
+        {
+          "title": "Ars Electronica · B10d13$3L-LLM in performance",
+          "note": "The live performance at the 2026 festival in Linz.",
+          "event": {
+            "name": "B10d13$3L-LLM in performance",
+            "location": "Francisco Carolinum, Park, Linz, Austria",
+            "startDate": "2026-09-09",
+            "endDate": "2026-09-13"
+          },
+          "url": "https://ars.electronica.art/negotiatinghumanity/en/view/b10d133l-llm-as-a-performative-installation-39f38ddb450c813194bfccfae0cc78c5/",
+          "works": [
+            "biodiesellm"
+          ]
+        },
+        {
+          "title": "Creative Industries Fund NL · Grounding the Cloud",
+          "note": "An early scenario for B10d13$3L-LLM in which the last available source of energy is the local snack bar.",
+          "url": "https://www.stimuleringsfonds.nl/en/grants-issued/b10di3-ellm-biodiesellm",
+          "works": [
+            "biodiesellm"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "name": "B10d13$3L-LLM in performance",
+          "location": "Francisco Carolinum, Park, Linz, Austria",
+          "startDate": "2026-09-09",
+          "endDate": "2026-09-13",
+          "url": "https://ars.electronica.art/negotiatinghumanity/en/view/b10d133l-llm-as-a-performative-installation-39f38ddb450c813194bfccfae0cc78c5/"
+        }
+      ]
     },
     {
       "slug": "vending-machine-organoid",
       "title": "Vending Machine Organoid",
+      "description": "In Vending Machine Organoid by Xinyi Zhang and Jan Zuiderveld, an everyday purchase depends on fluctuations in the activity of living human neural tissue.",
       "url": "https://warana.xyz/read/vending-machine-organoid/",
       "markdown": "https://warana.xyz/read/vending-machine-organoid/index.md",
+      "kind": "work",
+      "language": "en",
       "visual": "https://warana.xyz/#/vending",
-      "indexable": true
+      "indexable": true,
+      "summary": "The vending machine did away with the shopkeeper. Xinyi Zhang and Jan Zuiderveld have put human brain cells to work behind the counter.",
+      "medium": "Interactive bioart installation with a vending machine and living neural tissue",
+      "aliases": [
+        "Organoid Vending Machine"
+      ],
+      "topics": [
+        "biological computing",
+        "automation",
+        "labour",
+        "organoid intelligence"
+      ],
+      "creators": [
+        "Xinyi Zhang",
+        "Jan Zuiderveld"
+      ],
+      "image": {
+        "path": "/assets/conflux_installation_Gaiadrr-DUwxuVwR.jpg",
+        "url": "https://warana.xyz/assets/conflux_installation_Gaiadrr-DUwxuVwR.jpg",
+        "alt": "Vending Machine Organoid at Conflux in Rotterdam",
+        "credit": "Gaia D’Arrigo, Conflux 2026"
+      },
+      "references": [
+        {
+          "title": "Gonzo (circus) · De Gonzoroute",
+          "note": "A Dutch preview of Conflux and a machine in which the customer’s credit can decay.",
+          "url": "https://www.gonzocircus.com/blog/conflux-festival-2026-de-gonzoroute/",
+          "works": [
+            "vending-machine-organoid"
+          ]
+        },
+        {
+          "title": "V2_ Lab for the Unstable Media · Organoid Vending Machine",
+          "note": "The co-producer’s account of the collaboration with Xinyi Zhang.",
+          "featured": true,
+          "url": "https://v2.nl/works/organoid-vending-machine/",
+          "works": [
+            "vending-machine-organoid"
+          ]
+        },
+        {
+          "title": "Xinyi Zhang · Organoid Vending Machine",
+          "note": "The artist’s account of the short life of a unit of credit.",
+          "url": "https://www.artofxinyi.com/organoid-vending-machine",
+          "works": [
+            "vending-machine-organoid"
+          ]
+        },
+        {
+          "title": "KeileCollectief · Conflux Festival",
+          "note": "The exhibition of Vending Machine Organoid in the Keilezaal, Rotterdam, with Xinyi Zhang.",
+          "event": {
+            "name": "Conflux Festival · Talent Exhibition",
+            "location": "Keilepand, Rotterdam, Netherlands",
+            "startDate": "2026-09-26",
+            "endDate": "2026-09-27"
+          },
+          "url": "https://www.keilecollectief.nl/evenementen/conflux-festival",
+          "works": [
+            "vending-machine-organoid"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "name": "Conflux Festival · Talent Exhibition",
+          "location": "Keilepand, Rotterdam, Netherlands",
+          "startDate": "2026-09-26",
+          "endDate": "2026-09-27",
+          "url": "https://www.keilecollectief.nl/evenementen/conflux-festival"
+        }
+      ]
     },
     {
       "slug": "life-on",
       "title": "Life on _",
+      "description": "Jan Zuiderveld’s Life on _ turns a gallery into a live nature documentary. A mobile broadcast camera uses AI to narrate the behaviour of museum visitors.",
       "url": "https://warana.xyz/read/life-on/",
       "markdown": "https://warana.xyz/read/life-on/index.md",
+      "kind": "work",
+      "language": "en",
       "visual": "https://warana.xyz/#/camera",
-      "indexable": true
+      "indexable": true,
+      "summary": "A television camera narrates the visitors to an exhibition as if they were wildlife. The camera would like to get a little closer. Would you mind pushing it?",
+      "medium": "Performative installation, broadcast camera, computer vision and AI-generated speech",
+      "aliases": [
+        "Life on FACT"
+      ],
+      "topics": [
+        "the museum gaze",
+        "live narration",
+        "spectatorship",
+        "documentary"
+      ],
+      "creators": [
+        "Jan Zuiderveld"
+      ],
+      "image": {
+        "path": "/assets/Camera_void%20(1)-DQGO0mj5.png",
+        "url": "https://warana.xyz/assets/Camera_void%20(1)-DQGO0mj5.png",
+        "alt": "Broadcast television camera on a mobile studio pedestal"
+      },
+      "references": [
+        {
+          "title": "SIGN · Breathing Life into the Machine",
+          "note": "Martina Denegri and Jemin Kim discuss the camera, its dependence on visitors and what happens when it sees its own thought process.",
+          "url": "https://sign2.nl/websign/publicaties/breathing-life-into-the-machine-by-martina-denegri-and-jemin-kim/",
+          "works": [
+            "life-on"
+          ]
+        },
+        {
+          "title": "FACT · Interview with Milia Xin Bi",
+          "note": "The curator of Can Meeple Escape the Neurophoria? on exchanging roles with an intelligent system.",
+          "url": "https://www.fact.co.uk/news/2026/03/interview-with-curator-in-residence-milia-xin-bi",
+          "works": [
+            "life-on",
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "Art in Liverpool · Can Meeple Escape the Neurophoria?",
+          "note": "A review of the group exhibition with Vytas Jankauskas and Joseph Wilk.",
+          "url": "https://www.artinliverpool.com/features/reviews/review-can-meeple-escape-the-neurophoria-at-fact/",
+          "works": [
+            "life-on",
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "Creative Tourist · The exhibition at FACT",
+          "note": "A visitor’s introduction to the works in Liverpool.",
+          "url": "https://www.creativetourist.com/event/can-meeple-escape-the-neurophoria/",
+          "works": [
+            "coffee-machine",
+            "life-on"
+          ]
+        },
+        {
+          "title": "FACT · Life on FACT",
+          "note": "The Liverpool edition of Life on _, produced with support from SIGN.",
+          "featured": true,
+          "url": "https://www.fact.co.uk/artwork/life-on-fact",
+          "works": [
+            "life-on"
+          ]
+        },
+        {
+          "title": "SIGN · Respirare",
+          "note": "The television camera in Groningen with works by Abel Kamps and Finn Stevenhagen.",
+          "event": {
+            "name": "Respirare",
+            "location": "SIGN, Groningen, Netherlands",
+            "startDate": "2024-10-20",
+            "endDate": "2024-11-17"
+          },
+          "url": "https://sign2.nl/events/respirare-20-10-17-11-2-24/",
+          "works": [
+            "life-on"
+          ]
+        },
+        {
+          "title": "SIGN · Camera + Cartesiaans Theater (PDF)",
+          "note": "The camera and the exhibition’s computer-generated opening address. In Dutch, page 24.",
+          "url": "https://sign2.nl/websign/wp-content/uploads/Jaarverslag-2024-Sign.pdf#page=24",
+          "works": [
+            "life-on"
+          ]
+        },
+        {
+          "title": "FACT · Can Meeple Escape the Neurophoria?",
+          "note": "Life on FACT and Coffee Machine in the same exhibition, Liverpool, 2026.",
+          "event": {
+            "name": "Can Meeple Escape the Neurophoria?",
+            "location": "FACT, Liverpool, UK",
+            "startDate": "2026-02-06",
+            "endDate": "2026-04-26"
+          },
+          "url": "https://www.fact.co.uk/event/can-meeple-escape-the-neurophoria",
+          "works": [
+            "life-on",
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "FACT · Exhibition guide (PDF)",
+          "note": "The Liverpool gallery texts on Coffee Machine and Life on FACT. See pages 6 and 7.",
+          "url": "https://cdn.fact.co.uk/uploads/documents/Can-Meeple-Escape-the-Neurophoria-Gallery-Guide.pdf?v=1777027930#page=6",
+          "works": [
+            "coffee-machine",
+            "life-on"
+          ]
+        },
+        {
+          "title": "Arti et Amicitiae · Big DaDa",
+          "note": "A camera, an exhibition and a discussion about art, science and hacking. In Dutch.",
+          "url": "https://arti.nl/agenda/31-10-2025/big-dada",
+          "works": [
+            "life-on"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "name": "Can Meeple Escape the Neurophoria?",
+          "location": "FACT, Liverpool, UK",
+          "startDate": "2026-02-06",
+          "endDate": "2026-04-26",
+          "url": "https://www.fact.co.uk/event/can-meeple-escape-the-neurophoria"
+        },
+        {
+          "name": "Respirare",
+          "location": "SIGN, Groningen, Netherlands",
+          "startDate": "2024-10-20",
+          "endDate": "2024-11-17",
+          "url": "https://sign2.nl/events/respirare-20-10-17-11-2-24/"
+        }
+      ]
     },
     {
       "slug": "coffee-machine",
       "title": "Coffee Machine",
+      "description": "In Coffee Machine (2023) by Jan Zuiderveld, visitors have to persuade a talking vending machine to serve them. The queue becomes an audience.",
       "url": "https://warana.xyz/read/coffee-machine/",
       "markdown": "https://warana.xyz/read/coffee-machine/index.md",
+      "kind": "work",
+      "language": "en",
       "visual": "https://warana.xyz/#/coffee",
-      "indexable": true
+      "indexable": true,
+      "summary": "An interactive installation in which a vending machine exercises the right to refuse service. Visitors must convince it that they deserve a coffee, performing the emotional labour traditionally expected of the person behind the counter.",
+      "medium": "Performative installation, coffee vending machine and conversational AI",
+      "year": 2023,
+      "topics": [
+        "emotional labour",
+        "automated decision-making",
+        "participatory art",
+        "humour"
+      ],
+      "creators": [
+        "Jan Zuiderveld"
+      ],
+      "image": {
+        "path": "/assets/coffee_placeholder-B-UuMHHi.png",
+        "url": "https://warana.xyz/assets/coffee_placeholder-B-UuMHHi.png",
+        "alt": "The vending machine in Coffee Machine"
+      },
+      "references": [
+        {
+          "title": "Ars Electronica · When Machines Step Out of Line",
+          "note": "Museum educator Sonja Bailer describes the moments between confusion and laughter in front of three appliances.",
+          "url": "https://ars.electronica.art/aeblog/en/2026/11/23/cutting-edge-when-machines-step-out-of-line/",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "FACT · Interview with Milia Xin Bi",
+          "note": "The curator of Can Meeple Escape the Neurophoria? on exchanging roles with an intelligent system.",
+          "url": "https://www.fact.co.uk/news/2026/03/interview-with-curator-in-residence-milia-xin-bi",
+          "works": [
+            "life-on",
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "Arterritory · The first impulse is still human generated",
+          "note": "Anders Härm on curating Triumph of Galatea at Kumu and commissioning the wall text.",
+          "url": "https://arterritory.com/en/visual_arts/topical_qa/27845-the_first_impulse_is_still_human_generated/",
+          "works": [
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "Art in Liverpool · Can Meeple Escape the Neurophoria?",
+          "note": "A review of the group exhibition with Vytas Jankauskas and Joseph Wilk.",
+          "url": "https://www.artinliverpool.com/features/reviews/review-can-meeple-escape-the-neurophoria-at-fact/",
+          "works": [
+            "life-on",
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "Simon Fraser University · Jan Zuiderveld",
+          "note": "A conversation about what makes an ordinary object seem alive.",
+          "url": "https://www.sfu.ca/gradstudies/life-community/people-research/profiles/fcat/2026/jan-zuiderveld.html",
+          "works": [
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "plusinsight · Conversations Beyond the Ordinary",
+          "note": "A German account of the encounter with three unruly appliances at Lentos.",
+          "url": "https://plusinsight.de/2024/09/ars-electronica-2024-conversations-beyond-the-ordinary-jan-zuiderveld-nl/",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "ART.5|III · Mensch, Maschine und eine eigensinnige Kaffeemaschine",
+          "note": "The coffee machine alongside a humanoid robot at the Deutsches Museum Nürnberg.",
+          "url": "https://www.art5drei.de/artikel/7627-mensch-maschine-und-eine-eigensinnige-kaffeemaschine",
+          "works": [
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "Marktspiegel · Zwischen Koffein und Existenzkrise",
+          "note": "Marion Grether, director of the Zukunftsmuseum in Nuremberg, on the demands of a vending machine. In German.",
+          "url": "https://www.marktspiegel.de/nuernberg/c-freizeit-und-sport/eigensinnige-kaffeemaschine-im-zukunftsmuseum-fordert-mehr-respekt_a121383",
+          "works": [
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "Info-Lux · KIKK Festival in Namur",
+          "note": "A photographic tour of the festival with a stop at Le Delta. In French.",
+          "event": {
+            "name": "KIKK Festival",
+            "location": "Le Delta, Namur, Belgium",
+            "startDate": "2026-10-22",
+            "endDate": "2026-10-25"
+          },
+          "url": "https://www.info-lux.com/kikk-festival-namur-2026-reportage-photos/pays/belgique/wallonie/province-de-namur/namur/",
+          "works": [
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "Creative Tourist · The exhibition at FACT",
+          "note": "A visitor’s introduction to the works in Liverpool.",
+          "url": "https://www.creativetourist.com/event/can-meeple-escape-the-neurophoria/",
+          "works": [
+            "coffee-machine",
+            "life-on"
+          ]
+        },
+        {
+          "title": "Kronen Zeitung · At the Lentos Kunstmuseum",
+          "note": "A brief encounter with Coffee Machine at the Prix Ars Electronica exhibition. In German.",
+          "url": "https://www.krone.at/3512803",
+          "works": [
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "FACT · Coffee Machine",
+          "note": "The museum’s record of the 2023 installation and its production with support from iii.",
+          "featured": true,
+          "url": "https://www.fact.co.uk/artwork/coffee-machine-2023",
+          "works": [
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "FACT · Can Meeple Escape the Neurophoria?",
+          "note": "Life on FACT and Coffee Machine in the same exhibition, Liverpool, 2026.",
+          "event": {
+            "name": "Can Meeple Escape the Neurophoria?",
+            "location": "FACT, Liverpool, UK",
+            "startDate": "2026-02-06",
+            "endDate": "2026-04-26"
+          },
+          "url": "https://www.fact.co.uk/event/can-meeple-escape-the-neurophoria",
+          "works": [
+            "life-on",
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "FACT · Exhibition guide (PDF)",
+          "note": "The Liverpool gallery texts on Coffee Machine and Life on FACT. See pages 6 and 7.",
+          "url": "https://cdn.fact.co.uk/uploads/documents/Can-Meeple-Escape-the-Neurophoria-Gallery-Guide.pdf?v=1777027930#page=6",
+          "works": [
+            "coffee-machine",
+            "life-on"
+          ]
+        },
+        {
+          "title": "Prix Ars Electronica · Interactive Art +",
+          "note": "The archive entry for Conversations Beyond the Ordinary, awarded an Honorary Mention in 2024.",
+          "url": "https://archive.aec.at/prix/290645/",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "Prix Ars Electronica · Festival catalogue (PDF)",
+          "note": "The illustrated entry for Conversations Beyond the Ordinary, printed page 76.",
+          "url": "https://ars.electronica.art/hope/files/2024/08/prix2024.pdf#page=77",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "Ars Electronica · Conversations Beyond the Ordinary",
+          "note": "The break room at the 2024 festival in Linz.",
+          "event": {
+            "name": "Prix Ars Electronica Exhibition",
+            "location": "Lentos Kunstmuseum, Linz, Austria",
+            "startDate": "2024-09-04",
+            "endDate": "2024-09-08"
+          },
+          "url": "https://ars.electronica.art/hope/en/conversations-beyond-the-ordinary/",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "Lentos Kunstmuseum · Prix Ars Electronica Exhibition (PDF)",
+          "note": "The three appliances and the break room at the museum in Linz. Page 13.",
+          "url": "https://www.lentos.at/assets/media/Pressetext-EN-Prix-Ars-Electronica-Ausstellung_2024-09-02-103957_fkej.pdf#page=13",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "iii · Conversations Beyond the Ordinary (film)",
+          "note": "A short documentary about Coffee Machine, Copy Machine and Microwave, published by Jan Zuiderveld.",
+          "url": "https://www.youtube.com/watch?v=D5lX7_8Jlz0",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "Ars Electronica Center · Hello Worlds!",
+          "note": "The three machines in the museum’s Hello Worlds, Hello You section.",
+          "url": "https://ars.electronica.art/center/en/conversations-beyond-the-ordinary/",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "Royal Academy of Art, The Hague · Dream Machine",
+          "note": "The 2023 graduation catalogue describes the drawing table and points visitors towards a second machine.",
+          "url": "https://graduation.kabk.nl/2023/jan-zuiderveld",
+          "works": [
+            "copy-machine",
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "Deutsches Museum Nürnberg · Eigensinnige Kaffeemaschine",
+          "note": "A vending machine with a will of its own in the Zukunftsmuseum. In German.",
+          "event": {
+            "name": "Eigensinnige Kaffeemaschine",
+            "location": "Deutsches Museum Nürnberg, Germany",
+            "startDate": "2025-04-29",
+            "endDate": "2025-06-29"
+          },
+          "url": "https://www.deutsches-museum.de/nuernberg/aktuell/eigensinnige-ki-kaffeemaschine",
+          "works": [
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "Kumu Art Museum · Triumph of Galatea",
+          "note": "The artists and curatorial premise of the exhibition on art in the age of artificial intelligence in Tallinn.",
+          "event": {
+            "name": "Triumph of Galatea. Art in the Age of Artificial Intelligence",
+            "location": "Kumu Art Museum, Tallinn, Estonia",
+            "startDate": "2026-02-13",
+            "endDate": "2026-08-09"
+          },
+          "url": "https://kunstimuuseum.ekm.ee/en/syndmus/triumph-of-galatea-art-in-the-age-of-artificial-intelligence/",
+          "works": [
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "De Brakke Grond · Beyond the Black Box",
+          "note": "An encounter with a coffee machine in Amsterdam.",
+          "url": "https://brakkegrond.nl/agenda/614/jan-zuiderveld",
+          "works": [
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "iii · Coffee Machine",
+          "note": "The project at the Instrument Inventors Initiative in The Hague.",
+          "url": "https://instrumentinventors.org/project/coffee-machine/",
+          "works": [
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "iii · Residency report (PDF)",
+          "note": "The development of Microwave alongside the coffee machine and photocopier. Printed page 37.",
+          "url": "https://instrumentinventors.org/wp-content/uploads/2025/02/iii-annual-report_241209_resized_with_tables.pdf#page=39",
+          "works": [
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "PublicSpaces · Coffee Machine",
+          "note": "The installation at a conference about the public internet.",
+          "url": "https://conference.publicspaces.net/en/session/coffee-machine",
+          "works": [
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "38C3 · Coffee Machine",
+          "note": "The vending machine at Chaos Communication Congress in Hamburg. In German.",
+          "url": "https://events.ccc.de/congress/2024/hub/de/project/coffee-machine/",
+          "works": [
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "re:publica · Coffee Machine",
+          "note": "The Berlin programme entry for the installation.",
+          "url": "https://re-publica.com/en/node/10763",
+          "works": [
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "Maker Faire · Coffee Machine",
+          "note": "The Delft presentation of Coffee Machine. In Dutch.",
+          "url": "https://makerfaire.com/yearbook/projects/coffeemachine-2026/",
+          "works": [
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "Traumburg Festival · Coffee Machine",
+          "note": "A conversation about the machine’s working conditions at the festival in Dornburg.",
+          "url": "https://www.traumburg.net/artist/jan-zuiderveld",
+          "works": [
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "Oyfo · AI-Catcher (PDF)",
+          "note": "The museum in Hengelo on an exhibition bringing together Tom White, Telemagic and Jan Zuiderveld. In Dutch, printed pages 22 and 23.",
+          "url": "https://www.oyfo.nl/download/92c22ea7201dcdb66c7fb20ead89dc6d42041.pdf#page=12",
+          "works": [
+            "coffee-machine"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "name": "KIKK Festival",
+          "location": "Le Delta, Namur, Belgium",
+          "startDate": "2026-10-22",
+          "endDate": "2026-10-25",
+          "url": "https://www.info-lux.com/kikk-festival-namur-2026-reportage-photos/pays/belgique/wallonie/province-de-namur/namur/"
+        },
+        {
+          "name": "Triumph of Galatea. Art in the Age of Artificial Intelligence",
+          "location": "Kumu Art Museum, Tallinn, Estonia",
+          "startDate": "2026-02-13",
+          "endDate": "2026-08-09",
+          "url": "https://kunstimuuseum.ekm.ee/en/syndmus/triumph-of-galatea-art-in-the-age-of-artificial-intelligence/"
+        },
+        {
+          "name": "Can Meeple Escape the Neurophoria?",
+          "location": "FACT, Liverpool, UK",
+          "startDate": "2026-02-06",
+          "endDate": "2026-04-26",
+          "url": "https://www.fact.co.uk/event/can-meeple-escape-the-neurophoria"
+        },
+        {
+          "name": "Eigensinnige Kaffeemaschine",
+          "location": "Deutsches Museum Nürnberg, Germany",
+          "startDate": "2025-04-29",
+          "endDate": "2025-06-29",
+          "url": "https://www.deutsches-museum.de/nuernberg/aktuell/eigensinnige-ki-kaffeemaschine"
+        },
+        {
+          "name": "Prix Ars Electronica Exhibition",
+          "location": "Lentos Kunstmuseum, Linz, Austria",
+          "startDate": "2024-09-04",
+          "endDate": "2024-09-08",
+          "url": "https://ars.electronica.art/hope/en/conversations-beyond-the-ordinary/"
+        }
+      ]
     },
     {
       "slug": "copy-machine",
       "title": "Copy Machine",
+      "description": "Visitors feed hand-drawn sketches into Jan Zuiderveld’s Copy Machine. A modified Xerox photocopier prints its own interpretation of each drawing.",
       "url": "https://warana.xyz/read/copy-machine/",
       "markdown": "https://warana.xyz/read/copy-machine/index.md",
+      "kind": "work",
+      "language": "en",
       "visual": "https://warana.xyz/#/copy",
-      "indexable": true
+      "indexable": true,
+      "summary": "You make a drawing. The photocopier takes a few liberties. The print comes out looking considerably more accomplished. Is it still yours?",
+      "medium": "Participatory installation with a Xerox photocopier, paper, drawing materials and generative AI",
+      "aliases": [
+        "Dream Machine"
+      ],
+      "topics": [
+        "authorship",
+        "printmaking",
+        "human–computer collaboration",
+        "machine learning"
+      ],
+      "creators": [
+        "Jan Zuiderveld"
+      ],
+      "image": {
+        "path": "/assets/copy_placeholder-B2pZ11Co.png",
+        "url": "https://warana.xyz/assets/copy_placeholder-B2pZ11Co.png",
+        "alt": "A modified Xerox photocopier in Copy Machine"
+      },
+      "references": [
+        {
+          "title": "Ars Electronica · When Machines Step Out of Line",
+          "note": "Museum educator Sonja Bailer describes the moments between confusion and laughter in front of three appliances.",
+          "url": "https://ars.electronica.art/aeblog/en/2026/11/23/cutting-edge-when-machines-step-out-of-line/",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "Arab News · The photocopier in Doha",
+          "note": "Hams Saleh asks Jan Zuiderveld why an image on a screen became more persuasive on a sheet of paper. The article calls the installation Machine-Aided Creativity.",
+          "url": "https://www.arabnews.com/art-culture/jan-zuiderveld-blends-ai-and-creativity-in-interactive-installation-in-qatar-2589912",
+          "works": [
+            "copy-machine"
+          ]
+        },
+        {
+          "title": "STIRworld · Ai or Nay?",
+          "note": "Curator Jack Thomas Taylor asks what people in Doha do with the drawings they get back from Dream Machine.",
+          "url": "https://www.stirworld.com/see-features-ai-or-nay-at-media-majlis-examines-ai-s-place-in-art-and-media",
+          "works": [
+            "copy-machine"
+          ]
+        },
+        {
+          "title": "plusinsight · Conversations Beyond the Ordinary",
+          "note": "A German account of the encounter with three unruly appliances at Lentos.",
+          "url": "https://plusinsight.de/2024/09/ars-electronica-2024-conversations-beyond-the-ordinary-jan-zuiderveld-nl/",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "Glamcult · BODEGA is here",
+          "note": "Grace Powell talks to the organisers of a club night in Amsterdam with a photocopier on the bill.",
+          "url": "https://www.glamcult.com/articles/bodega-is-here/",
+          "works": [
+            "copy-machine"
+          ]
+        },
+        {
+          "title": "Prix Ars Electronica · Interactive Art +",
+          "note": "The archive entry for Conversations Beyond the Ordinary, awarded an Honorary Mention in 2024.",
+          "url": "https://archive.aec.at/prix/290645/",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "Prix Ars Electronica · Festival catalogue (PDF)",
+          "note": "The illustrated entry for Conversations Beyond the Ordinary, printed page 76.",
+          "url": "https://ars.electronica.art/hope/files/2024/08/prix2024.pdf#page=77",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "Ars Electronica · Conversations Beyond the Ordinary",
+          "note": "The break room at the 2024 festival in Linz.",
+          "event": {
+            "name": "Prix Ars Electronica Exhibition",
+            "location": "Lentos Kunstmuseum, Linz, Austria",
+            "startDate": "2024-09-04",
+            "endDate": "2024-09-08"
+          },
+          "url": "https://ars.electronica.art/hope/en/conversations-beyond-the-ordinary/",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "Lentos Kunstmuseum · Prix Ars Electronica Exhibition (PDF)",
+          "note": "The three appliances and the break room at the museum in Linz. Page 13.",
+          "url": "https://www.lentos.at/assets/media/Pressetext-EN-Prix-Ars-Electronica-Ausstellung_2024-09-02-103957_fkej.pdf#page=13",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "iii · Conversations Beyond the Ordinary (film)",
+          "note": "A short documentary about Coffee Machine, Copy Machine and Microwave, published by Jan Zuiderveld.",
+          "url": "https://www.youtube.com/watch?v=D5lX7_8Jlz0",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "Ars Electronica Center · Hello Worlds!",
+          "note": "The three machines in the museum’s Hello Worlds, Hello You section.",
+          "url": "https://ars.electronica.art/center/en/conversations-beyond-the-ordinary/",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "Northwestern University in Qatar · Ai or Nay? Artificial vs. Intelligent",
+          "note": "The Media Majlis Museum lists the photocopier under its earlier name, Dream Machine.",
+          "event": {
+            "name": "Ai or Nay? Artificial vs. Intelligent",
+            "location": "Media Majlis Museum, Northwestern University in Qatar, Doha, Qatar",
+            "startDate": "2025-01-15",
+            "endDate": "2025-05-15"
+          },
+          "url": "https://www.qatar.northwestern.edu/news/articles/2025/1-mm-ai-or-nay.html",
+          "works": [
+            "copy-machine"
+          ]
+        },
+        {
+          "title": "Royal Academy of Art, The Hague · Dream Machine",
+          "note": "The 2023 graduation catalogue describes the drawing table and points visitors towards a second machine.",
+          "url": "https://graduation.kabk.nl/2023/jan-zuiderveld",
+          "works": [
+            "copy-machine",
+            "coffee-machine"
+          ]
+        },
+        {
+          "title": "iii · Residency report (PDF)",
+          "note": "The development of Microwave alongside the coffee machine and photocopier. Printed page 37.",
+          "url": "https://instrumentinventors.org/wp-content/uploads/2025/02/iii-annual-report_241209_resized_with_tables.pdf#page=39",
+          "works": [
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "PublicSpaces · Dream Machine",
+          "note": "A hacked photocopier in the 2023 art programme at Pakhuis de Zwijger, Amsterdam.",
+          "url": "https://conference.publicspaces.net/en/session/art-fair-2",
+          "works": [
+            "copy-machine"
+          ]
+        },
+        {
+          "title": "Amsterdams Fonds voor de Kunst · BODEGA",
+          "note": "Dream Machine at ISO Amsterdam on 17 December 2022. In Dutch.",
+          "url": "https://www.amsterdamsfondsvoordekunst.nl/over-afk/meer-informatie-over-het-fonds/kalender/bodega/",
+          "works": [
+            "copy-machine"
+          ]
+        },
+        {
+          "title": "Maker Faire · Copy Machine",
+          "note": "The Delft presentation of the photocopier. In Dutch.",
+          "url": "https://makerfaire.com/yearbook/projects/copymachine-2026/",
+          "works": [
+            "copy-machine"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "name": "Ai or Nay? Artificial vs. Intelligent",
+          "location": "Media Majlis Museum, Northwestern University in Qatar, Doha, Qatar",
+          "startDate": "2025-01-15",
+          "endDate": "2025-05-15",
+          "url": "https://www.qatar.northwestern.edu/news/articles/2025/1-mm-ai-or-nay.html"
+        },
+        {
+          "name": "Prix Ars Electronica Exhibition",
+          "location": "Lentos Kunstmuseum, Linz, Austria",
+          "startDate": "2024-09-04",
+          "endDate": "2024-09-08",
+          "url": "https://ars.electronica.art/hope/en/conversations-beyond-the-ordinary/"
+        }
+      ]
     },
     {
       "slug": "microwave",
       "title": "Microwave",
+      "description": "In Jan Zuiderveld’s Microwave, visitors put objects inside a kitchen appliance that interviews them for a live AI-generated podcast about consumer culture.",
       "url": "https://warana.xyz/read/microwave/",
       "markdown": "https://warana.xyz/read/microwave/index.md",
+      "kind": "work",
+      "language": "en",
       "visual": "https://warana.xyz/#/microwave",
-      "indexable": true
+      "indexable": true,
+      "summary": "You put two objects in a microwave and close the door. They’re on a podcast. The host is delighted to have them and particularly enthusiastic about their manufacturers.",
+      "medium": "Interactive sound installation, microwave oven and AI-generated conversation",
+      "topics": [
+        "synthetic media",
+        "consumer culture",
+        "advertising",
+        "satire"
+      ],
+      "creators": [
+        "Jan Zuiderveld"
+      ],
+      "image": {
+        "path": "/assets/microwave_placeholder-CLRDf1gf.png",
+        "url": "https://warana.xyz/assets/microwave_placeholder-CLRDf1gf.png",
+        "alt": "The microwave oven that hosts a podcast"
+      },
+      "references": [
+        {
+          "title": "Ars Electronica · When Machines Step Out of Line",
+          "note": "Museum educator Sonja Bailer describes the moments between confusion and laughter in front of three appliances.",
+          "url": "https://ars.electronica.art/aeblog/en/2026/11/23/cutting-edge-when-machines-step-out-of-line/",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "plusinsight · Conversations Beyond the Ordinary",
+          "note": "A German account of the encounter with three unruly appliances at Lentos.",
+          "url": "https://plusinsight.de/2024/09/ars-electronica-2024-conversations-beyond-the-ordinary-jan-zuiderveld-nl/",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "Prix Ars Electronica · Interactive Art +",
+          "note": "The archive entry for Conversations Beyond the Ordinary, awarded an Honorary Mention in 2024.",
+          "url": "https://archive.aec.at/prix/290645/",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "Prix Ars Electronica · Festival catalogue (PDF)",
+          "note": "The illustrated entry for Conversations Beyond the Ordinary, printed page 76.",
+          "url": "https://ars.electronica.art/hope/files/2024/08/prix2024.pdf#page=77",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "Ars Electronica · Conversations Beyond the Ordinary",
+          "note": "The break room at the 2024 festival in Linz.",
+          "event": {
+            "name": "Prix Ars Electronica Exhibition",
+            "location": "Lentos Kunstmuseum, Linz, Austria",
+            "startDate": "2024-09-04",
+            "endDate": "2024-09-08"
+          },
+          "url": "https://ars.electronica.art/hope/en/conversations-beyond-the-ordinary/",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "Lentos Kunstmuseum · Prix Ars Electronica Exhibition (PDF)",
+          "note": "The three appliances and the break room at the museum in Linz. Page 13.",
+          "url": "https://www.lentos.at/assets/media/Pressetext-EN-Prix-Ars-Electronica-Ausstellung_2024-09-02-103957_fkej.pdf#page=13",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "iii · Conversations Beyond the Ordinary (film)",
+          "note": "A short documentary about Coffee Machine, Copy Machine and Microwave, published by Jan Zuiderveld.",
+          "url": "https://www.youtube.com/watch?v=D5lX7_8Jlz0",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "Ars Electronica Center · Hello Worlds!",
+          "note": "The three machines in the museum’s Hello Worlds, Hello You section.",
+          "url": "https://ars.electronica.art/center/en/conversations-beyond-the-ordinary/",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "iii · Residency report (PDF)",
+          "note": "The development of Microwave alongside the coffee machine and photocopier. Printed page 37.",
+          "url": "https://instrumentinventors.org/wp-content/uploads/2025/02/iii-annual-report_241209_resized_with_tables.pdf#page=39",
+          "works": [
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "name": "Prix Ars Electronica Exhibition",
+          "location": "Lentos Kunstmuseum, Linz, Austria",
+          "startDate": "2024-09-04",
+          "endDate": "2024-09-08",
+          "url": "https://ars.electronica.art/hope/en/conversations-beyond-the-ordinary/"
+        }
+      ]
     },
     {
       "slug": "this-is-not-a-fish",
       "title": "This is not a fish",
+      "description": "Jan Zuiderveld turns a Big Mouth Billy Bass into a performer. The animatronic fish improvises songs from visitors’ stories in This is not a fish.",
       "url": "https://warana.xyz/read/this-is-not-a-fish/",
       "markdown": "https://warana.xyz/read/this-is-not-a-fish/index.md",
+      "kind": "work",
+      "language": "en",
       "visual": "https://warana.xyz/#/fish",
-      "indexable": true
+      "indexable": true,
+      "summary": "A plastic fish on the wall sings a song about something you’ve just told it. The tune is for you. The performance is for everybody else.",
+      "medium": "Interactive installation with an animatronic singing fish, conversation and generated music",
+      "topics": [
+        "personalisation",
+        "social media",
+        "parasocial relationships",
+        "performance"
+      ],
+      "creators": [
+        "Jan Zuiderveld"
+      ],
+      "image": {
+        "path": "/assets/fish_placeholder-BH16s3os.png",
+        "url": "https://warana.xyz/assets/fish_placeholder-BH16s3os.png",
+        "alt": "An animatronic singing fish mounted on a plaque"
+      },
+      "references": [],
+      "events": []
     },
     {
       "slug": "conversations-beyond-the-ordinary",
       "title": "Conversations Beyond the Ordinary",
+      "description": "Jan Zuiderveld’s Conversations Beyond the Ordinary brings a talking coffee machine, a creative photocopier and a podcasting microwave into an office break room.",
       "url": "https://warana.xyz/read/conversations-beyond-the-ordinary/",
       "markdown": "https://warana.xyz/read/conversations-beyond-the-ordinary/index.md",
+      "kind": "work",
+      "language": "en",
       "visual": "https://warana.xyz/#/conversations-beyond-the-ordinary",
-      "indexable": true
+      "indexable": true,
+      "summary": "Three appliances share an office break room. You have to win over the coffee machine, share authorship with the photocopier and find a guest for the microwave’s podcast.",
+      "medium": "Ensemble of three interactive installations with embodied AI",
+      "award": "Honorary Mention, Interactive Art +, Prix Ars Electronica 2024",
+      "topics": [
+        "everyday technology",
+        "technological animism",
+        "office rituals",
+        "participation"
+      ],
+      "creators": [
+        "Jan Zuiderveld"
+      ],
+      "image": {
+        "path": "/assets/conversations_placeholder-CMj-l9f0.png",
+        "url": "https://warana.xyz/assets/conversations_placeholder-CMj-l9f0.png",
+        "alt": "The three machines in Conversations Beyond the Ordinary"
+      },
+      "references": [
+        {
+          "title": "Ars Electronica · When Machines Step Out of Line",
+          "note": "Museum educator Sonja Bailer describes the moments between confusion and laughter in front of three appliances.",
+          "url": "https://ars.electronica.art/aeblog/en/2026/11/23/cutting-edge-when-machines-step-out-of-line/",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "plusinsight · Conversations Beyond the Ordinary",
+          "note": "A German account of the encounter with three unruly appliances at Lentos.",
+          "url": "https://plusinsight.de/2024/09/ars-electronica-2024-conversations-beyond-the-ordinary-jan-zuiderveld-nl/",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "Prix Ars Electronica · Interactive Art +",
+          "note": "The archive entry for Conversations Beyond the Ordinary, awarded an Honorary Mention in 2024.",
+          "url": "https://archive.aec.at/prix/290645/",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "Prix Ars Electronica · Jury statements, 2024",
+          "note": "The jury on the appeal of anthropomorphic appliances. See Interactive Art +.",
+          "url": "https://ars.electronica.art/prix/en/jurystatements/statements2024/",
+          "works": [
+            "conversations-beyond-the-ordinary"
+          ]
+        },
+        {
+          "title": "Prix Ars Electronica · Festival catalogue (PDF)",
+          "note": "The illustrated entry for Conversations Beyond the Ordinary, printed page 76.",
+          "url": "https://ars.electronica.art/hope/files/2024/08/prix2024.pdf#page=77",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "Ars Electronica · Conversations Beyond the Ordinary",
+          "note": "The break room at the 2024 festival in Linz.",
+          "event": {
+            "name": "Prix Ars Electronica Exhibition",
+            "location": "Lentos Kunstmuseum, Linz, Austria",
+            "startDate": "2024-09-04",
+            "endDate": "2024-09-08"
+          },
+          "url": "https://ars.electronica.art/hope/en/conversations-beyond-the-ordinary/",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "Lentos Kunstmuseum · Prix Ars Electronica Exhibition (PDF)",
+          "note": "The three appliances and the break room at the museum in Linz. Page 13.",
+          "url": "https://www.lentos.at/assets/media/Pressetext-EN-Prix-Ars-Electronica-Ausstellung_2024-09-02-103957_fkej.pdf#page=13",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "iii · Conversations Beyond the Ordinary (film)",
+          "note": "A short documentary about Coffee Machine, Copy Machine and Microwave, published by Jan Zuiderveld.",
+          "url": "https://www.youtube.com/watch?v=D5lX7_8Jlz0",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "Ars Electronica Center · Hello Worlds!",
+          "note": "The three machines in the museum’s Hello Worlds, Hello You section.",
+          "url": "https://ars.electronica.art/center/en/conversations-beyond-the-ordinary/",
+          "works": [
+            "conversations-beyond-the-ordinary",
+            "coffee-machine",
+            "copy-machine",
+            "microwave"
+          ]
+        },
+        {
+          "title": "Ars Electronica Festival · Hello Worlds!",
+          "note": "A return to Linz for the 2026 festival programme.",
+          "url": "https://ars.electronica.art/negotiatinghumanity/en/view/conversations-beyond-the-ordinary-3d438ddb450c8023be28fa1d5e6650db/",
+          "works": [
+            "conversations-beyond-the-ordinary"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "name": "Prix Ars Electronica Exhibition",
+          "location": "Lentos Kunstmuseum, Linz, Austria",
+          "startDate": "2024-09-04",
+          "endDate": "2024-09-08",
+          "url": "https://ars.electronica.art/hope/en/conversations-beyond-the-ordinary/"
+        }
+      ]
     },
     {
       "slug": "shedrick",
       "title": "Shedrick",
+      "description": "Shedrick, a talking shed by Jan Zuiderveld at Waking Life 2024, asks visitors what they want before deciding whether to unlock the door.",
       "url": "https://warana.xyz/read/shedrick/",
       "markdown": "https://warana.xyz/read/shedrick/index.md",
+      "kind": "work",
+      "language": "en",
       "visual": "https://warana.xyz/#/shedrick",
-      "indexable": true
+      "indexable": true,
+      "summary": "You ring the doorbell. The shed wakes up and asks what you want. It would help to think of something a shed can give you without having to leave the premises.",
+      "medium": "Interactive architectural installation with a talking shed, doorbell and lock",
+      "year": 2024,
+      "topics": [
+        "hospitality",
+        "access",
+        "conversation",
+        "intimacy"
+      ],
+      "creators": [
+        "Jan Zuiderveld"
+      ],
+      "image": {
+        "path": "/assets/shedrick_placeholder-ChRpYPLi.png",
+        "url": "https://warana.xyz/assets/shedrick_placeholder-ChRpYPLi.png",
+        "alt": "Shedrick at Waking Life in Portugal"
+      },
+      "references": [],
+      "events": []
     },
     {
       "slug": "touching-distance",
       "title": "Touching Distance",
+      "description": "Touching Distance · Project archive in preparation.",
       "url": "https://warana.xyz/read/touching-distance/",
       "markdown": "https://warana.xyz/read/touching-distance/index.md",
+      "kind": "page",
+      "language": "en",
       "visual": "https://warana.xyz/#/touching",
       "indexable": false
     },
     {
       "slug": "lasers",
       "title": "Lasers",
+      "description": "Lasers · Project archive in preparation.",
       "url": "https://warana.xyz/read/lasers/",
       "markdown": "https://warana.xyz/read/lasers/index.md",
+      "kind": "page",
+      "language": "en",
       "visual": "https://warana.xyz/#/lasers",
       "indexable": false
     },
     {
-      "slug": "about",
-      "title": "About Warana",
-      "url": "https://warana.xyz/read/about/",
-      "markdown": "https://warana.xyz/read/about/index.md",
-      "visual": "https://warana.xyz/#/about",
+      "slug": "essays",
+      "title": "Essays",
+      "description": "Ten short essays on Jan Zuiderveld’s interactive installations, generated at his request. On emotional labour, artificial intelligence, authorship and surveillance.",
+      "url": "https://warana.xyz/read/essays/",
+      "markdown": "https://warana.xyz/read/essays/index.md",
+      "kind": "page",
+      "language": "en",
+      "visual": "https://warana.xyz/",
       "indexable": true
     },
     {
+      "slug": "press",
+      "title": "Interviews and references",
+      "description": "Interviews with Jan Zuiderveld, exhibition reviews, museum records, workshops and research on interactive installation art and artificial intelligence.",
+      "url": "https://warana.xyz/read/press/",
+      "markdown": "https://warana.xyz/read/press/index.md",
+      "kind": "page",
+      "language": "en",
+      "visual": "https://warana.xyz/",
+      "indexable": true
+    },
+    {
+      "slug": "about",
+      "title": "Jan Zuiderveld",
+      "description": "Jan Zuiderveld is a Dutch artist and researcher working with interactive installations, behavioural psychology and embodied AI. Profile, contact, exhibitions and research.",
+      "url": "https://warana.xyz/read/about/",
+      "markdown": "https://warana.xyz/read/about/index.md",
+      "kind": "page",
+      "language": "en",
+      "visual": "https://warana.xyz/#/about",
+      "indexable": true,
+      "biography": "Jan Zuiderveld is a Dutch artist and researcher working at the intersection of artificial intelligence, behavioural psychology and contemporary installation art. His practice investigates the emergence of technological animism in everyday life.\n\nWorking with vending machines, photocopiers, surveillance cameras and other familiar infrastructures, Zuiderveld stages encounters in which humans find themselves negotiating new social relationships with intelligent objects. His installations explore how humour, vulnerability, authority and apparent autonomy transform our willingness to attribute agency and emotional significance to machines.\n\nHis work contributes to contemporary debates around machine consciousness, algorithmic intimacy, posthumanism and the changing politics of human-machine relations.",
+      "folio": "Artist and founder of Warana Studio"
+    },
+    {
       "slug": "upcoming",
-      "title": "Upcoming and ongoing",
+      "title": "Exhibition calendar",
+      "description": "Exhibitions, residencies and ongoing installations by Jan Zuiderveld and collaborators, with dates and locations from the studio calendar.",
       "url": "https://warana.xyz/read/upcoming/",
       "markdown": "https://warana.xyz/read/upcoming/index.md",
+      "kind": "page",
+      "language": "en",
       "visual": "https://warana.xyz/#/up",
       "indexable": true
     },
     {
       "slug": "presentations",
       "title": "All presentations",
+      "description": "Exhibitions, talks, workshops and residencies by Jan Zuiderveld. Follow the work titles to read about the installations and see their documentation.",
       "url": "https://warana.xyz/read/presentations/",
       "markdown": "https://warana.xyz/read/presentations/index.md",
+      "kind": "page",
+      "language": "en",
       "visual": "https://warana.xyz/#/presentations",
       "indexable": true
     },
     {
+      "slug": "essays/who-serves-whom",
+      "title": "Who Serves Whom?",
+      "description": "Jan Zuiderveld’s Coffee Machine turns a queue into an audience. An essay on hospitality, emotional labour and the peculiar demands of automated service.",
+      "url": "https://warana.xyz/read/essays/who-serves-whom/",
+      "markdown": "https://warana.xyz/read/essays/who-serves-whom/index.md",
+      "kind": "essay",
+      "language": "en",
+      "visual": "https://warana.xyz/",
+      "indexable": true,
+      "subject": "The emotional labour of automation",
+      "summary": "In the time it takes a vending machine to reject one customer, it can train an entire queue.",
+      "topics": [
+        "emotional labour",
+        "hospitality",
+        "automation",
+        "refusal"
+      ],
+      "works": [
+        "coffee-machine"
+      ],
+      "references": [
+        {
+          "title": "The Managed Heart",
+          "url": "https://www.ucpress.edu/books/the-managed-heart/paper"
+        }
+      ],
+      "folio": "Essay 01 / 10   ·   Jan Zuiderveld"
+    },
+    {
+      "slug": "essays/when-objects-start-wanting-things",
+      "title": "When Objects Start Wanting Things",
+      "description": "What makes an everyday object feel alive? Jan Zuiderveld’s talking shed and a coffee machine complicate the usual tests for agency and machine consciousness.",
+      "url": "https://warana.xyz/read/essays/when-objects-start-wanting-things/",
+      "markdown": "https://warana.xyz/read/essays/when-objects-start-wanting-things/index.md",
+      "kind": "essay",
+      "language": "en",
+      "visual": "https://warana.xyz/",
+      "indexable": true,
+      "subject": "How objects come to feel alive",
+      "summary": "A shed acquires a private life through the addition of a doorbell.",
+      "topics": [
+        "perceived aliveness",
+        "agency",
+        "machine consciousness",
+        "anthropomorphism"
+      ],
+      "works": [
+        "shedrick",
+        "coffee-machine"
+      ],
+      "references": [
+        {
+          "title": "Pygmies",
+          "url": "https://www.silent-frame.com/articles/pygmies-soren-pors-aparna-rao"
+        }
+      ],
+      "folio": "Essay 02 / 10   ·   Jan Zuiderveld"
+    },
+    {
+      "slug": "essays/the-audience-is-the-performance",
+      "title": "The Audience Is the Performance",
+      "description": "A singing fish, a sitcom and an involuntary audience. An essay on audience participation, embarrassment and the people just outside the frame of interactive art.",
+      "url": "https://warana.xyz/read/essays/the-audience-is-the-performance/",
+      "markdown": "https://warana.xyz/read/essays/the-audience-is-the-performance/index.md",
+      "kind": "essay",
+      "language": "en",
+      "visual": "https://warana.xyz/",
+      "indexable": true,
+      "subject": "Participation and embarrassment",
+      "summary": "An animatronic fish performs a song about you. Everybody turns to watch your face.",
+      "topics": [
+        "participatory art",
+        "public performance",
+        "social choreography",
+        "personalisation"
+      ],
+      "works": [
+        "this-is-not-a-fish"
+      ],
+      "references": [
+        {
+          "title": "The Laughing Room",
+          "url": "https://arts.mit.edu/the-laughing-room/"
+        }
+      ],
+      "folio": "Essay 03 / 10   ·   Jan Zuiderveld"
+    },
+    {
+      "slug": "essays/the-intimacy-of-surveillance",
+      "title": "The Intimacy of Surveillance",
+      "description": "On surveillance, consent and synthetic voices in Jan Zuiderveld’s Personal Audio Guide and the people behind the smart home in Lauren Lee McCarthy’s SOMEONE.",
+      "url": "https://warana.xyz/read/essays/the-intimacy-of-surveillance/",
+      "markdown": "https://warana.xyz/read/essays/the-intimacy-of-surveillance/index.md",
+      "kind": "essay",
+      "language": "en",
+      "visual": "https://warana.xyz/",
+      "indexable": true,
+      "subject": "Voice cloning and consent",
+      "summary": "How do you withdraw consent from someone who’s afraid to die?",
+      "topics": [
+        "surveillance",
+        "consent",
+        "algorithmic intimacy",
+        "voice cloning"
+      ],
+      "works": [
+        "personal-audio-guide"
+      ],
+      "references": [
+        {
+          "title": "SOMEONE",
+          "url": "https://get-lauren.net/SOMEONE"
+        }
+      ],
+      "folio": "Essay 04 / 10   ·   Jan Zuiderveld"
+    },
+    {
+      "slug": "essays/artificial-intelligence-beyond-the-screen",
+      "title": "Artificial Intelligence Beyond the Screen",
+      "description": "How does an AI installation move? On embodied intelligence, a broadcast camera that recruits its own crew and the hinges of a sculpture by Lygia Clark.",
+      "url": "https://warana.xyz/read/essays/artificial-intelligence-beyond-the-screen/",
+      "markdown": "https://warana.xyz/read/essays/artificial-intelligence-beyond-the-screen/index.md",
+      "kind": "essay",
+      "language": "en",
+      "visual": "https://warana.xyz/",
+      "indexable": true,
+      "subject": "Embodied AI in a gallery",
+      "summary": "Give a camera a motor and you’ll have to teach it to avoid people. Give it a voice and it can ask for a lift.",
+      "topics": [
+        "embodied AI",
+        "interactive sculpture",
+        "physical computing",
+        "human–robot interaction"
+      ],
+      "works": [
+        "life-on"
+      ],
+      "references": [
+        {
+          "title": "Sundial",
+          "url": "https://portal.lygiaclark.org.br/acervo/113/relogio-de-sol-sobre-o-redondo"
+        },
+        {
+          "title": "embodied artificial intelligence",
+          "url": "https://ars.electronica.art/hope/en/events/artificial-physical-intelligence/"
+        },
+        {
+          "title": "interview at SIGN",
+          "url": "https://sign2.nl/websign/publicaties/breathing-life-into-the-machine-by-martina-denegri-and-jemin-kim/"
+        }
+      ],
+      "folio": "Essay 05 / 10   ·   Jan Zuiderveld"
+    },
+    {
+      "slug": "essays/can-a-machine-have-a-bad-day",
+      "title": "Can a Machine Have a Bad Day?",
+      "description": "A small maintenance problem in interactive art. How can you tell a faulty vending machine from one that has decided to take the afternoon off?",
+      "url": "https://warana.xyz/read/essays/can-a-machine-have-a-bad-day/",
+      "markdown": "https://warana.xyz/read/essays/can-a-machine-have-a-bad-day/index.md",
+      "kind": "essay",
+      "language": "en",
+      "visual": "https://warana.xyz/",
+      "indexable": true,
+      "subject": "Empathy for machines",
+      "summary": "An appliance with a personality makes an excellent alibi for its engineer.",
+      "topics": [
+        "humour",
+        "empathy",
+        "human–computer interaction",
+        "maintenance"
+      ],
+      "works": [
+        "coffee-machine",
+        "conversations-beyond-the-ordinary"
+      ],
+      "references": [
+        {
+          "title": "study of politeness towards computers",
+          "url": "https://www.coli.uni-saarland.de/courses/agentinteraction/contents/papers/Nass00.pdf#page=8"
+        }
+      ],
+      "folio": "Essay 06 / 10   ·   Jan Zuiderveld"
+    },
+    {
+      "slug": "essays/the-museum-looks-back",
+      "title": "The Museum Looks Back",
+      "description": "Life on FACT, Jan Zuiderveld’s live nature documentary in Liverpool, looks at museum visitors, exhibition staff and the authority of a disembodied voice.",
+      "url": "https://warana.xyz/read/essays/the-museum-looks-back/",
+      "markdown": "https://warana.xyz/read/essays/the-museum-looks-back/index.md",
+      "kind": "essay",
+      "language": "en",
+      "visual": "https://warana.xyz/",
+      "indexable": true,
+      "subject": "Machine vision and museum labour",
+      "summary": "Two people are standing very still in a gallery. One is looking at a painting. The other is paid to be there.",
+      "topics": [
+        "institutional critique",
+        "computer vision",
+        "the museum gaze",
+        "documentary"
+      ],
+      "works": [
+        "life-on"
+      ],
+      "references": [
+        {
+          "title": "FACT in Liverpool",
+          "url": "https://www.fact.co.uk/artwork/life-on-fact"
+        },
+        {
+          "title": "Museum Highlights",
+          "url": "https://www.philamuseum.org/exhibitions/museum-highlights-gallery-talk-andrea-fraser"
+        }
+      ],
+      "folio": "Essay 07 / 10   ·   Jan Zuiderveld"
+    },
+    {
+      "slug": "essays/who-gets-to-be-creative",
+      "title": "Who Gets to Be Creative?",
+      "description": "What do discarded drawings tell us about generative art? Jan Zuiderveld’s Copy Machine and the problem of measuring creativity in large language models.",
+      "url": "https://warana.xyz/read/essays/who-gets-to-be-creative/",
+      "markdown": "https://warana.xyz/read/essays/who-gets-to-be-creative/index.md",
+      "kind": "essay",
+      "language": "en",
+      "visual": "https://warana.xyz/",
+      "indexable": true,
+      "subject": "Authorship in generative art",
+      "summary": "The collection left behind by visitors to a modified Xerox photocopier has a very strict acquisitions policy.",
+      "topics": [
+        "generative art",
+        "authorship",
+        "machine creativity",
+        "printmaking"
+      ],
+      "works": [
+        "copy-machine"
+      ],
+      "references": [
+        {
+          "title": "Generative Systems",
+          "url": "https://www.fondation-langlois.org/html/e/page.php?NumPage=2003"
+        },
+        {
+          "title": "measuring creativity in language models",
+          "url": "https://aclanthology.org/2026.findings-eacl.138/"
+        },
+        {
+          "title": "the curator Jack Thomas Taylor",
+          "url": "https://www.stirworld.com/see-features-ai-or-nay-at-media-majlis-examines-ai-s-place-in-art-and-media"
+        }
+      ],
+      "folio": "Essay 08 / 10   ·   Jan Zuiderveld"
+    },
+    {
+      "slug": "essays/the-metabolism-of-intelligence",
+      "title": "The Metabolism of Intelligence",
+      "description": "Biodiesel, discarded computers and a vending machine with living neural tissue. Two installations by Jan Zuiderveld and collaborators on the material costs of computation.",
+      "url": "https://warana.xyz/read/essays/the-metabolism-of-intelligence/",
+      "markdown": "https://warana.xyz/read/essays/the-metabolism-of-intelligence/index.md",
+      "kind": "essay",
+      "language": "en",
+      "visual": "https://warana.xyz/",
+      "indexable": true,
+      "subject": "Bioart and the energy cost of AI",
+      "summary": "A machine that runs on waste, a machine that runs on living tissue and a customer whose money has a metabolism.",
+      "topics": [
+        "bioart",
+        "energy consumption",
+        "biological computing",
+        "human labour"
+      ],
+      "works": [
+        "vending-machine-organoid",
+        "biodiesellm"
+      ],
+      "references": [
+        {
+          "title": "Xinyi Zhang",
+          "url": "https://www.artofxinyi.com/organoid-vending-machine"
+        },
+        {
+          "title": "Anatomy of an AI System",
+          "url": "https://anatomyof.ai/"
+        }
+      ],
+      "folio": "Essay 09 / 10   ·   Jan Zuiderveld"
+    },
+    {
+      "slug": "essays/the-politics-of-convenience",
+      "title": "The Politics of Convenience",
+      "description": "Jan Zuiderveld’s Microwave interviews everyday objects for a podcast. An essay on convenience, consumer culture and the commercial possibilities of criticism.",
+      "url": "https://warana.xyz/read/essays/the-politics-of-convenience/",
+      "markdown": "https://warana.xyz/read/essays/the-politics-of-convenience/index.md",
+      "kind": "essay",
+      "language": "en",
+      "visual": "https://warana.xyz/",
+      "indexable": true,
+      "subject": "Advertising and synthetic media",
+      "summary": "A microwave gives consumer goods a voice. Fortunately for their manufacturers, it also conducts the interview.",
+      "topics": [
+        "consumer culture",
+        "synthetic media",
+        "advertising",
+        "platform capitalism"
+      ],
+      "works": [
+        "microwave",
+        "coffee-machine"
+      ],
+      "references": [
+        {
+          "title": "Semiotics of the Kitchen",
+          "url": "https://americanart.si.edu/artwork/semiotics-kitchen-77211"
+        },
+        {
+          "title": "exhibition at the Kumu Art Museum",
+          "url": "https://kunstimuuseum.ekm.ee/en/syndmus/triumph-of-galatea-art-in-the-age-of-artificial-intelligence/"
+        },
+        {
+          "title": "Härm later told Arterritory",
+          "url": "https://arterritory.com/en/visual_arts/topical_qa/27845-the_first_impulse_is_still_human_generated/"
+        }
+      ],
+      "folio": "Essay 10 / 10   ·   Jan Zuiderveld"
+    },
+    {
       "slug": "construction",
       "title": "Under construction",
+      "description": "A new project is in preparation.",
       "url": "https://warana.xyz/read/construction/",
       "markdown": "https://warana.xyz/read/construction/index.md",
+      "kind": "page",
+      "language": "en",
       "visual": "https://warana.xyz/#/construction",
       "indexable": false
     },
     {
       "slug": "vending-demo",
       "title": "Vending demo video",
+      "description": "Video documentation of Vending Machine Organoid.",
       "url": "https://warana.xyz/read/vending-demo/",
       "markdown": "https://warana.xyz/read/vending-demo/index.md",
+      "kind": "page",
+      "language": "en",
       "visual": "https://warana.xyz/#/vending-demo",
       "indexable": false
+    },
+    {
+      "slug": "nl",
+      "title": "Werken en teksten",
+      "description": "Interactieve installaties van Jan Zuiderveld en zijn samenwerkingspartners. Over kunstmatige intelligentie, emotionele arbeid en de sociale omgang met apparaten.",
+      "url": "https://warana.xyz/read/nl/",
+      "markdown": "https://warana.xyz/read/nl/index.md",
+      "kind": "page",
+      "language": "nl",
+      "visual": "https://warana.xyz/",
+      "indexable": true,
+      "locale": "nl_NL",
+      "summaries": {
+        "personal-audio-guide": "Het museum biedt je een gratis audiotour aan. Een uur na je bezoek gaat je telefoon. Je herkent de stem aan de andere kant meteen. Het is de jouwe.",
+        "biodiesellm": "Wat heb je nodig om een gesprek tussen taalmodellen gaande te houden? Een raffinaderij, een dieselmotor, een dynamo, afgedankte computers en iemand die de moeite neemt om het gesprek terug te lezen. Een initiatief van Gökay Atabek, in samenwerking met Jan Zuiderveld en Ritsert Mans.",
+        "vending-machine-organoid": "Met de komst van de verkoopautomaat verdween de winkelier. Xinyi Zhang en Jan Zuiderveld hebben nu menselijke hersencellen achter de toonbank aan het werk gezet.",
+        "life-on": "Een televisiecamera doet verslag van het gedrag van museumbezoekers in hun natuurlijke habitat. Hij wil graag wat dichterbij. Zou je hem even willen duwen?",
+        "coffee-machine": "Een koffieautomaat behoudt zich het recht voor om klanten te weigeren. Wie koffie wil, moet de automaat ervan overtuigen dat hij een kopje verdient. De emotionele arbeid die we doorgaans verwachten van degene achter de toonbank, komt voor rekening van de klant.",
+        "copy-machine": "Je maakt een tekening. Het kopieerapparaat veroorlooft zich een paar vrijheden. De kopie is aanmerkelijk beter gelukt. Is de tekening nog van jou?",
+        "microwave": "Je legt twee voorwerpen in de magnetron en doet het deurtje dicht. Ze zitten in een podcast. De presentator is erg blij met zijn gasten en zo mogelijk nog blijer met hun fabrikanten.",
+        "this-is-not-a-fish": "Een plastic vis aan de muur zingt een lied over iets dat je hem zojuist hebt toevertrouwd. Het lied is voor jou. Het optreden is voor de rest van de zaal.",
+        "conversations-beyond-the-ordinary": "In de kantine van een kantoor moet je de koffieautomaat voor je zien te winnen, het auteurschap van je tekening delen met het kopieerapparaat en een gast regelen voor de podcast van de magnetron.",
+        "shedrick": "Je belt aan. Het schuurtje wordt wakker en vraagt wat je wilt. Verzin bij voorkeur iets waarvoor een schuurtje de deur niet uit hoeft.",
+        "essays/who-serves-whom": "In de tijd die een automaat nodig heeft om één klant af te wijzen, kan hij een hele rij opvoeden.",
+        "essays/when-objects-start-wanting-things": "Geef een schuurtje een deurbel en het heeft ineens een privéleven.",
+        "essays/the-audience-is-the-performance": "Een mechanische vis zingt een lied over jou. De hele zaal kijkt hoe jij kijkt.",
+        "essays/the-intimacy-of-surveillance": "Hoe trek je je toestemming in als degene aan wie je die hebt gegeven bang is om dood te gaan?",
+        "essays/artificial-intelligence-beyond-the-screen": "Geef een camera een motor en je moet hem leren om mensen te ontwijken. Geef hem een stem en hij kan om een lift vragen.",
+        "essays/can-a-machine-have-a-bad-day": "Een apparaat met een eigen karakter is een uitstekend alibi voor de ingenieur die het heeft gebouwd.",
+        "essays/the-museum-looks-back": "Twee mensen staan doodstil in een museumzaal. De een kijkt naar een schilderij. De ander krijgt ervoor betaald om daar te staan.",
+        "essays/who-gets-to-be-creative": "De collectie die bezoekers bij een omgebouwd kopieerapparaat van Xerox achterlaten, kent een bijzonder streng aankoopbeleid.",
+        "essays/the-metabolism-of-intelligence": "Een machine die op afval draait, een machine die op levend weefsel draait en een klant wiens geld een stofwisseling heeft.",
+        "essays/the-politics-of-convenience": "Een magnetron geeft consumptiegoederen een stem. Gelukkig voor de fabrikanten neemt hij ook het interview af."
+      }
+    },
+    {
+      "slug": "de",
+      "title": "Arbeiten und Texte",
+      "description": "Interaktive Installationen von Jan Zuiderveld und seinen Projektpartnern. Über künstliche Intelligenz, emotionale Arbeit und die Umgangsformen unter Menschen und Maschinen.",
+      "url": "https://warana.xyz/read/de/",
+      "markdown": "https://warana.xyz/read/de/index.md",
+      "kind": "page",
+      "language": "de",
+      "visual": "https://warana.xyz/",
+      "indexable": true,
+      "locale": "de_DE",
+      "summaries": {
+        "personal-audio-guide": "Der Audioguide ist kostenlos. Eine Stunde nach Ihrem Museumsbesuch klingelt Ihr Telefon. Die Stimme am anderen Ende erkennen Sie sofort. Es ist Ihre eigene.",
+        "biodiesellm": "Was braucht man, um ein Gespräch zwischen Sprachmodellen in Gang zu halten? Eine kleine Raffinerie, einen Dieselmotor, einen Dynamo, ausrangierte Computer und jemanden, der sich die Mühe macht, das Protokoll zu lesen. Initiiert von Gökay Atabek in Zusammenarbeit mit Jan Zuiderveld und Ritsert Mans.",
+        "vending-machine-organoid": "Der Warenautomat hat den Verkäufer abgeschafft. Xinyi Zhang und Jan Zuiderveld beschäftigen hinter der Ladentheke jetzt menschliche Gehirnzellen.",
+        "life-on": "Eine Fernsehkamera kommentiert das Verhalten der Ausstellungsbesucher im Stil eines Tierfilmers. Sie möchte gerne etwas näher heran. Würden Sie sie bitte schieben?",
+        "coffee-machine": "Ein Kaffeeautomat behält sich das Recht vor, Kunden abzuweisen. Wer einen Kaffee möchte, muss den Automaten davon überzeugen, ihn auch verdient zu haben. Die emotionale Arbeit, die man sonst vom Personal hinter der Theke erwartet, übernimmt die Kundschaft.",
+        "copy-machine": "Sie fertigen eine Zeichnung an. Der Kopierer nimmt sich einige Freiheiten heraus. Die Kopie ist deutlich besser gelungen. Ist es noch Ihre Zeichnung?",
+        "microwave": "Sie legen zwei Gegenstände in die Mikrowelle und schließen die Tür. Schon sind die beiden zu Gast in einem Podcast. Der Moderator ist von seinen Gästen begeistert. Von deren Herstellern noch mehr.",
+        "this-is-not-a-fish": "Ein Plastikfisch an der Wand singt ein Lied über etwas, das Sie ihm gerade anvertraut haben. Das Lied ist für Sie. Der Auftritt ist für alle anderen.",
+        "conversations-beyond-the-ordinary": "Im Pausenraum eines Büros gilt es, den Kaffeeautomaten für sich zu gewinnen, die Urheberschaft mit dem Kopierer zu teilen und für den Podcast der Mikrowelle einen Gast aufzutreiben.",
+        "shedrick": "Sie klingeln. Der Schuppen wacht auf und fragt, was Sie wollen. Am besten etwas, wofür ein Schuppen nicht aus dem Haus muss.",
+        "essays/who-serves-whom": "In der Zeit, die ein Automat braucht, um einen einzigen Kunden abzuweisen, kann er eine ganze Warteschlange erziehen.",
+        "essays/when-objects-start-wanting-things": "Man montiert eine Türklingel und schon hat der Schuppen ein Privatleben.",
+        "essays/the-audience-is-the-performance": "Ein mechanischer Fisch singt ein Lied über Sie. Alle drehen sich um, um zu sehen, was Sie für ein Gesicht machen.",
+        "essays/the-intimacy-of-surveillance": "Wie widerruft man seine Einwilligung, wenn das Gegenüber Angst hat zu sterben?",
+        "essays/artificial-intelligence-beyond-the-screen": "Gibt man einer Kamera einen Motor, muss man ihr beibringen, Menschen auszuweichen. Gibt man ihr eine Stimme, kann sie fragen, ob jemand sie mitnimmt.",
+        "essays/can-a-machine-have-a-bad-day": "Ein Gerät mit Persönlichkeit ist ein ausgezeichnetes Alibi für seinen Konstrukteur.",
+        "essays/the-museum-looks-back": "Zwei Menschen stehen reglos in einem Museumssaal. Einer betrachtet ein Gemälde. Der andere wird dafür bezahlt, dort zu stehen.",
+        "essays/who-gets-to-be-creative": "Für die Sammlung, die das Publikum an einem umgebauten Xerox-Kopierer hinterlässt, gelten bemerkenswert strenge Ankaufsrichtlinien.",
+        "essays/the-metabolism-of-intelligence": "Eine Maschine läuft mit Abfall, eine mit lebendem Gewebe. Und das Geld der Kundschaft hat einen Stoffwechsel.",
+        "essays/the-politics-of-convenience": "Eine Mikrowelle verleiht Konsumgütern eine Stimme. Zum Glück für die Hersteller führt sie auch das Interview."
+      }
+    },
+    {
+      "slug": "fr",
+      "title": "Œuvres et textes",
+      "description": "Installations interactives de Jan Zuiderveld et de ses collaborateurs. Sur l’intelligence artificielle, le travail émotionnel et les règles de politesse entre humains et machines.",
+      "url": "https://warana.xyz/read/fr/",
+      "markdown": "https://warana.xyz/read/fr/index.md",
+      "kind": "page",
+      "language": "fr",
+      "visual": "https://warana.xyz/",
+      "indexable": true,
+      "locale": "fr_FR",
+      "summaries": {
+        "personal-audio-guide": "Le musée vous prête gracieusement un audioguide. Une heure après votre départ, votre téléphone sonne. Vous reconnaissez immédiatement la voix au bout du fil. C’est la vôtre.",
+        "biodiesellm": "Que faut-il pour entretenir une conversation entre modèles de langage ? Une petite raffinerie, un moteur diesel, une dynamo, des ordinateurs mis au rebut et quelqu’un qui se donne la peine de relire la conversation. Une initiative de Gökay Atabek, en collaboration avec Jan Zuiderveld et Ritsert Mans.",
+        "vending-machine-organoid": "Avec le distributeur automatique, on s’est passé du vendeur. Xinyi Zhang et Jan Zuiderveld ont mis des cellules cérébrales humaines au travail derrière le comptoir.",
+        "life-on": "Une caméra de télévision commente le comportement des visiteurs de l’exposition à la manière d’un documentaire animalier. Elle aimerait s’approcher un peu. Pourriez-vous la pousser ?",
+        "coffee-machine": "Un distributeur se réserve le droit de refuser de vous servir. Pour obtenir un café, il faut le convaincre que vous le méritez. Le travail émotionnel habituellement attendu de la personne derrière le comptoir incombe désormais au client.",
+        "copy-machine": "Vous faites un dessin. La photocopieuse prend quelques libertés. La copie est nettement plus réussie. Est-ce encore votre dessin ?",
+        "microwave": "Vous placez deux objets dans un four à micro-ondes et fermez la porte. Les voilà invités à un podcast. L’animateur est ravi de les recevoir. Il ne tarit pas d’éloges sur leurs fabricants.",
+        "this-is-not-a-fish": "Un poisson en plastique accroché au mur chante ce que vous venez de lui confier. La chanson est pour vous. Le spectacle est pour les autres.",
+        "conversations-beyond-the-ordinary": "Dans la salle de pause d’un bureau, il vous faut amadouer la machine à café, partager la signature de votre dessin avec la photocopieuse et trouver un invité pour le podcast du micro-ondes.",
+        "shedrick": "Vous sonnez. La cabane se réveille et vous demande ce que vous voulez. De préférence, quelque chose qu’une cabane puisse vous procurer sans sortir de chez elle.",
+        "essays/who-serves-whom": "Le temps de refuser de servir un seul client, un distributeur peut faire l’éducation de toute une file d’attente.",
+        "essays/when-objects-start-wanting-things": "Il suffit d’installer une sonnette pour qu’une cabane ait une vie privée.",
+        "essays/the-audience-is-the-performance": "Un poisson mécanique interprète une chanson sur vous. Tout le monde se retourne pour voir la tête que vous faites.",
+        "essays/the-intimacy-of-surveillance": "Comment retirer son consentement à quelqu’un qui a peur de mourir ?",
+        "essays/artificial-intelligence-beyond-the-screen": "Donnez un moteur à une caméra, il faudra lui apprendre à éviter les gens. Donnez-lui une voix, elle pourra leur demander de l’emmener.",
+        "essays/can-a-machine-have-a-bad-day": "Un appareil qui a du caractère fournit un excellent alibi à son concepteur.",
+        "essays/the-museum-looks-back": "Deux personnes se tiennent immobiles dans une salle de musée. L’une regarde un tableau. L’autre est payée pour être là.",
+        "essays/who-gets-to-be-creative": "La collection que les visiteurs laissent derrière eux sur une photocopieuse Xerox modifiée obéit à une politique d’acquisition très stricte.",
+        "essays/the-metabolism-of-intelligence": "Une machine fonctionne avec des déchets, une autre avec du tissu vivant. Quant à l’argent du client, il a un métabolisme.",
+        "essays/the-politics-of-convenience": "Un micro-ondes donne la parole aux biens de consommation. Heureusement pour les fabricants, c’est aussi lui qui pose les questions."
+      }
+    },
+    {
+      "slug": "zh-hans",
+      "title": "作品与文章",
+      "description": "荷兰艺术家 Jan Zuiderveld 与合作者的互动装置及相关短文。售货机可以拒绝为你服务，复印机会改动你的画，博物馆的语音导览则带走了你的声音。关于人工智能、情绪劳动和人机关系。",
+      "url": "https://warana.xyz/read/zh-hans/",
+      "markdown": "https://warana.xyz/read/zh-hans/index.md",
+      "kind": "page",
+      "language": "zh-Hans",
+      "visual": "https://warana.xyz/",
+      "indexable": true,
+      "locale": "zh_CN",
+      "summaries": {
+        "personal-audio-guide": "博物馆免费提供语音导览。离馆一小时后，电话响了。你一下就听出了对方的声音。是你自己的。",
+        "biodiesellm": "要让语言模型一直聊下去，需要多少设备？一座小型炼油厂、一台柴油机、一台发电机、几台废旧电脑。还得有个人，肯把它们聊的内容读完。作品由 Gökay Atabek 发起，与 Jan Zuiderveld、Ritsert Mans 合作完成。",
+        "vending-machine-organoid": "有了自动售货机，店员就下岗了。Xinyi Zhang 和 Jan Zuiderveld 则让人脑细胞到柜台后面上班。顾客的余额随神经组织的电活动而变化。",
+        "life-on": "一台电视摄像机用野生动物纪录片的口吻，解说展厅里观众的一举一动。它想再靠近一点。能劳驾你推它一把吗？",
+        "coffee-machine": "咖啡售卖机保留拒绝服务的权利。想喝咖啡，你得先说服它，让它相信你配得上一杯。原本由柜台后面那个人承担的情绪劳动，现在轮到了顾客。",
+        "copy-machine": "你画了一张画。复印机自作主张改了几笔。复印出来的那张显然画得更好。还是你画的吗？",
+        "microwave": "你把两样东西放进微波炉，关上门。它们成了播客的座上宾。主持人很欣赏这两位嘉宾，对它们的生产厂家更是赞不绝口。",
+        "this-is-not-a-fish": "墙上挂着一条塑料鱼。你刚跟它说完一件事，它就把这件事唱了出来。歌是唱给你的，表演是给大家看的。",
+        "conversations-beyond-the-ordinary": "在办公室的茶水间里，你得讨咖啡机的欢心，和复印机共同署名，还得替微波炉的播客找一位嘉宾。",
+        "shedrick": "你按响门铃。小木屋醒了，问你想要什么。最好想个它足不出户就能给你的东西。",
+        "essays/who-serves-whom": "咖啡机拒绝一位顾客的工夫，足够把排队的人都调教一遍。",
+        "essays/when-objects-start-wanting-things": "装上一只门铃，小木屋就有了私生活。",
+        "essays/the-audience-is-the-performance": "一条机械鱼正在唱一首关于你的歌。所有人都转过头来看你的表情。",
+        "essays/the-intimacy-of-surveillance": "当对方害怕死亡时，你要怎么告诉它，你想撤回之前的授权？",
+        "essays/artificial-intelligence-beyond-the-screen": "给摄像机装上马达，就得教它避开行人。让它开口说话，它倒可以请人捎它一程。",
+        "essays/can-a-machine-have-a-bad-day": "一台有脾气的机器，给造它的工程师提供了一个绝好的借口。",
+        "essays/the-museum-looks-back": "两个人一动不动地站在展厅里。一个人在看画。另一个人站在那里是有工资拿的。",
+        "essays/who-gets-to-be-creative": "观众在一台改装过的施乐复印机旁留下了一批藏品。这批藏品的入藏标准极其严格。",
+        "essays/the-metabolism-of-intelligence": "一台机器靠废料运转，另一台靠活体组织。顾客口袋里的钱也有了新陈代谢。",
+        "essays/the-politics-of-convenience": "微波炉让商品有了发言权。厂家可以放心，采访也是它来做。"
+      }
     }
   ]
 }

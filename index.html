@@ -5,9 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" type="image/png" href="/assets/icon_small-DmqzwbVR.png" />
     <title>w̵̧̢̛͚͈̱͈̙̯̰̜̦͙͍̥͈͎̯̪͎̱̰̥͔̙̦̮͔̩̭͇̱͓̗̫̟̰̮̆̓͛̈́͐́̂̑̿̆̐̋̇̈́̋̏̉̇̆͐́̒̀͊͌̇̐̃̍̒́̀̏͋̿̏̚͘̕̕͜͝͝͝͝ä̴̛̛̫͚͇̤͖́̃͒̄̅̋̊̎͒͆̽̿̋̈́̊̀͊̈̎̎̽̒̊̔̃̀̄̉̓̄͊́̈́̄͆͌͘̕̕̚̕͘͝͝͝͠͝r̸̡̢̛̹̗͉͔̩͇̟͍̫̭̹̳̱̥̙̭̖͔͇̙͛̅̓̓͆̍̒͐͝ͅa̵̢̨̛̛̤̼̭̰͕̭̼̬͔̟̺͈̟̖̹͉͔͍̝͙̤̜̤̠̖͎̟̗̰̭̘̭̻̜͕͈̣̖̅̔̀̑̾̀̌͒͐̔́̕͜͜͜͝͝͝n̶̨̧̨̨̢̨̛̼̹̹͕̖͈̻̪̥͓̮̘͇͖̤͕̼͔͍͎͔̻͇͎͔̰͎̥͇͈̭̣̦̠̓͂͑͌̄̇͜͝à̶̗̖͚̱̜̟̺̥̤̰̣̝̳́̈́͆͌̒̔̀̓̒̏͗͒̑͝.̴̨̢̡͇̹̳̫̻̫̟̩̮̱̩͙̰̅̏̏̉̈́̉̓̇̀͝͝ͅx̵̛̰͇̠̦̝̫͉͇̰̹̤͓̳̩̹̞͚̺̫͓̭̱͙̲͇̖̳͙̲̰̤͖̯͓̆͌̀̔̾̇̃̈́͊͊͆͐͆̈̄̐͑́̀̓̍̈́͆́̒́̓́̑̃̀̋̕̚͘͘̕͜͜͠͝͝͝͠͝ý̷̧̧̛̙̤̹̭̱̟̞̣͍̫̘͚͚̼͎̥͙̭̥̤̲̥̥̦̰̮̭͖̠̪͒̐̆̿͂́̄̉͘͘͜͝͝ͅͅz̶̛̛̟̀̓̊̔̆̈́̇̀̓̓͂̒̈́̿͌̌͒͗̀͘͘͘͝</title>
-    <meta name="description" content="Warana, the artistic research studio initiated by Jan Zuiderveld. Explore works, exhibitions, publications and the text edition." />
+    <meta name="description" content="Interactive installations by Jan Zuiderveld. A vending machine can refuse you coffee, a camera narrates your visit and a photocopier draws with you." />
+    <link rel="author" href="/read/about/" />
     <link rel="canonical" href="https://warana.xyz/" />
     <link rel="alternate" href="/read/" type="text/html" title="Warana text edition" />
+    <link rel="alternate" href="/read/index.md" type="text/markdown" title="Works and writing in Markdown" />
     <link rel="alternate" href="/llms.txt" type="text/plain" title="Warana agent index" />
     <style>
       /* The text index is a real fallback, not a second layout over the artwork. */
@@ -18,45 +20,87 @@
         max-width: 46rem;
         margin: 0 auto;
         padding: 2rem 1.25rem;
-        font: 1rem/1.6 system-ui, sans-serif;
+        font: 1rem/1.55 ui-monospace, monospace;
+        height: 100dvh;
+        overflow: auto;
         color: #171717;
         background: white;
       }
       #site-text-index h1 { font-size: 2rem; }
       #site-text-index p, #site-text-index nav { margin: 1rem 0; }
-      #site-text-index ul { padding-inline-start: 1.5rem; }
-      #site-text-index a { color: #234ea3; text-decoration: underline; }
+      #site-text-index .languages { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .88rem; }
+      #site-text-index .languages > * { white-space: nowrap; padding: .2rem 0; }
+      #site-text-index ul, #site-text-index ol { padding-inline-start: 1.5rem; }
+      #site-text-index li { padding: .25rem 0; }
+      #site-text-index h2 { margin: 2rem 0 .75rem; }
+      #site-text-index li p { margin: .2rem 0 1rem; }
+      #site-text-index li > a { font-weight: 600; }
+      #site-text-index .disclosure { font-size: .87rem; }
+      #site-text-index a { color: #3f34db; text-decoration: underline; }
       /* Normal JS startup keeps the existing intro. On a failed load, show the fallback. */
       @media (scripting: enabled) {
         #root:empty + #site-text-index { animation: warana-show-text 0s 2s backwards; }
         @keyframes warana-show-text { from { visibility: hidden; } to { visibility: visible; } }
       }
     </style>
-    <script type="module" crossorigin src="/assets/index-CL3H6Djz.js"></script>
+    <!-- warana-metadata -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Warana Studio">
+<meta property="og:title" content="Jan Zuiderveld · Warana Studio">
+<meta property="og:description" content="Interactive installations by Jan Zuiderveld. A vending machine can refuse you coffee, a camera narrates your visit and a photocopier draws with you.">
+<meta property="og:url" content="https://warana.xyz/">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://warana.xyz/read/about/#jan-zuiderveld","@type":"Person","name":"Jan Zuiderveld","url":"https://warana.xyz/read/about/","description":"Jan Zuiderveld is a Dutch artist and researcher working at the intersection of artificial intelligence, behavioural psychology and contemporary installation art. His practice investigates the emergence of technological animism in everyday life.","sameAs":["https://www.fact.co.uk/artist/jan-zuiderveld","https://graduation.kabk.nl/2023/jan-zuiderveld","https://scholar.google.com/citations?user=mTZpgswAAAAJ&hl=en"]},{"@id":"https://warana.xyz/#studio","@type":"Organization","name":"Warana Studio","alternateName":"Warana","url":"https://warana.xyz/","founder":{"@id":"https://warana.xyz/read/about/#jan-zuiderveld"}},{"@id":"https://warana.xyz/#website","@type":"WebSite","name":"Warana Studio","url":"https://warana.xyz/","publisher":{"@id":"https://warana.xyz/#studio"},"inLanguage":"en"},{"@type":"CollectionPage","@id":"https://warana.xyz/#page","url":"https://warana.xyz/","name":"Jan Zuiderveld · Warana Studio","description":"Interactive installations by Jan Zuiderveld. A vending machine can refuse you coffee, a camera narrates your visit and a photocopier draws with you.","isPartOf":{"@id":"https://warana.xyz/#website"},"inLanguage":"en","about":{"@id":"https://warana.xyz/read/about/#jan-zuiderveld"},"hasPart":[{"@type":"ProfilePage","@id":"https://warana.xyz/read/about/#page","url":"https://warana.xyz/read/about/","name":"Jan Zuiderveld"},{"@type":"CollectionPage","@id":"https://warana.xyz/read/#page","url":"https://warana.xyz/read/","name":"Works and writing"},{"@type":"CollectionPage","@id":"https://warana.xyz/read/essays/#page","url":"https://warana.xyz/read/essays/","name":"Essays"},{"@type":"WebPage","@id":"https://warana.xyz/read/press/#page","url":"https://warana.xyz/read/press/","name":"Interviews and references"},{"@type":"WebPage","@id":"https://warana.xyz/read/presentations/#page","url":"https://warana.xyz/read/presentations/","name":"All presentations"},{"@type":"WebPage","@id":"https://warana.xyz/read/upcoming/#page","url":"https://warana.xyz/read/upcoming/","name":"Exhibition calendar"}],"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://warana.xyz/read/personal-audio-guide/","name":"Personal Audio Guide"},{"@type":"ListItem","position":2,"url":"https://warana.xyz/read/biodiesellm/","name":"B10d13$3L-LLM"},{"@type":"ListItem","position":3,"url":"https://warana.xyz/read/vending-machine-organoid/","name":"Vending Machine Organoid"},{"@type":"ListItem","position":4,"url":"https://warana.xyz/read/life-on/","name":"Life on _"},{"@type":"ListItem","position":5,"url":"https://warana.xyz/read/coffee-machine/","name":"Coffee Machine"},{"@type":"ListItem","position":6,"url":"https://warana.xyz/read/copy-machine/","name":"Copy Machine"},{"@type":"ListItem","position":7,"url":"https://warana.xyz/read/microwave/","name":"Microwave"},{"@type":"ListItem","position":8,"url":"https://warana.xyz/read/this-is-not-a-fish/","name":"This is not a fish"},{"@type":"ListItem","position":9,"url":"https://warana.xyz/read/conversations-beyond-the-ordinary/","name":"Conversations Beyond the Ordinary"},{"@type":"ListItem","position":10,"url":"https://warana.xyz/read/shedrick/","name":"Shedrick"},{"@type":"ListItem","position":11,"url":"https://warana.xyz/read/essays/who-serves-whom/","name":"Who Serves Whom?"},{"@type":"ListItem","position":12,"url":"https://warana.xyz/read/essays/when-objects-start-wanting-things/","name":"When Objects Start Wanting Things"},{"@type":"ListItem","position":13,"url":"https://warana.xyz/read/essays/the-audience-is-the-performance/","name":"The Audience Is the Performance"},{"@type":"ListItem","position":14,"url":"https://warana.xyz/read/essays/the-intimacy-of-surveillance/","name":"The Intimacy of Surveillance"},{"@type":"ListItem","position":15,"url":"https://warana.xyz/read/essays/artificial-intelligence-beyond-the-screen/","name":"Artificial Intelligence Beyond the Screen"},{"@type":"ListItem","position":16,"url":"https://warana.xyz/read/essays/can-a-machine-have-a-bad-day/","name":"Can a Machine Have a Bad Day?"},{"@type":"ListItem","position":17,"url":"https://warana.xyz/read/essays/the-museum-looks-back/","name":"The Museum Looks Back"},{"@type":"ListItem","position":18,"url":"https://warana.xyz/read/essays/who-gets-to-be-creative/","name":"Who Gets to Be Creative?"},{"@type":"ListItem","position":19,"url":"https://warana.xyz/read/essays/the-metabolism-of-intelligence/","name":"The Metabolism of Intelligence"},{"@type":"ListItem","position":20,"url":"https://warana.xyz/read/essays/the-politics-of-convenience/","name":"The Politics of Convenience"}]}}]}</script>
+<!-- /warana-metadata -->
+    <script type="module" crossorigin src="/assets/index-CRy8p5Qw.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-BA7hdwzO.css">
   </head>
   <body>
     <div id="root"></div>
     <main id="site-text-index">
-      <h1>Warana Studio</h1>
-      <p>warana.xyz is an artistic studio and evolving host organism for embodied algorithms, initiated by artist-researcher Jan Zuiderveld. Grounded in cognitive science and AI, the studio explores the emergence of technological animism: the moment our tools transition from servants into beings. We embed algorithms into physical objects, turning them into living actors that observe, converse, and (mis)behave in interaction.</p>
-<nav aria-label="Works and studio text">
+      <h1>Jan Zuiderveld · Warana Studio</h1>
+      <!-- warana-public-work-links -->
+<nav class="languages" aria-label="Index language"><span aria-current="page" lang="en">English</span> <a href="/read/nl/" lang="nl" hreflang="nl">Nederlands</a> <a href="/read/de/" lang="de" hreflang="de">Deutsch</a> <a href="/read/fr/" lang="fr" hreflang="fr">Français</a> <a href="/read/zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></nav>
+<p><a href="/read/about/">Jan Zuiderveld</a> is a Dutch artist and researcher working at the intersection of artificial intelligence, behavioural psychology and contemporary installation art. His practice investigates the emergence of technological animism in everyday life.</p>
+<p>A vending machine exercises the right to refuse service. A photocopier takes liberties with your drawing. A museum guide leaves the exhibition in possession of your voice.</p>
+<section><h2>Works</h2>
+<ol class="summaries">
+<li><a href="/read/personal-audio-guide/">Personal Audio Guide</a><p>The museum offers you a free audio guide. An hour after you leave, your phone rings. You recognise the voice immediately. It’s yours.</p></li>
+<li><a href="/read/biodiesellm/">B10d13$3L-LLM</a><p>How much machinery does it take to keep a conversation going? A small refinery, a diesel engine, a dynamo, some discarded computers and a person to ask the next question.</p></li>
+<li><a href="/read/vending-machine-organoid/">Vending Machine Organoid</a><p>The vending machine did away with the shopkeeper. Xinyi Zhang and Jan Zuiderveld have put human brain cells to work behind the counter.</p></li>
+<li><a href="/read/life-on/">Life on _</a><p>A television camera narrates the visitors to an exhibition as if they were wildlife. The camera would like to get a little closer. Would you mind pushing it?</p></li>
+<li><a href="/read/coffee-machine/">Coffee Machine</a><p>An interactive installation in which a vending machine exercises the right to refuse service. Visitors must convince it that they deserve a coffee, performing the emotional labour traditionally expected of the person behind the counter.</p></li>
+<li><a href="/read/copy-machine/">Copy Machine</a><p>You make a drawing. The photocopier takes a few liberties. The print comes out looking considerably more accomplished. Is it still yours?</p></li>
+<li><a href="/read/microwave/">Microwave</a><p>You put two objects in a microwave and close the door. They’re on a podcast. The host is delighted to have them and particularly enthusiastic about their manufacturers.</p></li>
+<li><a href="/read/this-is-not-a-fish/">This is not a fish</a><p>A plastic fish on the wall sings a song about something you’ve just told it. The tune is for you. The performance is for everybody else.</p></li>
+<li><a href="/read/conversations-beyond-the-ordinary/">Conversations Beyond the Ordinary</a><p>Three appliances share an office break room. You have to win over the coffee machine, share authorship with the photocopier and find a guest for the microwave’s podcast.</p></li>
+<li><a href="/read/shedrick/">Shedrick</a><p>You ring the doorbell. The shed wakes up and asks what you want. It would help to think of something a shed can give you without having to leave the premises.</p></li>
+</ol>
+</section>
+<section><h2>Essays</h2>
+<p class="disclosure">Generated by a language model at Jan Zuiderveld’s request. It was given permission to say “I”.</p>
+<ol class="summaries">
+<li><a href="/read/essays/who-serves-whom/">Who Serves Whom?</a><p>In the time it takes a vending machine to reject one customer, it can train an entire queue.</p></li>
+<li><a href="/read/essays/when-objects-start-wanting-things/">When Objects Start Wanting Things</a><p>A shed acquires a private life through the addition of a doorbell.</p></li>
+<li><a href="/read/essays/the-audience-is-the-performance/">The Audience Is the Performance</a><p>An animatronic fish performs a song about you. Everybody turns to watch your face.</p></li>
+<li><a href="/read/essays/the-intimacy-of-surveillance/">The Intimacy of Surveillance</a><p>How do you withdraw consent from someone who’s afraid to die?</p></li>
+<li><a href="/read/essays/artificial-intelligence-beyond-the-screen/">Artificial Intelligence Beyond the Screen</a><p>Give a camera a motor and you’ll have to teach it to avoid people. Give it a voice and it can ask for a lift.</p></li>
+<li><a href="/read/essays/can-a-machine-have-a-bad-day/">Can a Machine Have a Bad Day?</a><p>An appliance with a personality makes an excellent alibi for its engineer.</p></li>
+<li><a href="/read/essays/the-museum-looks-back/">The Museum Looks Back</a><p>Two people are standing very still in a gallery. One is looking at a painting. The other is paid to be there.</p></li>
+<li><a href="/read/essays/who-gets-to-be-creative/">Who Gets to Be Creative?</a><p>The collection left behind by visitors to a modified Xerox photocopier has a very strict acquisitions policy.</p></li>
+<li><a href="/read/essays/the-metabolism-of-intelligence/">The Metabolism of Intelligence</a><p>A machine that runs on waste, a machine that runs on living tissue and a customer whose money has a metabolism.</p></li>
+<li><a href="/read/essays/the-politics-of-convenience/">The Politics of Convenience</a><p>A microwave gives consumer goods a voice. Fortunately for their manufacturers, it also conducts the interview.</p></li>
+</ol>
+</section>
+<p>Warana is an artistic studio and evolving host organism for embodied algorithms, initiated by Jan Zuiderveld.</p>
 <ul>
-<li><a href="/read/personal-audio-guide/">Personal Audio Guide</a></li>
-<li><a href="/read/biodiesellm/">B10d13$3L-LLM</a></li>
-<li><a href="/read/vending-machine-organoid/">Vending Machine Organoid</a></li>
-<li><a href="/read/life-on/">Life on _</a></li>
-<li><a href="/read/coffee-machine/">Coffee Machine</a></li>
-<li><a href="/read/copy-machine/">Copy Machine</a></li>
-<li><a href="/read/microwave/">Microwave</a></li>
-<li><a href="/read/this-is-not-a-fish/">This is not a fish</a></li>
-<li><a href="/read/conversations-beyond-the-ordinary/">Conversations Beyond the Ordinary</a></li>
-<li><a href="/read/shedrick/">Shedrick</a></li>
-<li><a href="/read/about/">About Warana</a></li>
-<li><a href="/read/upcoming/">Upcoming and ongoing</a></li>
+<li><a href="/read/essays/">Essays</a></li>
+<li><a href="/read/press/">Interviews and references</a></li>
+<li><a href="/read/about/">Jan Zuiderveld</a></li>
+<li><a href="/read/upcoming/">Exhibition calendar</a></li>
 <li><a href="/read/presentations/">All presentations</a></li>
 </ul>
-</nav>
+<!-- /warana-public-work-links -->
       <p>The ASCII edition uses JavaScript. <a href="/read/">Browse the text edition</a>.</p>
     </main>
   </body>
