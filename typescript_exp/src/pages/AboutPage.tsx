@@ -1,3 +1,4 @@
+import studioContact from '../assets/studio-contact.json';
 import studioIntro from '../assets/studio-intro.txt?raw';
 import artistBio from '../assets/artist-bio.txt?raw';
 import artistProfiles from '../assets/artist-profiles.json';
@@ -28,6 +29,22 @@ import {
   formatPublicationsTable,
   mapPublication
 } from '../utils/publications';
+
+const ABOUT_MOBILE_SCALE = 12;
+const studioEnquiries = studioContact.caption + '\n[[' + studioContact.contact + '](mailto:' + studioContact.contact + ')]';
+const linkLabels = {
+  '#/': 'Back to Warana',
+  'mailto:jan@warana.xyz': 'Jan Zuiderveld · jan@warana.xyz',
+  ['mailto:' + studioContact.contact]: studioContact.caption + ' · ' + studioContact.contact,
+  [artistProfiles.cv]: 'Jan Zuiderveld · CV (PDF)',
+  [artistProfiles.scholar]: 'Google Scholar',
+  'https://www.instagram.com/warana.xyz/': 'Warana on Instagram',
+  '#/presentations': 'All presentations',
+  '/docs/Jan_Thesis_MMu.pdf': 'Unraveling Artificial Creativity',
+  'https://arxiv.org/abs/2601.20546': 'Beyond Divergent Creativity',
+  'https://arxiv.org/pdf/2206.01661': 'Style-Content Disentanglement in Language-Image Pretraining',
+  'https://arxiv.org/pdf/2111.08462': 'Towards Lightweight Controllable Audio Synthesis'
+};
 
 const getViewportSize = () => {
   if (typeof window === 'undefined') {
@@ -159,10 +176,10 @@ function AboutPage() {
   }, []);
 
   useEffect(() => {
-    const { charWidth, charHeight } = updateCharMetricsForViewport(windowWidth);
+    const { charWidth, charHeight } = updateCharMetricsForViewport(windowWidth, ABOUT_MOBILE_SCALE);
     const isNarrow = windowWidth < 720;
     const aspectRatio = windowWidth / Math.max(1, windowHeight);
-    const isWideAspect = aspectRatio >= 1.0; // Wide mode until square aspect ratio
+    const isWideAspect = aspectRatio >= 1.0 && windowWidth >= 1120;
     const rows = Math.max(1, Math.ceil(windowHeight / charHeight));
     const titleStartRow = Math.floor((12 / 100) * rows);
     const asciiTitleHeight = 5; // Height of "ABOUT" in ascii font rows
@@ -181,7 +198,7 @@ function AboutPage() {
     ].join('\n');
 
     const columnCount = Math.max(20, Math.floor(windowWidth / charWidth));
-    const bioMaxWidthPercent = isWideAspect ? 60 : 92;
+    const bioMaxWidthPercent = Math.min(isWideAspect ? 60 : 92, 100 * 98 / columnCount);
     // Keep table widths aligned with the bio on wide viewports
     const tableMaxWidthPercent = isWideAspect ? bioMaxWidthPercent : 94;
     const maxTableWidth = Math.max(20, Math.floor(columnCount * (tableMaxWidthPercent / 100)));
@@ -235,16 +252,19 @@ function AboutPage() {
     const bioXOffsetPercent = 0;
 
     const bioApproachText = 'APPROACH';
-    const janMaxWidthPercent = isNarrow ? 32 : 26;
+    const janMaxWidthPercent = Math.max(100 * 22 / columnCount, isNarrow ? 32 : 26);
     const janXPercent = 98 - janMaxWidthPercent; // Position so right edge is near screen edge
 
-    const exhibitionsAnchorOffsetY = 4;
+    const exhibitionsAnchorOffsetY = -4;
+    // Leave room for the contact block when it scrolls with the page.
+    const rowsAboveTitle = columnCount < 88 ? 18 : columnCount < 145 ? 10 : 0;
+    const titleY = Math.max(18, percentFromRow(rowsAboveTitle + Math.floor(0.04 * rows)));
     const exhibitionsMaxWidthPercent = tableMaxWidthPercent;
     const exhibitionsXPercent = bioXOffsetPercent;
 
     const textItems: TextContentItem[] = [
-      { name: 'back', text: '[[<<<]](#/)', x: 2, y: 4, fixed: true },
-      { name: 'title', text: 'ABOUT', x: 0, y: 18, centered: true, fontName: 'ascii' },
+      { name: 'back', text: '[[<<<]](#/)', x: 2, y: 4, fixed: isWideAspect },
+      { name: 'title', text: 'ABOUT', x: 0, y: titleY, centered: true, fontName: 'ascii' },
       {
         name: 'subtitle',
         text: 'ARTIFICIAL PHYSICAL INTELLIGENCE',
@@ -259,7 +279,7 @@ function AboutPage() {
       },
       {
         name: 'bio-intro',
-        text: studioIntro.trimEnd(),
+        text: [studioIntro.trimEnd(), studioEnquiries].join('\n\n'),
         x: bioXOffsetPercent,
         y: approxBioYPercent,
         centered: true,
@@ -272,13 +292,13 @@ function AboutPage() {
       {
         name: 'bio-approach',
         text: bioApproachText,
-        x: -30,
+        x: -bioMaxWidthPercent / 2 + 12 * 100 / columnCount,
         y: 0,
         centered: true,
         fontName: 'microAscii',
         anchorTo: 'bio-intro',
         anchorPoint: 'bottomCenter',
-        anchorOffsetY: 0,
+        anchorOffsetY: -5,
         maxWidthPercent: bioMaxWidthPercent,
         alignment: 'left'
       },
@@ -304,7 +324,7 @@ function AboutPage() {
         anchorTo: 'bio-middle',
         anchorPoint: 'bottomLeft',
         anchorOffsetX: BLOB_PADDING,
-        anchorOffsetY: 0,
+        anchorOffsetY: -5,
         maxWidthPercent: bioMaxWidthPercent,
         alignment: 'left'
       },
@@ -386,7 +406,7 @@ function AboutPage() {
       color: 'white',
       margin: 0,
       padding: 0,
-      overflow: 'hidden'
+      overflow: 'clip'
     }}>
       {isLoading ? (
         <div style={{
@@ -403,7 +423,18 @@ function AboutPage() {
         }}>
         </div>
       ) : (
-        <AsciiArtGenerator textContent={textContent} />
+        <>
+          <article className="ascii-transcript">
+            <h1>About Warana</h1>
+            <p>{studioIntro}</p>
+            <p>{studioContact.caption} · {studioContact.contact}</p>
+            <h2>Approach</h2>
+            <p>{studioApproach.split('//').join('')}</p>
+            <h2>Jan Zuiderveld</h2>
+            <p>{artistBio}</p>
+          </article>
+          <AsciiArtGenerator textContent={textContent} mobileScale={ABOUT_MOBILE_SCALE} nativeLinkLabels={linkLabels} />
+        </>
       )}
     </div>
   );

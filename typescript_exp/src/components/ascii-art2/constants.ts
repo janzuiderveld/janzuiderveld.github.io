@@ -7,13 +7,13 @@ const MOBILE_SCALE_FACTOR = 9;
 const MOBILE_BREAKPOINT_PX = 760;
 const WIDTH_TO_HEIGHT_RATIO = 0.6; // Estimated monospace width/height ratio
 
-const deriveScaleFactor = (viewportWidth?: number) => {
+const deriveScaleFactor = (viewportWidth?: number, mobileScale = MOBILE_SCALE_FACTOR) => {
   const width = viewportWidth ?? (typeof window !== 'undefined'
     ? (window.visualViewport?.width ?? window.innerWidth)
     : undefined);
 
   if (width && width < MOBILE_BREAKPOINT_PX) {
-    return MOBILE_SCALE_FACTOR;
+    return mobileScale;
   }
 
   return BASE_SCALE_FACTOR;
@@ -29,8 +29,8 @@ const updateDimensions = (scale: number) => {
   CHAR_HEIGHT = SCALE_FACTOR;
 };
 
-export const updateCharMetricsForViewport = (viewportWidth?: number) => {
-  const nextScale = deriveScaleFactor(viewportWidth);
+export const updateCharMetricsForViewport = (viewportWidth?: number, mobileScale?: number) => {
+  const nextScale = deriveScaleFactor(viewportWidth, mobileScale);
 
   if (nextScale !== SCALE_FACTOR) {
     updateDimensions(nextScale);
@@ -79,4 +79,4 @@ export const DEBUG_LINK_OVERLAYS = false; // Set to true to visualize link overl
 
 // Performance constants
 export const MOUSE_MOVE_THROTTLE = 16; // ~60fps
-export const BASE_CHUNK_SIZE = 15; 
+export const BASE_CHUNK_SIZE = 15;

@@ -56,7 +56,7 @@ type PhotoModeSceneProps = {
   disablePhotoMode?: boolean;
   autoEnterPhoto?: boolean;
   centerOnLoad?: boolean;
-  centerOnEnter?: boolean;
+  centerOnEnter?: boolean | 'always';
   initialScrollTargetId?: string;
   initialScrollAlignment?: 'center' | 'start';
   initialScrollPaddingRows?: number;
@@ -847,7 +847,7 @@ const PhotoModeScene = ({
       setPhotoOpacity(1);
       enterTimeoutRef.current = window.setTimeout(completePhotoEnter, PHOTO_ENTER_FADE_DURATION);
     };
-    if (centerOnEnter && maybeCenterScroll(false)) {
+    if (centerOnEnter && maybeCenterScroll(centerOnEnter === 'always')) {
       // Let the scroll command commit and the ASCII renderer draw its new row
       // before revealing the photo, especially on the first centered entry.
       enterFrameRef.current = requestAnimationFrame(() => {

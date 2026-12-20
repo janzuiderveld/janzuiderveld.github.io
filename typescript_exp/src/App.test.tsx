@@ -105,6 +105,11 @@ describe('App routes', () => {
     render(<MemoryRouter initialEntries={['/biodiesellm?photo=1']}><App /></MemoryRouter>);
     expect(await screen.findByText('BiodieseLLM Page')).toBeInTheDocument();
   });
+  it('keeps the previous Commissions draft out of this site', async () => {
+    render(<MemoryRouter initialEntries={['/commissions']}><App /></MemoryRouter>);
+    expect(await screen.findByText('Construction Page')).toBeInTheDocument();
+  });
+
   it('renders the hidden upcoming-only page at /up', async () => {
     render(
       <MemoryRouter initialEntries={['/up']}>

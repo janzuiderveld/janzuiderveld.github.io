@@ -43,6 +43,7 @@
 - Keep stable public `/read/…/` routes separate from the visual hash routes. Some outside venues still link to legacy hashes such as `#coffee`. Personal Audio Guide intentionally uses a bare `#guide` hash even when reached as `#/guide`. Preserve the original hash for the ASCII and photo modes. Verify both links from each work in the text edition and browser Back. Never gate public copy on user agent or export private writing notes, unlisted projects or working files into discovery feeds.
 
 ## Local Serving And Verification
+- Keep browser-test storage setup in the top-level local origin. Playwright also runs init scripts in third-party video frames, and Chromium denies storage in an aborted iframe. When testing the ASCII links, hit the visible letters. The transparent click target can extend beyond the viewport at the edges. Use overflow: clip on the About navigation and its containers. With overflow: hidden, a browser can scroll the parent when focusing an off-screen address, doubling the grid’s own focus scroll and leaving a half-blank screen.
 - Design regression tests before implementation changes, then run the relevant suite and the real browser path. Unit tests alone do not verify touch scrolling, photo-layer event forwarding, rendering cadence or deployment caching. Use the project-root `.venv` for any Python commands.
 - The app is served locally at `http://localhost:3000/`. Do not assume Vite defaults to `5173`; `vite.config.ts` pins the dev server to `3000`.
 - If port 3000 is occupied, Vite can start on 3001 while 3000 continues serving another worktree. Check the startup URL and verify the served CSV against this checkout before browser validation. Leave the other worktree's server running; use this server's actual port. The fixed HMR port 5176 can also collide across worktrees, so reload explicitly if HMR is unavailable.
@@ -112,7 +113,8 @@
 - `src/App.tsx` is the route registry. Current routes are:
   - `#/`
   - `#/up` (hidden route showing only the upcoming/ongoing blob)
-  - `#/about`
+  - `#/about` (the Warana introduction is followed by the two-line contact in `src/assets/studio-contact.json`, shared with the reading edition). Keep the original About-only menu on the homepage. Send studio enquiries directly to the studio address. The personal address remains in the artist block. The phone text scale is local to this page. About renders its animated letters as spans and uses one keyboard stop per link destination. Keep the link rows aligned with the scroll position and preserve the separate text transcript for screen readers.
+  - `#/security` (Security Machine, direct URL only until approved for listing). Visuals opens the cutaway drawing centred on every entry. `unlisted: true` in `work-routes.json` builds a complete `/read/security-machine/` with `noindex` and keeps both URLs out of public navigation, catalogues and discovery files. `indexable: false` alone produces a placeholder with an index link. When listing the work, update the homepage, agent group, translated summaries, work labels and coverage tests together.
   - `#/camera`
   - `#/biodiesellm`
   - `#/coffee`
@@ -178,7 +180,7 @@
 - Cloudflare rewrites public HTML email links and injects a decoding script. For crawler-readable privacy contacts, wrap each complete mailto anchor in `<!--email_off-->…<!--/email_off-->` and verify the deployed response contains literal mailto links. Cloudflare strips the `email_off` comments on delivery. For a live comparison, normalise only those comments in build HTML and still verify the literal mailto and link label. Compare Markdown verbatim and the fingerprinted entry script against the actual `gh-pages` build. Local build tests alone cannot detect edge rewriting.
 - Keep the public WhatsApp privacy notice free of OpenAI/Codex names and AI-service terminology, as requested by Jan. Preserve the fuller notice and accurately describe external software processing, conversation retention and contact/deletion rights in plain terms; removing product names must not imply that all processing is local.
 - `npm run dev` starts Vite on `http://localhost:3000/`.
-- `npm run build` runs `tsc -b && vite build`.
+- `npm run build` runs TypeScript, Vite and the reading-edition generator.
 - `npm run sync:presentations` adds missing rows from `public/upcoming_exhibitions.csv` to the matching year groups in `public/all_presentations.csv`. The sync is idempotent and `deploy.sh` runs it before every build; keep the upcoming location format as `Venue (City, country code)` so venue and location columns are derived correctly. Date ranges normally supply the presentation year; permanent or otherwise undated entries must set the optional `presentation_year` CSV column to a four-digit year.
 - `tsconfig.app.json` should exclude `src/**/*.test.*` and `src/**/*.spec.*` so colocated Vitest files do not get compiled as production app source during `npm run build`.
 - `npm run preview` serves the built app on port `8000`.
@@ -199,7 +201,7 @@
 - Because `deploy.sh` mutates the parent repo root, inspect `git status` carefully before running it. Do not assume it only touches this subdirectory.
 
 ## Editing Conventions
-- Use TypeScript + functional React components with hooks.
+- Use TypeScript + functional React components with hooks. The app’s TypeScript library target predates String.replaceAll and Object.hasOwn. Vitest can pass under modern Node with either, so verify a full production build.
 - Keep route-visible changes registered in `src/App.tsx`.
 - Preserve the monochrome, light-background ASCII aesthetic unless the task is explicitly about changing the visual system.
 - Prefer adding new project pages through `ProjectPage`, including custom photo-mode compositions via `extraPhotoItems` and `photoLayoutAugmenter`, unless the shared scene genuinely cannot support the experience.

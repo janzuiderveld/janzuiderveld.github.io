@@ -397,7 +397,8 @@ export const useAnimation = (
   linkPositionsRef: React.MutableRefObject<LinkPosition[]>,
   isPaused: boolean = false,
   setLinkClicked?: React.Dispatch<React.SetStateAction<string | null>>,
-  shouldOverlayTextCharacters: () => boolean = () => true
+  shouldOverlayTextCharacters: () => boolean = () => true,
+  nativeLinkTargets = false
 ) => {
   const nextFrameTimeRef = useRef<number>(0);
   const precomputedRef = useRef<CharacterPrecomputation | null>(null);
@@ -724,6 +725,7 @@ export const useAnimation = (
             const mapKey = linkY * cols + x;
             styleMap.set(
               mapKey,
+              nativeLinkTargets ? '<span class="ascii-link native-link-letter">$</span>' :
               `<a href="${link.url}" style="color:rgb(63, 52, 219); text-decoration: underline; cursor: pointer;" data-link-url="${link.url}" class="ascii-link" target="_blank" onclick="window.open('${link.url}', '_blank')">$</a>`
             );
           }
@@ -885,6 +887,7 @@ export const useAnimation = (
     isPaused,
     setLinkClicked,
     shouldOverlayTextCharacters,
+    nativeLinkTargets,
     textPositionCache.bounds,
     textPositionCache.links
   ]);

@@ -1,4 +1,5 @@
 import React, { useRef, useState, useEffect, useCallback, useMemo } from 'react';
+import NativeLinkTargets from './NativeLinkTargets';
 import { AsciiArtGeneratorProps, Size, LinkPosition, TextBounds } from './types';
 import { 
   SCALE_FACTOR, 
@@ -67,7 +68,9 @@ export const resolveMeasuredSize = (previous: Size, width: number, height: numbe
 );
 
 const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({ 
-  textContent, 
+  textContent,
+  mobileScale,
+  nativeLinkLabels,
   maxScrollHeight,
   onScrollOffsetChange,
   onLayoutChange,
@@ -77,7 +80,7 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
   asciiClickHitTest,
   pauseAnimation = false,
   transparentBackground = false,
-  disableLinks = false,
+  disableLinks = Boolean(nativeLinkLabels),
   suppressTextCharacters = false,
   initialScrollOffset,
   scrollToOffset,
@@ -752,7 +755,8 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
     linkPositionsRef,
     pauseAnimation,
     undefined,
-    shouldOverlayTextCharacters
+    shouldOverlayTextCharacters,
+    Boolean(nativeLinkLabels)
   );
 
   // Resize handling
@@ -761,7 +765,7 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
       // Use visualViewport if available, fallback to innerWidth/Height
       const width = window.visualViewport?.width ?? window.innerWidth;
       const height = window.visualViewport?.height ?? window.innerHeight;
-      updateCharMetricsForViewport(width);
+      updateCharMetricsForViewport(width, mobileScale);
       setSize(previous => resolveMeasuredSize(previous, width, height));
     };
 
@@ -776,7 +780,7 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
       window.removeEventListener('resize', handleResize);
       visualViewport?.removeEventListener('resize', handleResize);
     };
-  }, []);
+  }, [mobileScale]);
 
   // Build blob cache when size changes
   useEffect(() => {
@@ -965,7 +969,7 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
         height: '100vh',
         margin: 0,
         padding: 0,
-        overflow: 'hidden',
+        overflow: nativeLinkLabels ? 'clip' : 'hidden',
         pointerEvents: (cursor.whiteout?.active || cursor.whiteIn?.active) ? 'none' : 'auto',
         transition: 'opacity 0.1s',
         opacity: 1,
@@ -1009,6 +1013,7 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
       )}
       
       <pre
+        aria-hidden={nativeLinkLabels ? true : undefined}
         ref={textRef}
         style={{
           position: 'absolute',
@@ -1079,6 +1084,17 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
         </div>
       )}
       
+      {nativeLinkLabels && <NativeLinkTargets
+        links={textPositionCache.links} bounds={textPositionCache.bounds}
+        labels={nativeLinkLabels} width={size.width || 0} height={size.height || 0}
+        offset={scrollOffset} max={maxScroll} go={value => {
+          scrollVelocity.current = 0;
+          isScrolling.current = false;
+          scrollingOffsetRef.current = scrollOffsetRef.current = value;
+          setScrollOffset(value);
+        }}
+      />}
+
       {/* Invisible clickable link overlays */}
       {!disableLinks && (
         <div

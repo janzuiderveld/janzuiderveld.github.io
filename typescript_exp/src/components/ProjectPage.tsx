@@ -78,6 +78,7 @@ type ProjectPageProps = {
   titleFontName?: FontName;
   titleCalloutText?: string;
   titleCalloutOffsetY?: number;
+  bodyAnchorOffsetY?: number;
   hashPathOverride?: string;
   text: string;
   asciiArt: string;
@@ -122,7 +123,7 @@ type ProjectPageProps = {
   photoInitialScrollTargetId?: string;
   photoInitialScrollAlignment?: 'center' | 'start';
   photoInitialScrollPaddingRows?: number;
-  photoCenterOnEnter?: boolean;
+  photoCenterOnEnter?: boolean | 'always';
 };
 
 const DEFAULT_VIDEO_HEIGHT_RATIO = 0.35;
@@ -137,6 +138,7 @@ const ProjectPage = ({
   titleFontName = 'blockAsciiDouble',
   titleCalloutText,
   titleCalloutOffsetY = 2,
+  bodyAnchorOffsetY,
   hashPathOverride,
   text,
   asciiArt,
@@ -336,7 +338,7 @@ const ProjectPage = ({
         alignment: 'left',
         anchorTo: bodyAnchorName,
         anchorPoint: 'bottomCenter',
-        anchorOffsetY: showInlinePhotoLink ? 3 : 4
+        anchorOffsetY: bodyAnchorOffsetY ?? (showInlinePhotoLink ? 3 : 4)
       },
       ...(showHero && !pdfExportMode
         ? [{
@@ -364,6 +366,7 @@ const ProjectPage = ({
   }, [
     backHref,
     bodyAnchorName,
+    bodyAnchorOffsetY,
     heroName,
     inlinePhotoLinkLabel,
     showInlinePhotoLink,

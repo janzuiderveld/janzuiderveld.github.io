@@ -396,7 +396,7 @@ function projectPage({slug, title, indexable = true}, path, original, info, ctx)
   const references = documents.filter(r => r.works?.includes(slug));
   const events = references.filter(r => r.event).map(({event, url}) => ({...event, url}))
     .sort((a,b) => b.startDate.localeCompare(a.startDate));
-  const connected = essays.filter(e => e.works.includes(slug));
+  const connected = essays.filter(e => e.works.includes(slug) || info.relatedEssays?.includes(e.slug));
   const workText = [
     label([role || creators.join(' and '), year].filter(Boolean).join(' · '), 'credit'),
     prose(summary + '\n\n' + detail),
@@ -404,7 +404,7 @@ function projectPage({slug, title, indexable = true}, path, original, info, ctx)
   ];
   if (aliases?.length) workText.push(label('Also presented as ' + aliases.join(', ')));
   if (award) workText.push(label(award));
-  const formats = [['Visual edition', '/#' + path], ['Photographs and media', '/#' + path + '?photo=1']];
+  const formats = [['Visual edition', '/#' + path], [info.photo.label || 'Photographs and media', '/#' + path + '?photo=1']];
   if (info.video) formats.push(['Film on Vimeo', 'https://vimeo.com/' + info.video]);
   if (info.film && media(info.film)) formats.push(['Film (MP4)', media(info.film)]);
   if (slug === 'copy-machine' && media('copy/Algorithm_Technical_Paper.pdf')) {
@@ -415,10 +415,10 @@ function projectPage({slug, title, indexable = true}, path, original, info, ctx)
   workText.push(folded('From the visual edition', prose(original)));
   const file = media(info.photo.file);
   const image = file ? {path:file, url:origin + file, alt:info.photo.alt, credit:info.photo.credit} : undefined;
-  if (image) workText.push(folded('Photograph', photo(image)));
+  if (image) workText.push(folded(info.photo.label || 'Photograph', photo(image)));
   const related = records.filter(r => info.related?.includes(r.slug) || ctx.workInfo[r.slug]?.related?.includes(slug));
   if (related.length) workText.push(section('In the break room', asLinks(related)));
-  workText.push(section('Essays', summaries(connected)));
+  workText.push(section(info.relatedEssays?.length ? 'Related reading' : 'Essays', summaries(connected)));
   if (events.length) workText.push(section('Selected exhibitions', exhibitions(events)));
   const shows = archive.filter(row => matches(row.work).includes(slug));
   if (shows.length) workText.push(folded('From the presentation archive', table(shows, columns.filter(([key]) => key !== 'work'), 'Studio records')));
@@ -474,15 +474,19 @@ function agentIndex(works, essays, studioPages, translations, biography) {
 // output destination differ. No user-supplied path is ever read from the disk.
 export async function renderEdition({home, robots, media}) {
   const files = new Map();
-  const [intro, approach, bio, profiles, callout, routes, workInfo, library, sources, programs, full, awards, pubs, dates, copies] = await Promise.all([
-    asset('studio-intro.txt'), asset('studio-approach.txt'), asset('artist-bio.txt'),
+  const [intro, contact, approach, bio, profiles, callout, routes, workInfo, library, sources, programs, full, awards, pubs, dates, copies] = await Promise.all([
+    asset('studio-intro.txt'), json('studio-contact'), asset('studio-approach.txt'), asset('artist-bio.txt'),
     json('artist-profiles'), asset('audio-guide/public-callout.txt'),
     json('work-routes'), json('works'), json('essays/index'), json('references'),
     csv('selected_presentations'), csv('all_presentations'), csv('selected_awards'),
     csv('selected_publications'), csv('upcoming_exhibitions'), json('index-translations'),
   ]);
   for (const document of pdfEditions) files.set('read/' + document.text, await documentText(document));
-  const records = Object.values(routes);
+  // A direct URL still serves a complete work. Keep it out of all lists,
+  // including cross-links, archive records and the non-indexed placeholders.
+  const unlisted = new Set(Object.values(routes).filter(r => r.unlisted).map(r => r.slug));
+  const records = Object.values(routes).filter(r => !r.unlisted);
+  const publicReference = ref => !ref.works?.length || ref.works.some(slug => !unlisted.has(slug));
   const history = archiveSources(Object.values(sources).flat());
   const {documents} = history;
   const biography = bio.trim();
@@ -493,15 +497,21 @@ export async function renderEdition({home, robots, media}) {
   ]).sort((a,b)=>Number(b.year)-Number(a.year));
   const essays = await essayPages(library, workInfo);
   const ctx = {essays, documents, records, media, archive, callout, workInfo};
-  const projects = await Promise.all(Object.entries(routes).map(async ([path, work]) =>
+  const allProjects = await Promise.all(Object.entries(routes).map(async ([path, work]) =>
     projectPage(work, path, await asset(work.file), workInfo[work.slug], ctx)));
+  const projects = allProjects.filter(p => !unlisted.has(p.slug));
+  const direct = allProjects.filter(p => unlisted.has(p.slug)).map(p => ({...p, indexable:false}));
   const works = projects.filter(p => p.indexable);
+  const address = 'mailto:' + contact.contact;
   const about = packagePage('about', artist,
     'Jan Zuiderveld is a Dutch artist and researcher. His interactive installations give vending machines, photocopiers and broadcast cameras social roles.', [
     prose(biography),
     links([email, ['Instagram', 'https://www.instagram.com/warana.xyz/'], ['Google Scholar', profiles.scholar], ['CV (PDF)', profiles.cv],
       ['Artist profile at FACT', profiles.fact], ['Interviews and references', route('press')]]),
-    section('Warana Studio', prose(intro)), folded('Approach', prose(approach)),
+    section('Warana Studio', combine(prose(intro), {
+      html: '<p>' + xml(contact.caption) + '<br>\n' + anchor(contact.contact, address) + '</p>',
+      md: contact.caption + '  \n' + mdLink(contact.contact, address),
+    })), folded('Approach', prose(approach)),
     section('Talks and workshops', prose(
       'What would it take to give a language model a body? At Ars Electronica in Linz, Jan Zuiderveld’s [[Artificial Physical Intelligence]](https://ars.electronica.art/hope/en/events/artificial-physical-intelligence/) workshop introduced participants to large language models through voice, sensors, computer vision and the control of physical objects. The [[workshop notes]](https://ars.electronica.art/eudigitaldeal/files/2025/12/publication_training-materials.pdf#page=41) document the two-hour programme.\n\nIn Bucharest, the keynote [[Perceiving Aliveness in Embodied AI]](https://cinetic.arts.ro/en/evenimente/perceiving-aliveness-in-embodied-ai-keynote/) and [[a practical workshop at CINETic]](https://cinetic.arts.ro/en/evenimente/perceiving-aliveness-in-embodied-ai-workshop/) approached the question from the other end. When does an object begin to feel alive?'
     )),
@@ -526,7 +536,7 @@ export async function renderEdition({home, robots, media}) {
   const press = packagePage('press','Interviews and references',
     'Interviews with Jan Zuiderveld, exhibition reviews, museum records, workshops and research on interactive installation art and artificial intelligence.', [
     prose('Exhibitions, criticism and conversations about the work of Jan Zuiderveld and collaborators. The links below each entry lead back to the installations.'),
-    ...Object.entries(sources).map(([title, list]) => section(title, docs(list, works))),
+    ...Object.entries(sources).map(([title, list]) => section(title, docs(list.filter(publicReference), works))),
     links([linkTo(talks), linkTo(about)]),
   ]);
   const essayIndex = packagePage('essays','Essays',
@@ -560,7 +570,7 @@ export async function renderEdition({home, robots, media}) {
     ])),
   ], {members:[...works,...essays], locale:languages[0].locale, indexTools:{options,head:alternateHead(languages)}});
   const pages = [index,...projects,...shortcuts,...essays,construction,demo,...translations];
-  for (const page of pages) {
+  for (const page of [...pages, ...direct]) {
     files.set(local(page).slice(1) + 'index.html', html(page, profiles));
     files.set(local(page).slice(1) + 'index.md', markdown(page));
   }

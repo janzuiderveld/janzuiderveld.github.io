@@ -259,3 +259,30 @@ test('the artist bio is a single, complete source across HTML, Markdown and stru
   assert.ok(root.hasPart.some(x=>x.url==='https://warana.xyz/read/essays/'));
   assert.ok(root.hasPart.some(x=>x.url==='https://warana.xyz/read/about/'));
 });
+
+
+test('the studio address is below the introduction and Security Machine stays accessible only by direct URL', async () => {
+  const { files, pages } = await renderEdition({home:await readFile(new URL('../index.html', import.meta.url), 'utf8'),robots:'',media: name => '/assets/' + encodeURIComponent(name)});
+  const doc = path => new JSDOM(files.get('read/'+path+'/index.html')).window.document;
+  const studio = doc('about').querySelector('main > section');
+  assert.match(studio.textContent, /academic and art contexts\.\s*Exhibition loans and commissions\s*studio@warana\.xyz/);
+  assert.equal(studio.querySelector('a[href="mailto:studio@warana.xyz"]').textContent,'studio@warana.xyz');
+  assert.equal(studio.querySelector('p:last-child').textContent.trim(), 'Exhibition loans and commissions\nstudio@warana.xyz');
+  assert.ok(files.get('read/about/index.md').includes('[studio@warana.xyz](<mailto:studio@warana.xyz>)'));
+  assert.ok(!pages.some(p=>p.slug==='security-machine'));
+  const page = doc('security-machine');
+  assert.equal(page.querySelector('meta[name="robots"]').content,'noindex,follow');
+  assert.ok(page.querySelector('a[href="/#/security"]'));
+  assert.ok(files.get('read/security-machine/index.md').includes('The belt inches back.'));
+  assert.equal(page.querySelector('h1').textContent,'Security Machine');
+  assert.equal(page.querySelector('figure img').alt.includes('Cutaway'),true);
+  assert.ok(page.querySelector('a[href="/#/security?photo=1"]'));
+  assert.ok(page.querySelector('a[href="https://www.boundedspace.cn/exhibitions/45?lang=en"]'));
+  assert.ok(page.querySelector('a[href="/read/essays/the-intimacy-of-surveillance/"]'));
+  assert.match(page.querySelector('main').textContent,/You give very little away\. The belt inches back\./);
+  assert.doesNotMatch(page.querySelector('main').textContent,/Photograph/);
+  for (const [name, text] of files) {
+    if (!name.startsWith('read/security-machine/')) assert.doesNotMatch(text, /#\/security\b|\/read\/security-machine\//, name);
+  }
+  assert.ok(![...files.values()].some(content=>content.includes('#/commissions')));
+});

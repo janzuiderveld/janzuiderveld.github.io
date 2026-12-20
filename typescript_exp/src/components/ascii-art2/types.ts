@@ -6,6 +6,8 @@ import React from 'react';
  */
 export interface AsciiArtGeneratorProps {
   textContent: TextContentItem[];
+  mobileScale?: number;
+  nativeLinkLabels?: Record<string, string>;
   maxScrollHeight?: number;
   onScrollOffsetChange?: (offset: number) => void;
   onLayoutChange?: (layout: AsciiLayoutInfo) => void;
@@ -189,4 +191,4 @@ export interface CursorState {
   whiteIn: WhiteInState | null;
   whiteOverlay: WhiteOverlayState | null;
   isScrolling?: boolean; // Added to track scrolling state for performance optimizations
-} 
+}

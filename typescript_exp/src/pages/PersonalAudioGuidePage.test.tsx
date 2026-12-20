@@ -67,8 +67,11 @@ describe('PersonalAudioGuidePage', () => {
 
     expect(lastCall.titleCalloutText).toBe('Call +31 97010223622 to speak to our Sales Representative');
     expect(lastCall.text).toContain('Personal Audio Guide begins as a familiar museum service.');
-    expect(lastCall.text).toContain('What began as a benign act of personalization returns as replication.');
-    expect(lastCall.text).toContain('The work stages AI not as a futuristic abstraction');
+    expect(lastCall.text).toContain('voice of institutional care. Using conversation, public information, and behavioral cues');
+    expect(lastCall.text).toContain('asks to remain alive.\n\nThe work stages AI in its already familiar social form');
+    expect(lastCall.text).not.toContain('But as the visit continues, it begins to shift.');
+    expect(lastCall.text).not.toContain('What began as a benign act of personalization returns as replication.');
+    expect(lastCall.text).not.toContain('not as a futuristic abstraction but');
     expect(lastCall.text).not.toContain('At what point do we intervene in systems designed to replicate us');
     expect(lastCall.text).not.toContain('Bluetooth beacons lets the system register where the visitor lingers');
   });

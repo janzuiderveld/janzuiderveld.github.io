@@ -49,7 +49,11 @@ async function inspect(browser, engine, viewport, javaScriptEnabled) {
   const touch = viewport.width < 500;
   const id = [engine,viewport.width,javaScriptEnabled ? 'js':'static'].join('-');
   const context = await browser.newContext({viewport, javaScriptEnabled,hasTouch:touch, ...(engine!=='firefox' && touch ? {isMobile:true}:{})});
-  await context.addInitScript(()=>{sessionStorage.setItem('homeIntroRippleSeen','true');});
+  await context.route('**/*', req => new URL(req.request().url()).origin === new URL(base).origin ? req.continue() : req.abort());
+  // Embedded players (including blocked frames) must never run the site's storage setup.
+  await context.addInitScript(origin => {
+    if (window === window.top && location.origin === origin) sessionStorage.setItem('homeIntroRippleSeen','true');
+  }, new URL(base).origin);
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror',err=>errors.push(err.message));
@@ -75,6 +79,11 @@ async function inspect(browser, engine, viewport, javaScriptEnabled) {
       assert.match(await cv.getAttribute('data-href',{timeout:3000}),/^\/docs\/jzuiderveld_CV\.pdf\?v=[0-9a-f]{12}$/);
       const scholar = page.locator('#root [data-href^="https://scholar.google.com/"]').first();
       assert.equal(await scholar.getAttribute('data-href',{timeout:3000}),'https://scholar.google.com/citations?user=mTZpgswAAAAJ&hl=en');
+      const studio = page.getByRole('link',{ name: 'Exhibition loans and commissions · studio@warana.xyz' });
+      assert.equal(await studio.count(), 1);
+      assert.equal(await studio.getAttribute('href'), 'mailto:studio@warana.xyz');
+      assert.equal(await page.locator('#root pre a').count(), 0);
+      assert.equal(await page.locator('#root a[href="#/commissions"]').count(), 0);
       const journey = [];
       for(let step=0;step<18;step++){
         const frame=await page.locator('pre').first().textContent();
@@ -88,8 +97,22 @@ async function inspect(browser, engine, viewport, javaScriptEnabled) {
       for(const word of ['warana.xyz','Aliveness','Zuiderveld','negotiating','posthumanism','SELECTED PRESENTATIONS']){
         assert.ok(text.includes(word),id+' missing '+word);
       }
+      assert.ok(text.includes('studio@warana.xyz'));
+      assert.ok(text.indexOf('studio@warana.xyz')<text.indexOf('Aliveness'));
       assert.ok(text.indexOf('Aliveness')<text.indexOf('posthumanism'));
       assert.ok(text.indexOf('posthumanism')<text.indexOf('SELECTED PRESENTATIONS'));
+      // On phones, About's back control scrolls with the title.
+      if (viewport.width < 1120) {
+        await page.evaluate(()=>document.querySelector('pre').dispatchEvent(new WheelEvent('wheel',{deltaY:-10000,bubbles:true,cancelable:true})));
+        await page.waitForTimeout(500);
+      }
+      await studio.focus();
+      await page.waitForTimeout(300);
+      const target = await studio.boundingBox();
+      assert.ok(target && target.y >= 0 && target.y + target.height <= viewport.height, 'Keyboard focus must bring the studio email into view');
+      assert.equal(await studio.evaluate(link => link.parentElement.scrollTop), 0);
+      await page.keyboard.press('Home');
+      await page.waitForTimeout(280);
       await tapLink(page,'#/',touch);
       await paint(page);
       await checkGrid();
@@ -173,7 +196,7 @@ async function inspect(browser, engine, viewport, javaScriptEnabled) {
     for(const lang of ['nl','de','fr','zh-Hans']){
       await choose(lang);
       assert.ok(await page.locator('.scope').isVisible());
-      assert.equal(await page.locator('.summaries li > a[hreflang=en]').count(),20);
+      assert.equal(await page.locator('.summaries li > a[hreflang=en]').count(),works.length+essays.length);
       assert.ok(await page.locator('.languages a').evaluateAll(nodes=>nodes.every(a=>a.getBoundingClientRect().height>=24)));
       await capture(page,id+'-'+lang);
       const target = page.locator('.summaries a[href="/read/essays/who-serves-whom/"]');
@@ -211,7 +234,7 @@ async function inspect(browser, engine, viewport, javaScriptEnabled) {
   }catch(e){
     await capture(page,id+'-failure').catch(()=>{});
     const message = String(e).split('\n').slice(0,3).join(' ');
-    console.error('FAIL',id,page.url(),message,e.stack?.match(/at (inspect|tapLink) .*/)?.[0]);
+    console.error('FAIL',id,page.url(),message,e.stack?.match(/at (inspect|tapLink) .*/)?.[0],errors);
     problems.push({id,url:page.url(),message,errors});
   }finally{await context.close();}
 }

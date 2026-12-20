@@ -29,7 +29,7 @@ describe('HomePage', () => {
     vi.useRealTimers();
   });
 
-  it('lists BiodieseLLM immediately below Personal Audio Guide and above Vending Machine Organoid', async () => {
+  it('keeps the original works list, with no Security Machine or commissions link', async () => {
     render(<HomePage />);
 
     await act(async () => {
@@ -51,6 +51,7 @@ describe('HomePage', () => {
     const menu = lastCall.textContent?.find(item => item.name === 'about')?.text;
     expect(menu).toBe('–   [ABOUT](#/about)   –');
     expect(lastCall.textContent?.some(item => item.text?.includes('/read/'))).toBe(false);
+    expect(lastCall.textContent?.map(item => item.text).join(' ')).not.toMatch(/commissions|security/i);
     const workItems = (lastCall.textContent ?? []).filter(item => item.name?.startsWith('work-'));
 
     expect(workItems.slice(0, 4)).toEqual([

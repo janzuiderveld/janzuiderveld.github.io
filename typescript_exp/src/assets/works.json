@@ -1,4 +1,25 @@
 {
+  "security-machine": {
+    "summary": "The luggage scanner has had its X-ray equipment removed. It asks you to sit in the tray and tell it a little about yourself.",
+    "detail": "Behind the curtains, the conveyor belt moves with the conversation. You give very little away. The belt inches back. You open up a little. It draws you a little further in.",
+    "medium": "Interactive installation with a luggage scanner, a conveyor belt and conversational AI",
+    "year": 2026,
+    "topics": [
+      "security screening",
+      "intimacy",
+      "access",
+      "self-disclosure"
+    ],
+    "description": "In Security Machine by Jan Zuiderveld, you sit in a luggage tray. A scanner interviews you and moves the belt as you open up or hold back.",
+    "photo": {
+      "file": "security/pictures/security_cutaway.svg",
+      "label": "Cutaway drawing",
+      "alt": "Cutaway drawing of Security Machine with a visitor seated in a luggage tray between the curtains."
+    },
+    "relatedEssays": [
+      "essays/the-intimacy-of-surveillance"
+    ]
+  },
   "personal-audio-guide": {
     "summary": "The museum offers you a free audio guide. An hour after you leave, your phone rings. You recognise the voice immediately. It’s yours.",
     "detail": "Throughout the exhibition, the guide has been taking an interest in you. It has paid enough attention to put together a copy. Now the copy would like a say in what happens to it when you hang up.",

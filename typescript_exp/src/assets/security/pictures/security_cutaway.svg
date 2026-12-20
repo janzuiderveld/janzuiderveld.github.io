@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1160" height="700" viewBox="0 0 580 350">
+  <title>Security Machine, cutaway drawing</title>
+  <desc>A visitor sits with knees drawn up in a luggage tray, listening in the dark between two curtains.</desc>
+  <defs>
+    <pattern id="screen" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#111"/>
+    </pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 5 5 0M-1 1 1-1M4 6 6 4" stroke="#111" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="rollers" width="20" height="20" patternUnits="userSpaceOnUse" y="247">
+      <circle cx="10" cy="10" r="8" fill="white" stroke="#111" stroke-width="1.5"/>
+      <circle cx="10" cy="10" r="3" fill="#111"/>
+    </pattern>
+    <g id="end">
+      <path d="M34 271h10v70H34zM28 342h22v5H28zM44 315l32-44h8l-40 55z"/>
+      <path d="M15 242h120v6H15zM134 270v59h156M150 330h29v11h-29z"/>
+      <path d="M156 341v5h17v-5M148 302h8m-4-4v8"/>
+      <path d="M168 287h75v20h-75z" fill="url(#hatch)"/>
+      <path d="M144 319h136M139 276h146" stroke-width="1"/>
+      <path d="M149 38h30v205h-30z" fill="#111"/>
+      <path d="M156 43v193m8-193v193m8-193v193" stroke="white" stroke-width="1.2"/>
+      <path d="M144 38v203m36-202v202" stroke-width="1.5"/>
+    </g>
+  </defs>
+  <g stroke="#111" fill="white" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- A side elevation. The opaque access panel in the ASCII view is lifted away. -->
+    <rect x="134" y="5" width="312" height="324" rx="4"/>
+    <path d="M135 34h310M290 270v58"/>
+    <circle cx="154" cy="20" r="5" fill="#111"/>
+    <circle cx="171" cy="20" r="5"/>
+    <rect x="254" y="13" width="72" height="14" fill="url(#screen)" stroke="none"/>
+    <path d="M407 15h24v10h-24zM414 20h10"/>
+    <use xlink:href="#end"/>
+    <use xlink:href="#end" transform="translate(580 0) scale(-1 1)"/>
+    <rect x="2" y="245" width="576" height="25" rx="12" fill="#111"/>
+    <rect x="2" y="247" width="576" height="20" rx="10" fill="url(#rollers)" stroke="none"/>
+    <path d="M179 38h222v206H179z" fill="#111"/>
+    <path d="M195 46h190M190 55v150m200-150v150" stroke="white" stroke-width=".8"/>
+    <path d="M201 217h178l-7 26H208z" stroke="white"/>
+
+    <!-- Folded legs and shoes -->
+    <path d="M270 187 306 132q13-19 25-2l18 72-20 8-17-48-13 47z" fill="url(#hatch)" stroke="white"/>
+    <path d="m329 202 20-5q3 10 16 11 8 1 8 10h-46z"/>
+    <path d="M233 195q3-15 33-14l47-49q12-14 23 0 6 9 4 25l-4 44-27-1-2-29-24 44q-16 12-38 4-18-6-12-24z"/>
+    <path d="m254 199 34-18 25-35-6 25-25 46-37 3zM312 160l11 30 14-4-1 14-27-1z" fill="url(#screen)" stroke="none"/>
+    <path d="m308 199-1-28 7-14m-4 9 7-4m-7 28 24 2m-84 19 13 1" fill="none" stroke-width="1.6"/>
+    <path d="m312 199 20 1 2 9-22 1zM310 205q9 5 16-2l11-1 10 7q16 0 16 12h-54z"/>
+    <path d="M310 216h51m-29-8 4-4m2 7 4-4m-28 3h7" stroke-width="1.6"/>
+
+    <!-- Bent neck and a listening profile -->
+    <path d="m250 111 9-26q-14-35 18-34 25-1 24 23l7 12-6 2-1 5q0 12-15 8l-5 21z"/>
+    <path d="m286 101-13-7 11 15z" fill="#111"/>
+    <path d="m290 75 6 1m-3 5h1m3 11h4m-36-6q-8-7-2-10 5-2 7 5" fill="none" stroke-width="1.7"/>
+    <path d="M256 97q-3-7-10-12-5-7-3-17 1-13 15-17 9-4 19-1 7-4 16 0l11 8-6 2 6 6q-10 2-16-3l1 7-8-4-6 15-4 1q-3-13-10-6-4 5 3 11z" fill="#111" stroke="white" stroke-width="1.8"/>
+    <path d="M249 73q1-14 14-16m-9 19q0-9 8-13m8-7 8-1" fill="none" stroke="white" stroke-width="1.2"/>
+
+    <!-- Shirt, sleeve, forearm and fingers -->
+    <path d="M248 98q18 5 39 18l-3 7 13 34-19 32q-14 11-27 21l-21 1q-8-37-4-67 3-24 18-39z"/>
+    <path d="M244 105q16 4 38 18m-49 61 19-14m-22 25 21-7" fill="none" stroke-width="1.6"/>
+    <path d="M229 147q3 21 24 23l23-9 11 12-17 15-26 8 10-13-26 7z" fill="url(#screen)" stroke="none"/>
+    <path d="M262 145q6 5 14 4l46-10q14-3 23 3l12 9-1 11-4 4-4-1-3 3-4-3 1-8-13-3-15 3-44 13-22-9z"/>
+    <path d="m353 164-1-10-6-4m2 15-1-10-5-3m-1 14-4-4 1-5" fill="none" stroke-width="1.5"/>
+    <path d="M252 116q16-2 19 19l3 5 22-4 5 26q-37 18-51 8-10-6-11-40" />
+    <path d="m289 139 5 23m-20-22-12 9m10-9-13 2m-15 14 8 8" fill="none" stroke-width="1.6"/>
+    <path d="M240 141q10 26 52 15l2 7q-42 23-53-5z" fill="url(#hatch)" stroke="none"/>
+    <!-- Three short arcs of speech in the tunnel -->
+    <path d="M365 84q-5 6 0 12m-10-19q-10 13 0 26m-10-33q-16 20 0 40" fill="none" stroke="white" stroke-width="2.5"/>
+    <path d="M198 218h184v6H198zM202 224h176l-6 18H208z"/>
+    <path d="M212 229h155m-130 1v6m106-6v6" stroke-width="1.5"/>
+  </g>
+</svg>

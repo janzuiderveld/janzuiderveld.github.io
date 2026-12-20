@@ -14,6 +14,7 @@ const CameraPage = lazyPage(() => import('./pages/CameraPage'));
 import HomePage from './pages/HomePage'; // Make sure this points to the correct file
 const UpcomingPage = lazyPage(() => import('./pages/UpcomingPage'));
 const ConstructionPage = lazyPage(() => import('./pages/ConstructionPage'));
+const SecurityMachinePage = lazyPage(() => import('./pages/SecurityMachinePage'));
 const CoffeeMachinePage = lazyPage(() => import('./pages/CoffeeMachinePage'));
 const MicrowavePage = lazyPage(() => import('./pages/MicrowavePage'));
 const CopyMachinePage = lazyPage(() => import('./pages/CopyMachinePage'));
@@ -43,6 +44,7 @@ function App() {
         <Route path="/camera" element={<CameraPage />} />
 
         <Route path="/biodiesellm" element={<BiodieseLLMPage />} />
+        <Route path="/security" element={<SecurityMachinePage />} />
         <Route path="/coffee" element={<CoffeeMachinePage />} />
         <Route path="/microwave" element={<MicrowavePage />} />
         <Route path="/copy" element={<CopyMachinePage />} />

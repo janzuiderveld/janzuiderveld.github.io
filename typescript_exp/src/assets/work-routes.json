@@ -1,4 +1,10 @@
 {
+  "/security": {
+    "slug": "security-machine",
+    "unlisted": true,
+    "title": "Security Machine",
+    "file": "security/security_text.txt"
+  },
   "/guide": {
     "slug": "personal-audio-guide",
     "title": "Personal Audio Guide",

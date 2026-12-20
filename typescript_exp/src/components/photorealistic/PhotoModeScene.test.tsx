@@ -88,6 +88,19 @@ const getLatestScrollToOffset = () =>
   (asciiArtGeneratorSpy.mock.calls.at(-1)?.[0] as { scrollToOffset?: number | null } | undefined)?.scrollToOffset ?? null;
 
 describe('PhotoModeScene resize centering', () => {
+  it.each([true, 'always'] as const)('handles an already visible scanner with centerOnEnter=%s', async mode => {
+    window.location.hash = '#/security';
+    const { charHeight } = getCurrentCharMetrics();
+    setViewportSize(900, 110 * charHeight);
+    render(<PhotoModeScene textContent={[]} asciiClickTargets={['hero']} centerOnEnter={mode}
+      initialScrollTargetId="hero" photoItems={[{
+        id: 'scanner', anchorName: 'hero', lowSrc: '/scanner.svg', highSrc: '/scanner.svg', alt: 'Cutaway'
+      }]} />);
+    await act(async () => asciiArtGeneratorSpy.mock.lastCall![0].onAsciiClickStart());
+    // The test hero spans rows 80–100. Its midpoint should move to row 55 only on opt-in.
+    expect(getLatestScrollToOffset()).toBe(mode === 'always' ? 35 * charHeight : null);
+  });
+
   let playSpy: ReturnType<typeof vi.spyOn>;
   let pauseSpy: ReturnType<typeof vi.spyOn>;
 

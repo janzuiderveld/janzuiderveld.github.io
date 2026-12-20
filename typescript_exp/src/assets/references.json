@@ -163,6 +163,20 @@
   ],
   "Exhibitions and commissions": [
     {
+      "title": "BOUNDED SPACE · Pre-sense: The Topology of the Unmanifest",
+      "note": "Jan Zuiderveld took part in the group exhibition that concluded the first 798 Multidisciplinary Residency in Beijing.",
+      "url": "https://www.boundedspace.cn/exhibitions/45?lang=en",
+      "works": [
+        "security-machine"
+      ],
+      "event": {
+        "name": "Pre-sense: The Topology of the Unmanifest",
+        "location": "BOUNDED SPACE, Beijing, China",
+        "startDate": "2026-12-19",
+        "endDate": "2027-01-16"
+      }
+    },
+    {
       "title": "FACT · Life on FACT",
       "note": "The Liverpool edition of Life on _, produced with support from SIGN.",
       "featured": true,

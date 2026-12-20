@@ -120,6 +120,14 @@ test('all editorial routes generate equivalent HTML and source Markdown', async 
   assert.ok(articles.every(p=>p.subject && llms.includes(p.subject)));
   assert.match(await read('read/coffee-machine/index.html'), /<title>.*Coffee Machine.*Jan Zuiderveld/i);
   const known = new Set(works.map(w=>w.slug));
+  const routes = JSON.parse(await readFile(new URL('../src/assets/work-routes.json',import.meta.url)));
+  for (const {slug, unlisted} of Object.values(routes)) {
+    if (!unlisted) continue;
+    assert.ok(!inventory.pages.some(p => p.slug === slug));
+    assert.match(await read('read/' + slug + '/index.html'), /name="robots" content="noindex,follow"/);
+    for (const text of [sitemap, home, index, full, llms]) assert.ok(!text.includes('/read/' + slug + '/'));
+    known.add(slug);
+  }
   const referenceData = JSON.parse(await readFile(new URL('../src/assets/references.json',import.meta.url)));
   const records = Object.values(referenceData).flat();
   assert.equal(new Set(records.map(r=>r.url)).size,records.length);
