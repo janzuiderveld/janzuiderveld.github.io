@@ -480,7 +480,7 @@ export async function renderEdition({home, robots, media}) {
     projectPage(work, path, await asset(work.file), workInfo[work.slug], ctx)));
   const works = projects.filter(p => p.indexable);
   const about = packagePage('about', artist,
-    'Jan Zuiderveld is a Dutch artist and researcher working with interactive installations, behavioural psychology and embodied AI. Profile, contact, exhibitions and research.', [
+    'Jan Zuiderveld is a Dutch artist and researcher. His interactive installations give vending machines, photocopiers and broadcast cameras social roles.', [
     prose(biography),
     links([email, ['Instagram', 'https://www.instagram.com/warana.xyz/'], ['Google Scholar', profiles.scholar], ['CV (PDF)', profiles.cv],
       ['Artist profile at FACT', profiles.fact], ['Interviews and references', route('press')]]),
@@ -513,7 +513,7 @@ export async function renderEdition({home, robots, media}) {
     links([linkTo(talks), linkTo(about)]),
   ]);
   const essayIndex = packagePage('essays','Essays',
-    'Ten short essays on Jan Zuiderveld’s interactive installations, generated at his request. On emotional labour, artificial intelligence, authorship and surveillance.', [
+    'Ten essays on Jan Zuiderveld’s interactive installations, generated at his request. On emotional labour, artificial intelligence, authorship and surveillance.', [
     label(disclosure,'disclosure'),
     prose('Ten short essays on the social lives of machines. The machines have been given a chance to write their own criticism.'),
     summaries(essays),
@@ -534,7 +534,7 @@ export async function renderEdition({home, robots, media}) {
   const contents = combine(prose(lead), prose(encounters), section('Works', summaries(works)),
     section('Essays', combine(label(disclosure,'disclosure'),summaries(essays))), prose(studio), asLinks(shortcuts));
   const index = packagePage('','Works and writing',
-    'Interactive installations, short essays and exhibition documentation by Jan Zuiderveld and collaborators at Warana Studio. A text edition of the ASCII portfolio.', [
+    'Interactive installations, essays and exhibition records by Jan Zuiderveld and collaborators at Warana Studio. The text edition of the ASCII portfolio.', [
     contents,
     folded('Other pages and formats',links([
       ...[...projects.filter(p => !p.indexable),construction,demo].map(linkTo),

@@ -27,6 +27,10 @@ test('the rendered catalogue, citations and reading links describe the public HT
   const parser = new DOMParser();
   const parse = html => parser.parseFromString(html, 'text/html');
   const landing = parse(home);
+  const descriptions = [landing.querySelector('meta[name="description"]').content, ...listed.map(p=>p.description)];
+  assert.equal(new Set(descriptions).size, descriptions.length);
+  assert.deepEqual(descriptions.filter(s=>s.length<40 || s.length>160), [], 'Check public descriptions including localised indexes');
+  assert.match(listed.find(p=>p.slug==='about').description, /broadcast cameras/i);
   assert.ok(JSON.parse(landing.querySelector('script[type="application/ld+json"]').textContent)['@graph'].some(n=>n['@type']==='WebSite'));
   for (const p of listed) {
     const file = new URL(p.url).pathname.slice(1);
@@ -34,7 +38,7 @@ test('the rendered catalogue, citations and reading links describe the public HT
     const md = read(file + 'index.md');
     assert.equal(doc.querySelectorAll('h1').length,1);
     assert.ok(doc.title.includes('Jan Zuiderveld'),p.slug);
-    assert.ok(p.description.length >= 40 && p.description.length <= 200,p.slug);
+    assert.equal(doc.querySelector('meta[property="og:description"]').content,p.description);
     assert.equal(doc.querySelector('meta[name="description"]').content,p.description);
     const graph = JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
     assert.ok(graph.find(n=>n.name==='Jan Zuiderveld'&&n['@type']==='Person'));
