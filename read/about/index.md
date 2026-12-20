@@ -12,7 +12,7 @@ His work contributes to contemporary debates around machine consciousness, algor
 - [jan@warana.xyz](<mailto:jan@warana.xyz>)
 - [Instagram](<https://www.instagram.com/warana.xyz/>)
 - [Google Scholar](<https://scholar.google.com/citations?user=mTZpgswAAAAJ&hl=en>)
-- [CV (PDF)](<https://warana.xyz/docs/jzuiderveld_CV.pdf?v=bdbd1a124325>)
+- [CV (PDF)](<https://warana.xyz/docs/jzuiderveld_CV.pdf?v=c2dc12460660>)
 - [Artist profile at FACT](<https://www.fact.co.uk/artist/jan-zuiderveld>)
 - [Interviews and references](<https://warana.xyz/read/press/>)
 
