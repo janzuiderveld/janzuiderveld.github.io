@@ -27,6 +27,7 @@ Exhibitions, criticism and conversations about the work of Jan Zuiderveld and co
 
 ## Exhibitions and commissions
 
+- [BOUNDED SPACE · Pre-sense: The Topology of the Unmanifest](<https://www.boundedspace.cn/exhibitions/45?lang=en>) Jan Zuiderveld took part in the group exhibition that concluded the first 798 Multidisciplinary Residency in Beijing. [Security Machine](<https://warana.xyz/read/security-machine/>)
 - [FACT · Life on FACT](<https://www.fact.co.uk/artwork/life-on-fact>) The Liverpool edition of Life on _, produced with support from SIGN. [Life on _](<https://warana.xyz/read/life-on/>)
 - [SIGN · Respirare](<https://sign2.nl/events/respirare-20-10-17-11-2-24/>) The television camera in Groningen with works by Abel Kamps and Finn Stevenhagen. [Life on _](<https://warana.xyz/read/life-on/>)
 - [SIGN · Camera + Cartesiaans Theater (PDF)](<https://sign2.nl/websign/wp-content/uploads/Jaarverslag-2024-Sign.pdf#page=24>) The camera and the exhibition’s computer-generated opening address. In Dutch, page 24. [Life on _](<https://warana.xyz/read/life-on/>)

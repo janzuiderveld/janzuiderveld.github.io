@@ -11,6 +11,7 @@ A vending machine exercises the right to refuse service. A photocopier takes lib
 
 ## Works
 
+- [Security Machine](<https://warana.xyz/read/security-machine/>) The luggage scanner has had its X-ray equipment removed. It asks you to sit in the tray and tell it a little about yourself.
 - [Personal Audio Guide](<https://warana.xyz/read/personal-audio-guide/>) The museum offers you a free audio guide. An hour after you leave, your phone rings. You recognise the voice immediately. It’s yours.
 - [B10d13$3L-LLM](<https://warana.xyz/read/biodiesellm/>) How much machinery does it take to keep a conversation going? A small refinery, a diesel engine, a dynamo, some discarded computers and a person to ask the next question.
 - [Vending Machine Organoid](<https://warana.xyz/read/vending-machine-organoid/>) The vending machine did away with the shopkeeper. Xinyi Zhang and Jan Zuiderveld have put human brain cells to work behind the counter.
@@ -55,6 +56,53 @@ Warana is an artistic studio and evolving host organism for embodied algorithms,
 - [Master’s thesis, 2023 (plain text)](<https://warana.xyz/read/thesis-2023.txt>)
 - [Full text](<https://warana.xyz/llms-full.txt>)
 - [JSON catalog](<https://warana.xyz/read/catalog.json>)
+
+---
+
+# Security Machine
+
+HTML: https://warana.xyz/read/security-machine/
+Visual edition: https://warana.xyz/#/security
+
+Jan Zuiderveld · 2026
+
+The luggage scanner has had its X-ray equipment removed. It asks you to sit in the tray and tell it a little about yourself.
+
+Behind the curtains, the conveyor belt moves with the conversation. You give very little away. The belt inches back. You open up a little. It draws you a little further in.
+
+Interactive installation with a luggage scanner, a conveyor belt and conversational AI
+
+- [Visual edition](<https://warana.xyz/#/security>)
+- [Cutaway drawing](<https://warana.xyz/#/security?photo=1>)
+
+## From the visual edition
+
+A luggage scanner invites you to sit in a tray meant for your belongings. Its X-ray equipment has been removed. It screens people through conversation, deciding who to let in and who to send back.
+
+The belt carries you forward. The curtains fall shut behind you.
+
+Now it’s just the two of you. You have its undivided attention. It wants to know what moves you.
+
+You give very little away. The belt inches back. You open up a little. It draws you a little further in.
+
+It begins to form an image of you. You begin to feel seen.
+
+## Cutaway drawing
+
+[Cutaway drawing of Security Machine with a visitor seated in a luggage tray between the curtains.](<https://warana.xyz/assets/security_cutaway-Drq7rbll.svg>)
+
+## Related reading
+
+- [The Intimacy of Surveillance](<https://warana.xyz/read/essays/the-intimacy-of-surveillance/>) How do you withdraw consent from someone who’s afraid to die?
+
+## Selected exhibitions
+
+- [Pre-sense: The Topology of the Unmanifest](<https://www.boundedspace.cn/exhibitions/45?lang=en>) · BOUNDED SPACE, Beijing, China · 19 Dec 2026 to 16 Jan 2027
+
+security screening · intimacy · access · self-disclosure
+
+- [All references](<https://warana.xyz/read/press/>)
+- [Exhibition enquiries](<mailto:jan@warana.xyz>)
 
 ---
 
@@ -797,6 +845,7 @@ Exhibitions, criticism and conversations about the work of Jan Zuiderveld and co
 
 ## Exhibitions and commissions
 
+- [BOUNDED SPACE · Pre-sense: The Topology of the Unmanifest](<https://www.boundedspace.cn/exhibitions/45?lang=en>) Jan Zuiderveld took part in the group exhibition that concluded the first 798 Multidisciplinary Residency in Beijing. [Security Machine](<https://warana.xyz/read/security-machine/>)
 - [FACT · Life on FACT](<https://www.fact.co.uk/artwork/life-on-fact>) The Liverpool edition of Life on _, produced with support from SIGN. [Life on _](<https://warana.xyz/read/life-on/>)
 - [SIGN · Respirare](<https://sign2.nl/events/respirare-20-10-17-11-2-24/>) The television camera in Groningen with works by Abel Kamps and Finn Stevenhagen. [Life on _](<https://warana.xyz/read/life-on/>)
 - [SIGN · Camera + Cartesiaans Theater (PDF)](<https://sign2.nl/websign/wp-content/uploads/Jaarverslag-2024-Sign.pdf#page=24>) The camera and the exhibition’s computer-generated opening address. In Dutch, page 24. [Life on _](<https://warana.xyz/read/life-on/>)
@@ -1431,6 +1480,7 @@ Jan Zuiderveld is beeldend kunstenaar en onderzoeker uit Nederland. In zijn inte
 
 ## Werken
 
+- [Security Machine](<https://warana.xyz/read/security-machine/>) [EN] De röntgenapparatuur is uit de bagagescanner gehaald. Hij vraagt je in de bak te gaan zitten en iets over jezelf te vertellen.
 - [Personal Audio Guide](<https://warana.xyz/read/personal-audio-guide/>) [EN] Het museum biedt je een gratis audiotour aan. Een uur na je bezoek gaat je telefoon. Je herkent de stem aan de andere kant meteen. Het is de jouwe.
 - [B10d13$3L-LLM](<https://warana.xyz/read/biodiesellm/>) [EN] Wat heb je nodig om een gesprek tussen taalmodellen gaande te houden? Een raffinaderij, een dieselmotor, een dynamo, afgedankte computers en iemand die de moeite neemt om het gesprek terug te lezen. Een initiatief van Gökay Atabek, in samenwerking met Jan Zuiderveld en Ritsert Mans.
 - [Vending Machine Organoid](<https://warana.xyz/read/vending-machine-organoid/>) [EN] Met de komst van de verkoopautomaat verdween de winkelier. Xinyi Zhang en Jan Zuiderveld hebben nu menselijke hersencellen achter de toonbank aan het werk gezet.
@@ -1480,6 +1530,7 @@ Jan Zuiderveld ist ein niederländischer Künstler und Forscher. In seinen inter
 
 ## Arbeiten
 
+- [Security Machine](<https://warana.xyz/read/security-machine/>) [EN] Das Röntgengerät wurde aus dem Gepäckscanner ausgebaut. Er bittet dich, in der Schale Platz zu nehmen und ein wenig von dir zu erzählen.
 - [Personal Audio Guide](<https://warana.xyz/read/personal-audio-guide/>) [EN] Der Audioguide ist kostenlos. Eine Stunde nach Ihrem Museumsbesuch klingelt Ihr Telefon. Die Stimme am anderen Ende erkennen Sie sofort. Es ist Ihre eigene.
 - [B10d13$3L-LLM](<https://warana.xyz/read/biodiesellm/>) [EN] Was braucht man, um ein Gespräch zwischen Sprachmodellen in Gang zu halten? Eine kleine Raffinerie, einen Dieselmotor, einen Dynamo, ausrangierte Computer und jemanden, der sich die Mühe macht, das Protokoll zu lesen. Initiiert von Gökay Atabek in Zusammenarbeit mit Jan Zuiderveld und Ritsert Mans.
 - [Vending Machine Organoid](<https://warana.xyz/read/vending-machine-organoid/>) [EN] Der Warenautomat hat den Verkäufer abgeschafft. Xinyi Zhang und Jan Zuiderveld beschäftigen hinter der Ladentheke jetzt menschliche Gehirnzellen.
@@ -1529,6 +1580,7 @@ Jan Zuiderveld est un artiste et chercheur néerlandais. Dans ses installations 
 
 ## Œuvres
 
+- [Security Machine](<https://warana.xyz/read/security-machine/>) [EN] On a retiré le dispositif à rayons X du scanner à bagages. Il vous demande de vous asseoir dans le bac et de lui parler un peu de vous.
 - [Personal Audio Guide](<https://warana.xyz/read/personal-audio-guide/>) [EN] Le musée vous prête gracieusement un audioguide. Une heure après votre départ, votre téléphone sonne. Vous reconnaissez immédiatement la voix au bout du fil. C’est la vôtre.
 - [B10d13$3L-LLM](<https://warana.xyz/read/biodiesellm/>) [EN] Que faut-il pour entretenir une conversation entre modèles de langage ? Une petite raffinerie, un moteur diesel, une dynamo, des ordinateurs mis au rebut et quelqu’un qui se donne la peine de relire la conversation. Une initiative de Gökay Atabek, en collaboration avec Jan Zuiderveld et Ritsert Mans.
 - [Vending Machine Organoid](<https://warana.xyz/read/vending-machine-organoid/>) [EN] Avec le distributeur automatique, on s’est passé du vendeur. Xinyi Zhang et Jan Zuiderveld ont mis des cellules cérébrales humaines au travail derrière le comptoir.
@@ -1578,6 +1630,7 @@ Jan Zuiderveld 是荷兰艺术家、研究者。在他的互动装置里，自�
 
 ## 作品
 
+- [Security Machine](<https://warana.xyz/read/security-machine/>) [EN] 行李安检机里的 X 光设备被拆掉了。它请你坐进托盘，跟它聊聊你自己。
 - [Personal Audio Guide](<https://warana.xyz/read/personal-audio-guide/>) [EN] 博物馆免费提供语音导览。离馆一小时后，电话响了。你一下就听出了对方的声音。是你自己的。
 - [B10d13$3L-LLM](<https://warana.xyz/read/biodiesellm/>) [EN] 要让语言模型一直聊下去，需要多少设备？一座小型炼油厂、一台柴油机、一台发电机、几台废旧电脑。还得有个人，肯把它们聊的内容读完。作品由 Gökay Atabek 发起，与 Jan Zuiderveld、Ritsert Mans 合作完成。
 - [Vending Machine Organoid](<https://warana.xyz/read/vending-machine-organoid/>) [EN] 有了自动售货机，店员就下岗了。Xinyi Zhang 和 Jan Zuiderveld 则让人脑细胞到柜台后面上班。顾客的余额随神经组织的电活动而变化。

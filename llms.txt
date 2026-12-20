@@ -15,6 +15,7 @@ Each Markdown file links to the corresponding public HTML page and the visual ed
 
 ## Service, access and hospitality
 
+- [Security Machine](<https://warana.xyz/read/security-machine/index.md>) The luggage scanner has had its X-ray equipment removed. It asks you to sit in the tray and tell it a little about yourself. Interactive installation with a luggage scanner, a conveyor belt and conversational AI.
 - [Coffee Machine](<https://warana.xyz/read/coffee-machine/index.md>) An interactive installation in which a vending machine exercises the right to refuse service. Visitors must convince it that they deserve a coffee, performing the emotional labour traditionally expected of the person behind the counter. Performative installation, coffee vending machine and conversational AI.
 - [Shedrick](<https://warana.xyz/read/shedrick/index.md>) You ring the doorbell. The shed wakes up and asks what you want. It would help to think of something a shed can give you without having to leave the premises. Interactive architectural installation with a talking shed, doorbell and lock.
 
