@@ -1,6 +1,7 @@
 import { act, cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import AboutPage from './AboutPage';
+import artistProfiles from '../assets/artist-profiles.json';
 import studioIntro from '../assets/studio-intro.txt?raw';
 import studioApproach from '../assets/studio-approach.txt?raw';
 import { BLOB_PADDING } from '../components/ascii-art2/constants';
@@ -53,7 +54,8 @@ describe('ASCII About', () => {
       expect(bio.text).toContain('surveillance cameras and other familiar infrastructures');
       expect(bio.text).toMatch(/changing politics of human-machine relations\.$/);
       expect(item('jan').text).toContain('[[Scholar](https://scholar.google.com/citations?user=mTZpgswAAAAJ&hl=en)]');
-      expect(item('jan').text).toContain('[[CV](/docs/jzuiderveld_CV.pdf)]');
+      expect(artistProfiles.cv).toMatch(/^\/docs\/jzuiderveld_CV\.pdf\?v=[0-9a-f]{12}$/);
+      expect(item('jan').text).toContain('[[CV](' + artistProfiles.cv + ')]');
       expect(item('jan').fixed).toBe(width >= height);
       expect(item('exhibitions-blob').anchorTo).toBe('artist-bio');
       expect(item('awards-blob').anchorTo).toBe('exhibitions-blob');

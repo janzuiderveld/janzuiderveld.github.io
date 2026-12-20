@@ -29,8 +29,6 @@ import {
   mapPublication
 } from '../utils/publications';
 
-const CV_PATH = '/docs/jzuiderveld_CV.pdf';
-
 const getViewportSize = () => {
   if (typeof window === 'undefined') {
     return { width: 1200, height: 900 };
@@ -195,7 +193,7 @@ function AboutPage() {
       '[[jan@warana.xyz](mailto:jan@warana.xyz)]',
       '[[Instagram](https://www.instagram.com/warana.xyz)]',
       `[[Scholar](${artistProfiles.scholar})]`,
-      `[[CV](${CV_PATH})]`,
+      `[[CV](${artistProfiles.cv})]`,
     ].join('\n');
 
     const presentationsTableText = formatPresentationsTable(presentations, isNarrow, maxTableWidth);

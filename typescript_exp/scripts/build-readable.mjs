@@ -465,7 +465,6 @@ export async function renderEdition({home, robots, media}) {
     csv('selected_presentations'), csv('all_presentations'), csv('selected_awards'),
     csv('selected_publications'), csv('upcoming_exhibitions'), json('index-translations'),
   ]);
-  const cv = '/docs/jzuiderveld_CV.pdf';
   const records = Object.values(routes);
   const history = archiveSources(Object.values(sources).flat());
   const {documents} = history;
@@ -483,7 +482,7 @@ export async function renderEdition({home, robots, media}) {
   const about = packagePage('about', artist,
     'Jan Zuiderveld is a Dutch artist and researcher working with interactive installations, behavioural psychology and embodied AI. Profile, contact, exhibitions and research.', [
     prose(biography),
-    links([email, ['Instagram', 'https://www.instagram.com/warana.xyz/'], ['Google Scholar', profiles.scholar], ['CV (PDF)', cv],
+    links([email, ['Instagram', 'https://www.instagram.com/warana.xyz/'], ['Google Scholar', profiles.scholar], ['CV (PDF)', profiles.cv],
       ['Artist profile at FACT', profiles.fact], ['Interviews and references', route('press')]]),
     section('Warana Studio', prose(intro)), folded('Approach', prose(approach)),
     section('Talks and workshops', prose(

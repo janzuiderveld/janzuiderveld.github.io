@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -26,7 +27,9 @@ test('all editorial routes generate equivalent HTML and source Markdown', async 
   const read = name => readFile(join(out, name), 'utf8');
   const cv = await readFile(new URL('../src/assets/Jan-Zuiderveld-CV.pdf', import.meta.url));
   assert.deepEqual(await readFile(join(out, 'docs/jzuiderveld_CV.pdf')), cv);
-  assert.match(await read('read/about/index.html'), /href="\/docs\/jzuiderveld_CV.pdf"/);
+  const cvHref = '/docs/jzuiderveld_CV.pdf?v=' + createHash('sha256').update(cv).digest('hex').slice(0,12);
+  assert.ok((await read('read/about/index.html')).includes('href="' + cvHref + '"'), cvHref);
+  assert.ok((await read('read/about/index.md')).includes(cvHref), cvHref);
   const lost = await readFile(new URL('../../404.html', import.meta.url),'utf8');
   assert.match(lost, /href="\/"/);
   assert.doesNotMatch(lost, /href="\/read\//);
