@@ -278,7 +278,7 @@ function translatedIndex(version, copy, languages, works, essays, shortcuts) {
 }
 const nav = `<nav aria-label="Main"><a href="/read/">Index</a><a href="/read/essays/">Essays</a><a href="/read/press/">References</a><a href="/read/about/">About</a><a href="/">ASCII</a></nav>`;
 const footer = () => `<footer><a href="index.md">Markdown</a><a href="/llms.txt">llms.txt</a><a href="/read/catalog.json">JSON</a>${anchor(...email)}</footer>`;
-const documentTitle = p => [p.title, p.subject, p.title !== artist && artist, !p.subject && siteTitle].filter(Boolean).join(' | ');
+const documentTitle = p => [p.title, p.shortSubject ?? p.subject, p.title !== artist && artist, !p.subject && siteTitle].filter(Boolean).join(' | ');
 const html = (page, profiles) => `<!doctype html>
 <html lang="${page.language}">
 <head>

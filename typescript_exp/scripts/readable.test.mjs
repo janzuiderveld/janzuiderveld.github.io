@@ -38,6 +38,14 @@ test('the rendered catalogue, citations and reading links describe the public HT
     const md = read(file + 'index.md');
     assert.equal(doc.querySelectorAll('h1').length,1);
     assert.ok(doc.title.includes('Jan Zuiderveld'),p.slug);
+    assert.ok(doc.title.length <= 70 && doc.title.includes(p.title), doc.title);
+    if (p.kind === 'essay') {
+      const short = p.shortSubject ?? p.subject;
+      assert.ok(short.trim());
+      assert.equal(doc.title, [p.title, short, 'Jan Zuiderveld'].join(' | '));
+      assert.equal(doc.querySelector('meta[property="og:title"]').content, p.title + ' · ' + p.subject);
+      assert.ok(llms.includes(p.subject));
+    }
     assert.equal(doc.querySelector('meta[property="og:description"]').content,p.description);
     assert.equal(doc.querySelector('meta[name="description"]').content,p.description);
     const graph = JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph'];

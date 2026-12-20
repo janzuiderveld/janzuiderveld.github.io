@@ -14,6 +14,7 @@
   "when-objects-start-wanting-things": {
     "title": "When Objects Start Wanting Things",
     "subject": "How objects come to feel alive",
+    "shortSubject": "Anthropomorphism",
     "summary": "A shed acquires a private life through the addition of a doorbell.",
     "description": "What makes an everyday object feel alive? Jan Zuiderveld’s talking shed and a coffee machine complicate the usual tests for agency and machine consciousness.",
     "topics": [
@@ -26,6 +27,7 @@
   "the-audience-is-the-performance": {
     "title": "The Audience Is the Performance",
     "subject": "Participation and embarrassment",
+    "shortSubject": "Participatory art",
     "summary": "An animatronic fish performs a song about you. Everybody turns to watch your face.",
     "description": "A singing fish, a sitcom and an involuntary audience. On audience participation, embarrassment and the people just outside the frame of interactive art.",
     "topics": [
@@ -38,6 +40,7 @@
   "the-intimacy-of-surveillance": {
     "title": "The Intimacy of Surveillance",
     "subject": "Voice cloning and consent",
+    "shortSubject": "Voice cloning",
     "summary": "How do you withdraw consent from someone who’s afraid to die?",
     "description": "On surveillance, consent and synthetic voices in Jan Zuiderveld’s Personal Audio Guide and the people behind the smart home in Lauren Lee McCarthy’s SOMEONE.",
     "topics": [
@@ -50,6 +53,7 @@
   "artificial-intelligence-beyond-the-screen": {
     "title": "Artificial Intelligence Beyond the Screen",
     "subject": "Embodied AI in a gallery",
+    "shortSubject": "Sculpture",
     "summary": "Give a camera a motor and you’ll have to teach it to avoid people. Give it a voice and it can ask for a lift.",
     "description": "How does an AI installation move? On embodied intelligence, a broadcast camera that recruits its own crew and the hinges of a sculpture by Lygia Clark.",
     "topics": [
@@ -74,6 +78,7 @@
   "the-museum-looks-back": {
     "title": "The Museum Looks Back",
     "subject": "Machine vision and museum labour",
+    "shortSubject": "Machine vision and labour",
     "summary": "Two people are standing very still in a gallery. One is looking at a painting. The other is paid to be there.",
     "description": "Life on FACT, Jan Zuiderveld’s live nature documentary in Liverpool, looks at museum visitors, exhibition staff and the authority of a disembodied voice.",
     "topics": [
@@ -86,6 +91,7 @@
   "who-gets-to-be-creative": {
     "title": "Who Gets to Be Creative?",
     "subject": "Authorship in generative art",
+    "shortSubject": "Generative art",
     "summary": "The collection left behind by visitors to a modified Xerox photocopier has a very strict acquisitions policy.",
     "description": "What do discarded drawings tell us about generative art? Jan Zuiderveld’s Copy Machine and the problem of measuring creativity in large language models.",
     "topics": [
@@ -98,6 +104,7 @@
   "the-metabolism-of-intelligence": {
     "title": "The Metabolism of Intelligence",
     "subject": "Bioart and the energy cost of AI",
+    "shortSubject": "Bioart and energy",
     "summary": "A machine that runs on waste, a machine that runs on living tissue and a customer whose money has a metabolism.",
     "description": "Biodiesel, discarded computers and a vending machine with living neural tissue. Jan Zuiderveld and collaborators explore the material costs of computation.",
     "topics": [
@@ -110,6 +117,7 @@
   "the-politics-of-convenience": {
     "title": "The Politics of Convenience",
     "subject": "Advertising and synthetic media",
+    "shortSubject": "Consumer culture",
     "summary": "A microwave gives consumer goods a voice. Fortunately for their manufacturers, it also conducts the interview.",
     "description": "Jan Zuiderveld’s Microwave interviews everyday objects for a podcast. An essay on convenience, consumer culture and the commercial possibilities of criticism.",
     "topics": [
