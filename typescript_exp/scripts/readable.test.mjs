@@ -202,7 +202,8 @@ test('the artist bio is a single, complete source across HTML, Markdown and stru
   const biography=(await readFile(new URL('../src/assets/artist-bio.txt',import.meta.url),'utf8')).trim();
   assert.equal(biography.split('\n\n').length,3);
   assert.match(biography,/emergence of technological animism in everyday life/);
-  assert.match(biography,/surveillance cameras and other familiar infrastructures/);
+  assert.match(biography,/photocopiers, broadcast cameras and other familiar infrastructures/);
+  assert.doesNotMatch(biography,/surveillance cameras?/i);
   assert.match(biography,/algorithmic intimacy, posthumanism/);
   assert.equal(about.querySelector('h1#jan-zuiderveld').textContent,'Jan Zuiderveld');
   assert.equal([...about.querySelectorAll('main>p:not(.folio)')].slice(0,3).map(p=>p.textContent).join('\n\n'),biography);

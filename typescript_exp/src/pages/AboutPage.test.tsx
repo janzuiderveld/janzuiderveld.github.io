@@ -51,7 +51,7 @@ describe('ASCII About', () => {
       });
       expect(bio.text.split('\n\n')).toHaveLength(3);
       expect(bio.text).toContain('technological animism in everyday life.');
-      expect(bio.text).toContain('surveillance cameras and other familiar infrastructures');
+      expect(bio.text).toContain('broadcast cameras and other familiar infrastructures');
       expect(bio.text).toMatch(/changing politics of human-machine relations\.$/);
       expect(item('jan').text).toContain('[[Scholar](https://scholar.google.com/citations?user=mTZpgswAAAAJ&hl=en)]');
       expect(artistProfiles.cv).toMatch(/^\/docs\/jzuiderveld_CV\.pdf\?v=[0-9a-f]{12}$/);
