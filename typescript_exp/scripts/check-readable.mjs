@@ -21,7 +21,7 @@ test('all editorial routes generate equivalent HTML and source Markdown', async 
   await writeFile(join(out, 'robots.txt'), 'User-agent: GPTBot\nDisallow: /\n');
   await writeFile(join(out, 'index.html'), await readFile(new URL('../index.html', import.meta.url), 'utf8'));
   const pages = await buildReadable(out);
-  assert.equal(pages.length, 34);
+  assert.equal(pages.length, 35);
   assert.ok((await readFile(join(out, 'docs/Jan_Thesis_MMu.pdf'))).subarray(0,5).toString()==='%PDF-');
   assert.ok((await readFile(join(out, 'icon_small.png'))).length>0);
   const read = name => readFile(join(out, name), 'utf8');
@@ -73,7 +73,7 @@ test('all editorial routes generate equivalent HTML and source Markdown', async 
     assert.ok(markdown.endsWith(prefix + 'index.md'));
     assert.equal(sitemap.includes(url + '</loc>'), indexable);
     assert.ok(html.includes(`property="og:url" content="${url}"`));
-    if (slug && indexable) assert.ok(fallback.includes(`href="/${prefix}"`), `Homepage lacks ${prefix}`);
+    if (slug && indexable && slug !== 'security-machine') assert.ok(fallback.includes(`href="/${prefix}"`), `Homepage lacks ${prefix}`);
     if (slug && !indexable) assert.ok(!fallback.includes(`href="/${prefix}"`));
     if (slug) assert.ok(index.includes(`href="/${prefix}"`));
   }
@@ -88,7 +88,7 @@ test('all editorial routes generate equivalent HTML and source Markdown', async 
   const articles = listed.filter(p => p.kind === 'essay');
   const works = listed.filter(p => p.kind === 'work');
   assert.equal(articles.length, 10);
-  assert.equal(works.length, 10);
+  assert.equal(works.length, 11);
   assert.equal(new Set(listed.map(p => p.description)).size, listed.length);
   const llms = await read('llms.txt');
   const full = await read('llms-full.txt');
@@ -120,14 +120,10 @@ test('all editorial routes generate equivalent HTML and source Markdown', async 
   assert.ok(articles.every(p=>p.subject && llms.includes(p.subject)));
   assert.match(await read('read/coffee-machine/index.html'), /<title>.*Coffee Machine.*Jan Zuiderveld/i);
   const known = new Set(works.map(w=>w.slug));
-  const routes = JSON.parse(await readFile(new URL('../src/assets/work-routes.json',import.meta.url)));
-  for (const {slug, unlisted} of Object.values(routes)) {
-    if (!unlisted) continue;
-    assert.ok(!inventory.pages.some(p => p.slug === slug));
-    assert.match(await read('read/' + slug + '/index.html'), /name="robots" content="noindex,follow"/);
-    for (const text of [sitemap, home, index, full, llms]) assert.ok(!text.includes('/read/' + slug + '/'));
-    known.add(slug);
-  }
+  assert.doesNotMatch(home,/security-machine|Security Machine|#\/security/i);
+  assert.ok(known.has('security-machine'));
+  for (const text of [sitemap, index, full, llms]) assert.ok(text.includes('/read/security-machine/'));
+  assert.doesNotMatch(await read('read/security-machine/index.html'),/noindex/i);
   const referenceData = JSON.parse(await readFile(new URL('../src/assets/references.json',import.meta.url)));
   const records = Object.values(referenceData).flat();
   assert.equal(new Set(records.map(r=>r.url)).size,records.length);

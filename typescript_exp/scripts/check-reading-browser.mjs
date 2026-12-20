@@ -61,6 +61,7 @@ async function inspect(browser, engine, viewport, javaScriptEnabled) {
   try {
     await page.goto(base+'/',{waitUntil:'load'});
     const fallback = page.locator('#site-text-index');
+    assert.equal(await page.locator('a[href*="security-machine"], [data-href^="#/security"]').count(),0);
     if(javaScriptEnabled){
       await paint(page);
       assert.equal(await fallback.isVisible(),false);
@@ -143,7 +144,7 @@ async function inspect(browser, engine, viewport, javaScriptEnabled) {
       }
     }else{
       assert.ok(await fallback.isVisible());
-      assert.equal(await fallback.locator('ol a').count(),works.length+essays.length);
+      assert.equal(await fallback.locator('ol a').count(),works.filter(w=>w.slug!=='security-machine').length+essays.length);
       await capture(page,id+'-text');
       await fallback.getByRole('link',{name:'Jan Zuiderveld',exact:true}).first().click();
       await page.waitForURL(base+'/read/about/');
@@ -217,6 +218,10 @@ async function inspect(browser, engine, viewport, javaScriptEnabled) {
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),entry.url);
       const overflow = await page.evaluate(()=>document.documentElement.scrollWidth - innerWidth);
       assert.ok(overflow<=1,path+' overflows: '+overflow);
+      if(entry.slug==='security-machine'){
+        assert.equal(await page.locator('meta[name=robots]').count(),0);
+        assert.equal(await page.locator('a[href="/#/security?photo=1"]').count(),1);
+      }
       if(entry.slug==='about'){
         const bio = await page.locator('main').textContent();
         assert.match(bio,/technological animism in everyday life\./);

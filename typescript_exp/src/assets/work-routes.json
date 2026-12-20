@@ -1,7 +1,7 @@
 {
   "/security": {
     "slug": "security-machine",
-    "unlisted": true,
+    "homepage": false,
     "title": "Security Machine",
     "file": "security/security_text.txt"
   },

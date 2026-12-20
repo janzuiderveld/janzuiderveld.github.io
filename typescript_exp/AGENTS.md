@@ -114,7 +114,7 @@
   - `#/`
   - `#/up` (hidden route showing only the upcoming/ongoing blob)
   - `#/about` (the Warana introduction is followed by the two-line contact in `src/assets/studio-contact.json`, shared with the reading edition). Keep the original About-only menu on the homepage. Send studio enquiries directly to the studio address. The personal address remains in the artist block. The phone text scale is local to this page. About renders its animated letters as spans and uses one keyboard stop per link destination. Keep the link rows aligned with the scroll position and preserve the separate text transcript for screen readers.
-  - `#/security` (Security Machine, direct URL only until approved for listing). Visuals opens the cutaway drawing centred on every entry. `unlisted: true` in `work-routes.json` builds a complete `/read/security-machine/` with `noindex` and keeps both URLs out of public navigation, catalogues and discovery files. `indexable: false` alone produces a placeholder with an index link. When listing the work, update the homepage, agent group, translated summaries, work labels and coverage tests together.
+  - `#/security` (Security Machine, public and indexable, omitted only on the homepage). Visuals opens the cutaway drawing centred on every entry. Keep the work out of `HomePage.tsx` and retain `homepage: false` in `work-routes.json` for the text fallback and homepage structured data until approved for display. Keep `/read/security-machine/` searchable, linked from reading indexes, references, sitemap and agent files. Homepage placement and indexing are independent decisions.
   - `#/camera`
   - `#/biodiesellm`
   - `#/coffee`

@@ -344,6 +344,7 @@ const photo = image => ({
   md: `${mdLink(image.alt, image.url)}${image.credit ? ' · ' + image.credit : ''}`,
 });
 const workLabels = [
+  [/Security Machine/i, 'security-machine'],
   [/Coffee Machine/i, 'coffee-machine'], [/Copy Machine|Dream Machine/i, 'copy-machine'],
   [/Life on |Camera \+/i, 'life-on'], [/Conversations Beyond the Ordinary/i, 'conversations-beyond-the-ordinary'],
   [/Microwave/i, 'microwave'], [/Shedrick/i, 'shedrick'], [/Vending Machine Organoid/i, 'vending-machine-organoid'],
@@ -437,7 +438,7 @@ function projectPage({slug, title, indexable = true}, path, original, info, ctx)
 
 function agentIndex(works, essays, studioPages, translations, biography) {
   const groups = [
-    ['Service, access and hospitality', ['coffee-machine', 'shedrick']],
+    ['Service, access and hospitality', ['security-machine', 'coffee-machine', 'shedrick']],
     ['Watching, listening and performing', ['life-on','personal-audio-guide','this-is-not-a-fish']],
     ['Authorship, advertising and everyday AI', ['copy-machine','microwave','conversations-beyond-the-ordinary']],
     ['Energy, labour and living matter', ['biodiesellm','vending-machine-organoid']],
@@ -482,11 +483,7 @@ export async function renderEdition({home, robots, media}) {
     csv('selected_publications'), csv('upcoming_exhibitions'), json('index-translations'),
   ]);
   for (const document of pdfEditions) files.set('read/' + document.text, await documentText(document));
-  // A direct URL still serves a complete work. Keep it out of all lists,
-  // including cross-links, archive records and the non-indexed placeholders.
-  const unlisted = new Set(Object.values(routes).filter(r => r.unlisted).map(r => r.slug));
-  const records = Object.values(routes).filter(r => !r.unlisted);
-  const publicReference = ref => !ref.works?.length || ref.works.some(slug => !unlisted.has(slug));
+  const records = Object.values(routes);
   const history = archiveSources(Object.values(sources).flat());
   const {documents} = history;
   const biography = bio.trim();
@@ -497,11 +494,12 @@ export async function renderEdition({home, robots, media}) {
   ]).sort((a,b)=>Number(b.year)-Number(a.year));
   const essays = await essayPages(library, workInfo);
   const ctx = {essays, documents, records, media, archive, callout, workInfo};
-  const allProjects = await Promise.all(Object.entries(routes).map(async ([path, work]) =>
+  const projects = await Promise.all(Object.entries(routes).map(async ([path, work]) =>
     projectPage(work, path, await asset(work.file), workInfo[work.slug], ctx)));
-  const projects = allProjects.filter(p => !unlisted.has(p.slug));
-  const direct = allProjects.filter(p => unlisted.has(p.slug)).map(p => ({...p, indexable:false}));
   const works = projects.filter(p => p.indexable);
+  // A work can be public in the reading edition before it appears on Home.
+  const offHome = new Set(records.filter(r => r.homepage === false).map(r => r.slug));
+  const homeWorks = works.filter(w => !offHome.has(w.slug));
   const address = 'mailto:' + contact.contact;
   const about = packagePage('about', artist,
     'Jan Zuiderveld is a Dutch artist and researcher. His interactive installations give vending machines, photocopiers and broadcast cameras social roles.', [
@@ -536,7 +534,7 @@ export async function renderEdition({home, robots, media}) {
   const press = packagePage('press','Interviews and references',
     'Interviews with Jan Zuiderveld, exhibition reviews, museum records, workshops and research on interactive installation art and artificial intelligence.', [
     prose('Exhibitions, criticism and conversations about the work of Jan Zuiderveld and collaborators. The links below each entry lead back to the installations.'),
-    ...Object.entries(sources).map(([title, list]) => section(title, docs(list.filter(publicReference), works))),
+    ...Object.entries(sources).map(([title, list]) => section(title, docs(list, works))),
     links([linkTo(talks), linkTo(about)]),
   ]);
   const essayIndex = packagePage('essays','Essays',
@@ -558,11 +556,11 @@ export async function renderEdition({home, robots, media}) {
   const translations = languages.slice(1).map(version =>
     translatedIndex(version, copies[version.language], languages, works, essays, shortcuts));
   const lead = paragraphs(biography)[0].replace(artist,'[[' + artist + ']](' + route('about') + ')');
-  const contents = combine(prose(lead), prose(encounters), section('Works', summaries(works)),
+  const contents = entries => combine(prose(lead), prose(encounters), section('Works', summaries(entries)),
     section('Essays', combine(label(disclosure,'disclosure'),summaries(essays))), prose(studio), asLinks(shortcuts));
   const index = packagePage('','Works and writing',
     'Interactive installations, essays and exhibition records by Jan Zuiderveld and collaborators at Warana Studio. The text edition of the ASCII portfolio.', [
-    contents,
+    contents(works),
     folded('Other pages and formats',links([
       ...[...projects.filter(p => !p.indexable),construction,demo].map(linkTo),
       ...pdfEditions.map(({label,text}) => [label, base + text]),
@@ -570,11 +568,11 @@ export async function renderEdition({home, robots, media}) {
     ])),
   ], {members:[...works,...essays], locale:languages[0].locale, indexTools:{options,head:alternateHead(languages)}});
   const pages = [index,...projects,...shortcuts,...essays,construction,demo,...translations];
-  for (const page of [...pages, ...direct]) {
+  for (const page of pages) {
     files.set(local(page).slice(1) + 'index.html', html(page, profiles));
     files.set(local(page).slice(1) + 'index.md', markdown(page));
   }
-  // Serve the very same index when the visual app is unavailable. No agent detection.
+  // Keep the text fallback and structured data aligned with the visual homepage for everyone.
   if (home) {
     const insert = (source, key, content) => {
       const marker = '<!-- ' + key + ' -->';
@@ -585,11 +583,11 @@ export async function renderEdition({home, robots, media}) {
       if (!source.match(placeholder)) throw Error('Missing homepage marker ' + key);
       return source.replace(placeholder, () => start + '\n' + content + '\n' + end);
     };
-    const homePage = {url:origin+'/',title:'Jan Zuiderveld · Warana Studio',members:[...works,...essays],
+    const homePage = {url:origin+'/',title:'Jan Zuiderveld · Warana Studio',members:[...homeWorks,...essays],
       biography, sections:[about,index,essayIndex,press,talks,upcoming],
       description: home.match(/<meta name="description" content="([^"]+)"/)?.[1] || index.description};
     const head = insert(home,'WARANA_METADATA',metadata(homePage, profiles));
-    files.set('index.html',insert(head,'WARANA_PUBLIC_WORK_LINKS',options.html+'\n'+contents.html));
+    files.set('index.html',insert(head,'WARANA_PUBLIC_WORK_LINKS',options.html+'\n'+contents(homeWorks).html));
   }
   const listed = pages.filter(p => p.indexable);
   files.set('read/catalog.json', JSON.stringify({

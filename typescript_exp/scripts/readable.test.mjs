@@ -76,7 +76,9 @@ test('the rendered catalogue, citations and reading links describe the public HT
     }
     if (!['work','essay'].includes(p.kind)) continue;
     assert.ok(p.summary.length>55 && p.topics.length >= 2,p.slug);
-    assert.ok(landing.querySelector('a[href="/'+file+'"]').closest('li').textContent.includes(p.summary),p.slug);
+    const homeLink = landing.querySelector('a[href="/'+file+'"]');
+    if (p.slug==='security-machine') assert.equal(homeLink, null);
+    else assert.ok(homeLink.closest('li').textContent.includes(p.summary),p.slug);
     assert.ok(llms.includes(p.summary));
     assert.ok(doc.querySelector('main').textContent.includes('Jan Zuiderveld'));
     assert.ok(doc.querySelector('main').textContent.includes(p.summary));
@@ -175,7 +177,7 @@ test('only the index has parallel languages, with real text, reciprocal links an
     const graph = JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
     const index = graph.find(n=>n['@type']==='CollectionPage');
     assert.equal(index.inLanguage,lang);
-    assert.equal(index.mainEntity.itemListElement.length,20);
+    assert.equal(index.mainEntity.itemListElement.length,21);
     const chooser = doc.querySelector('nav.languages[aria-label]');
     assert.equal(chooser.querySelector('[aria-current="page"]').textContent,name);
     assert.equal(chooser.querySelectorAll('a').length,4);
@@ -187,7 +189,7 @@ test('only the index has parallel languages, with real text, reciprocal links an
       assert.ok(md.includes(address(to)));
     }
     const items = [...doc.querySelectorAll('main .summaries li')];
-    assert.equal(items.length,20);
+    assert.equal(items.length,21);
     assert.ok(!doc.querySelector('meta[name=robots]'));
     assert.ok(!/undefined|null/.test(md));
     assert.ok(files.get('sitemap.xml').includes('<loc>'+address(lang)+'</loc>'));
@@ -261,7 +263,7 @@ test('the artist bio is a single, complete source across HTML, Markdown and stru
 });
 
 
-test('the studio address is below the introduction and Security Machine stays accessible only by direct URL', async () => {
+test('the studio address is below the introduction and Security Machine appears in discovery but stays off the homepage', async () => {
   const { files, pages } = await renderEdition({home:await readFile(new URL('../index.html', import.meta.url), 'utf8'),robots:'',media: name => '/assets/' + encodeURIComponent(name)});
   const doc = path => new JSDOM(files.get('read/'+path+'/index.html')).window.document;
   const studio = doc('about').querySelector('main > section');
@@ -269,9 +271,15 @@ test('the studio address is below the introduction and Security Machine stays ac
   assert.equal(studio.querySelector('a[href="mailto:studio@warana.xyz"]').textContent,'studio@warana.xyz');
   assert.equal(studio.querySelector('p:last-child').textContent.trim(), 'Exhibition loans and commissions\nstudio@warana.xyz');
   assert.ok(files.get('read/about/index.md').includes('[studio@warana.xyz](<mailto:studio@warana.xyz>)'));
-  assert.ok(!pages.some(p=>p.slug==='security-machine'));
+  const security=pages.find(p=>p.slug==='security-machine');
+  assert.equal(security?.indexable, true);
+  assert.equal(security.visual,'https://warana.xyz/#/security');
+  assert.doesNotMatch(files.get('index.html'),/security-machine|Security Machine|#\/security/i);
   const page = doc('security-machine');
-  assert.equal(page.querySelector('meta[name="robots"]').content,'noindex,follow');
+  assert.ok(!page.querySelector('meta[name="robots"]'));
+  const graph=JSON.parse(page.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+  assert.ok(graph.some(x=>x['@type']==='VisualArtwork'&&x.name==='Security Machine'));
+  assert.ok(graph.some(x=>x['@type']==='ExhibitionEvent'&&x.name.startsWith('Pre-sense')));
   assert.ok(page.querySelector('a[href="/#/security"]'));
   assert.ok(files.get('read/security-machine/index.md').includes('The belt inches back.'));
   assert.equal(page.querySelector('h1').textContent,'Security Machine');
@@ -281,8 +289,9 @@ test('the studio address is below the introduction and Security Machine stays ac
   assert.ok(page.querySelector('a[href="/read/essays/the-intimacy-of-surveillance/"]'));
   assert.match(page.querySelector('main').textContent,/You give very little away\. The belt inches back\./);
   assert.doesNotMatch(page.querySelector('main').textContent,/Photograph/);
-  for (const [name, text] of files) {
-    if (!name.startsWith('read/security-machine/')) assert.doesNotMatch(text, /#\/security\b|\/read\/security-machine\//, name);
+  const indexes = ['','nl/','de/','fr/','zh-hans/','press/'];
+  for (const name of ['llms.txt','llms-full.txt','sitemap.xml','read/catalog.json',...indexes.flatMap(p=>['md','html'].map(ext=>'read/'+p+'index.'+ext))]) {
+    assert.ok(files.get(name).includes('/read/security-machine/'),name);
   }
   assert.ok(![...files.values()].some(content=>content.includes('#/commissions')));
 });
