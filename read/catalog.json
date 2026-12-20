@@ -14,7 +14,7 @@
     {
       "slug": "",
       "title": "Works and writing",
-      "description": "Interactive installations, short essays and exhibition documentation by Jan Zuiderveld and collaborators at Warana Studio. A text edition of the ASCII portfolio.",
+      "description": "Interactive installations, essays and exhibition records by Jan Zuiderveld and collaborators at Warana Studio. The text edition of the ASCII portfolio.",
       "url": "https://warana.xyz/read/",
       "markdown": "https://warana.xyz/read/index.md",
       "kind": "page",
@@ -1339,7 +1339,7 @@
     {
       "slug": "essays",
       "title": "Essays",
-      "description": "Ten short essays on Jan Zuiderveld’s interactive installations, generated at his request. On emotional labour, artificial intelligence, authorship and surveillance.",
+      "description": "Ten essays on Jan Zuiderveld’s interactive installations, generated at his request. On emotional labour, artificial intelligence, authorship and surveillance.",
       "url": "https://warana.xyz/read/essays/",
       "markdown": "https://warana.xyz/read/essays/index.md",
       "kind": "page",
@@ -1361,7 +1361,7 @@
     {
       "slug": "about",
       "title": "Jan Zuiderveld",
-      "description": "Jan Zuiderveld is a Dutch artist and researcher working with interactive installations, behavioural psychology and embodied AI. Profile, contact, exhibitions and research.",
+      "description": "Jan Zuiderveld is a Dutch artist and researcher. His interactive installations give vending machines, photocopiers and broadcast cameras social roles.",
       "url": "https://warana.xyz/read/about/",
       "markdown": "https://warana.xyz/read/about/index.md",
       "kind": "page",
@@ -1455,7 +1455,7 @@
     {
       "slug": "essays/the-audience-is-the-performance",
       "title": "The Audience Is the Performance",
-      "description": "A singing fish, a sitcom and an involuntary audience. An essay on audience participation, embarrassment and the people just outside the frame of interactive art.",
+      "description": "A singing fish, a sitcom and an involuntary audience. On audience participation, embarrassment and the people just outside the frame of interactive art.",
       "url": "https://warana.xyz/read/essays/the-audience-is-the-performance/",
       "markdown": "https://warana.xyz/read/essays/the-audience-is-the-performance/index.md",
       "kind": "essay",
@@ -1650,7 +1650,7 @@
     {
       "slug": "essays/the-metabolism-of-intelligence",
       "title": "The Metabolism of Intelligence",
-      "description": "Biodiesel, discarded computers and a vending machine with living neural tissue. Two installations by Jan Zuiderveld and collaborators on the material costs of computation.",
+      "description": "Biodiesel, discarded computers and a vending machine with living neural tissue. Jan Zuiderveld and collaborators explore the material costs of computation.",
       "url": "https://warana.xyz/read/essays/the-metabolism-of-intelligence/",
       "markdown": "https://warana.xyz/read/essays/the-metabolism-of-intelligence/index.md",
       "kind": "essay",
@@ -1744,7 +1744,7 @@
     {
       "slug": "nl",
       "title": "Werken en teksten",
-      "description": "Interactieve installaties van Jan Zuiderveld en zijn samenwerkingspartners. Over kunstmatige intelligentie, emotionele arbeid en de sociale omgang met apparaten.",
+      "description": "Interactieve installaties van Jan Zuiderveld en zijn medemakers over kunstmatige intelligentie, emotionele arbeid en hoe we met machines omgaan.",
       "url": "https://warana.xyz/read/nl/",
       "markdown": "https://warana.xyz/read/nl/index.md",
       "kind": "page",
@@ -1778,7 +1778,7 @@
     {
       "slug": "de",
       "title": "Arbeiten und Texte",
-      "description": "Interaktive Installationen von Jan Zuiderveld und seinen Projektpartnern. Über künstliche Intelligenz, emotionale Arbeit und die Umgangsformen unter Menschen und Maschinen.",
+      "description": "Interaktive Installationen von Jan Zuiderveld und seinen Projektpartnern über künstliche Intelligenz, emotionale Arbeit und Höflichkeit gegenüber Maschinen.",
       "url": "https://warana.xyz/read/de/",
       "markdown": "https://warana.xyz/read/de/index.md",
       "kind": "page",
@@ -1812,7 +1812,7 @@
     {
       "slug": "fr",
       "title": "Œuvres et textes",
-      "description": "Installations interactives de Jan Zuiderveld et de ses collaborateurs. Sur l’intelligence artificielle, le travail émotionnel et les règles de politesse entre humains et machines.",
+      "description": "Art interactif de Jan Zuiderveld et de ses collaborateurs sur l’intelligence artificielle, le travail émotionnel et la politesse envers les machines.",
       "url": "https://warana.xyz/read/fr/",
       "markdown": "https://warana.xyz/read/fr/index.md",
       "kind": "page",
