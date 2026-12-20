@@ -51,6 +51,8 @@ Warana is an artistic studio and evolving host organism for embodied algorithms,
 - [Lasers](<https://warana.xyz/read/lasers/>)
 - [Under construction](<https://warana.xyz/read/construction/>)
 - [Vending demo video](<https://warana.xyz/read/vending-demo/>)
+- [CV (plain text)](<https://warana.xyz/read/cv.txt>)
+- [Master’s thesis, 2023 (plain text)](<https://warana.xyz/read/thesis-2023.txt>)
 - [Full text](<https://warana.xyz/llms-full.txt>)
 - [JSON catalog](<https://warana.xyz/read/catalog.json>)
 
