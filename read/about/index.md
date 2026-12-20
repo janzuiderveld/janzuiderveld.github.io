@@ -22,6 +22,9 @@ warana.xyz is an artistic studio and evolving host organism for embodied algorit
 
 Our work has been awarded by Ars Electronica and presented across the Netherlands, the United States, China, Canada, Qatar, Portugal, Germany, the United Kingdom, Estonia, Romania, and Switzerland. We share our research through talks and workshops in both academic and art contexts.
 
+Exhibition loans and commissions  
+[studio@warana.xyz](<mailto:studio@warana.xyz>)
+
 ## Approach
 
 Our inquiry into technological animism centers on one question: *what happens when our tools start to gaze back?* To find out, we must first understand what makes something feel alive. Our works are staged encounters, each one testing conditions where perceptions of aliveness might emerge.

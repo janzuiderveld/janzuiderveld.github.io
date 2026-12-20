@@ -1,0 +1,44 @@
+# Security Machine
+
+HTML: https://warana.xyz/read/security-machine/
+Visual edition: https://warana.xyz/#/security
+
+Jan Zuiderveld · 2026
+
+The luggage scanner has had its X-ray equipment removed. It asks you to sit in the tray and tell it a little about yourself.
+
+Behind the curtains, the conveyor belt moves with the conversation. You give very little away. The belt inches back. You open up a little. It draws you a little further in.
+
+Interactive installation with a luggage scanner, a conveyor belt and conversational AI
+
+- [Visual edition](<https://warana.xyz/#/security>)
+- [Cutaway drawing](<https://warana.xyz/#/security?photo=1>)
+
+## From the visual edition
+
+A luggage scanner invites you to sit in a tray meant for your belongings. Its X-ray equipment has been removed. It screens people through conversation, deciding who to let in and who to send back.
+
+The belt carries you forward. The curtains fall shut behind you.
+
+Now it’s just the two of you. You have its undivided attention. It wants to know what moves you.
+
+You give very little away. The belt inches back. You open up a little. It draws you a little further in.
+
+It begins to form an image of you. You begin to feel seen.
+
+## Cutaway drawing
+
+[Cutaway drawing of Security Machine with a visitor seated in a luggage tray between the curtains.](<https://warana.xyz/assets/security_cutaway-Drq7rbll.svg>)
+
+## Related reading
+
+- [The Intimacy of Surveillance](<https://warana.xyz/read/essays/the-intimacy-of-surveillance/>) How do you withdraw consent from someone who’s afraid to die?
+
+## Selected exhibitions
+
+- [Pre-sense: The Topology of the Unmanifest](<https://www.boundedspace.cn/exhibitions/45?lang=en>) · BOUNDED SPACE, Beijing, China · 19 Dec 2026 to 16 Jan 2027
+
+security screening · intimacy · access · self-disclosure
+
+- [All references](<https://warana.xyz/read/press/>)
+- [Exhibition enquiries](<mailto:jan@warana.xyz>)

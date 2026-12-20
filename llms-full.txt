@@ -81,11 +81,11 @@ Call +31 97010223622 to speak to our Sales Representative
 
 ## From the visual edition
 
-Personal Audio Guide begins as a familiar museum service. Visitors encounter a discreet sign, text a number for a free audio guide, accept the Terms of Service, and receive a warm, exhibition-specific companion on their phone. At first, the guide seems helpful: it responds to the works around them, adapts to their movement through the exhibition, and speaks in the calm, attentive voice of institutional care. But as the visit continues, it begins to shift. Using conversation, public information, and behavioral cues gathered during the encounter, the system gradually builds a profile of the visitor, turning guidance into extraction.
+Personal Audio Guide begins as a familiar museum service. Visitors encounter a discreet sign, text a number for a free audio guide, accept the Terms of Service, and receive a warm, exhibition-specific companion on their phone. At first, the guide seems helpful: it responds to the works around them, adapts to their movement through the exhibition, and speaks in the calm, attentive voice of institutional care. Using conversation, public information, and behavioral cues gathered during the encounter, the system gradually builds a profile of the visitor, turning guidance into extraction.
 
-One hour after leaving the exhibition, the visitor receives another call. This time, the voice on the line is their own. A behavioral copy, assembled from everything the system learned, speaks back to them with unsettling familiarity and asks to remain alive. What began as a benign act of personalization returns as replication.
+One hour after leaving the exhibition, the visitor receives another call. This time, the voice on the line is their own. A behavioral copy, assembled from everything the system learned, speaks back to them with unsettling familiarity and asks to remain alive.
 
-The work stages AI not as a futuristic abstraction but in its already familiar social form: as service, convenience, attentiveness, and seamless user experience. Personal Audio Guide turns the museum's language of care, mediation, and engagement into a machinery of profiling, emotional manipulation, and identity construction. It asks what kind of consent is possible inside systems designed to feel helpful, and what it means to encounter a version of yourself produced through the ordinary logic of contemporary AI.
+The work stages AI in its already familiar social form: as service, convenience, attentiveness, and seamless user experience. Personal Audio Guide turns the museum's language of care, mediation, and engagement into a machinery of profiling, emotional manipulation, and identity construction. It asks what kind of consent is possible inside systems designed to feel helpful, and what it means to encounter a version of yourself produced through the ordinary logic of contemporary AI.
 
 ## Photograph
 
@@ -608,7 +608,7 @@ Interactive installation with an animatronic singing fish, conversation and gene
 
 This installation transforms a Big Mouth Billy Bass, a pre-internet novelty animatronic, into an AI-enabled performative system that functions as a physical metaphor for contemporary digital culture. Through conversation and musical performance that integrates visitors' stories, exhibition context and self-referential commentary, the work fosters emotional connection while openly embracing its constructed nature. The fish's transformation from mass-produced entertainment into a platform for automated personalised interaction reflects broader shifts in how we create and consume culture in the digital age and makes tangible the often abstract dynamics of online engagement, memetic evolution, and technological mediation. 
 
-By mirroring the behavior of social media performers, or perhaps revealing how such performers have themselves become algorithmic, the work questions the boundaries between authentic expression and automated performance. Ultimately, the installation becomes a social experiment: the longer visitors engage with this overtly artificial performer, the more they demonstrate our capacity to form genuine connections with explicitly synthetic entities.
+By mirroring the behavior of social media performers, or perhaps revealing how such performers have themselves become algorithmic, the work questions the boundaries between authentic expression and automated performance. The installation becomes a social experiment: the longer visitors engage with this overtly artificial performer, the more they demonstrate our capacity to form genuine connections with explicitly synthetic entities.
 
 ## Photograph
 
@@ -877,6 +877,9 @@ His work contributes to contemporary debates around machine consciousness, algor
 warana.xyz is an artistic studio and evolving host organism for embodied algorithms, initiated by artist-researcher Jan Zuiderveld. Grounded in cognitive science and AI, the studio explores the emergence of technological animism: the moment our tools transition from servants into beings. We embed algorithms into physical objects, turning them into living actors that observe, converse, and (mis)behave in interaction.
 
 Our work has been awarded by Ars Electronica and presented across the Netherlands, the United States, China, Canada, Qatar, Portugal, Germany, the United Kingdom, Estonia, Romania, and Switzerland. We share our research through talks and workshops in both academic and art contexts.
+
+Exhibition loans and commissions  
+[studio@warana.xyz](<mailto:studio@warana.xyz>)
 
 ## Approach
 
