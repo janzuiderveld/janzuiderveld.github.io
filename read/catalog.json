@@ -1433,6 +1433,7 @@
       "visual": "https://warana.xyz/",
       "indexable": true,
       "subject": "How objects come to feel alive",
+      "shortSubject": "Anthropomorphism",
       "summary": "A shed acquires a private life through the addition of a doorbell.",
       "topics": [
         "perceived aliveness",
@@ -1463,6 +1464,7 @@
       "visual": "https://warana.xyz/",
       "indexable": true,
       "subject": "Participation and embarrassment",
+      "shortSubject": "Participatory art",
       "summary": "An animatronic fish performs a song about you. Everybody turns to watch your face.",
       "topics": [
         "participatory art",
@@ -1492,6 +1494,7 @@
       "visual": "https://warana.xyz/",
       "indexable": true,
       "subject": "Voice cloning and consent",
+      "shortSubject": "Voice cloning",
       "summary": "How do you withdraw consent from someone who’s afraid to die?",
       "topics": [
         "surveillance",
@@ -1521,6 +1524,7 @@
       "visual": "https://warana.xyz/",
       "indexable": true,
       "subject": "Embodied AI in a gallery",
+      "shortSubject": "Sculpture",
       "summary": "Give a camera a motor and you’ll have to teach it to avoid people. Give it a voice and it can ask for a lift.",
       "topics": [
         "embodied AI",
@@ -1588,6 +1592,7 @@
       "visual": "https://warana.xyz/",
       "indexable": true,
       "subject": "Machine vision and museum labour",
+      "shortSubject": "Machine vision and labour",
       "summary": "Two people are standing very still in a gallery. One is looking at a painting. The other is paid to be there.",
       "topics": [
         "institutional critique",
@@ -1621,6 +1626,7 @@
       "visual": "https://warana.xyz/",
       "indexable": true,
       "subject": "Authorship in generative art",
+      "shortSubject": "Generative art",
       "summary": "The collection left behind by visitors to a modified Xerox photocopier has a very strict acquisitions policy.",
       "topics": [
         "generative art",
@@ -1658,6 +1664,7 @@
       "visual": "https://warana.xyz/",
       "indexable": true,
       "subject": "Bioart and the energy cost of AI",
+      "shortSubject": "Bioart and energy",
       "summary": "A machine that runs on waste, a machine that runs on living tissue and a customer whose money has a metabolism.",
       "topics": [
         "bioart",
@@ -1692,6 +1699,7 @@
       "visual": "https://warana.xyz/",
       "indexable": true,
       "subject": "Advertising and synthetic media",
+      "shortSubject": "Consumer culture",
       "summary": "A microwave gives consumer goods a voice. Fortunately for their manufacturers, it also conducts the interview.",
       "topics": [
         "consumer culture",
