@@ -859,14 +859,14 @@ Visual edition: https://warana.xyz/#/about
 
 Jan Zuiderveld is a Dutch artist and researcher working at the intersection of artificial intelligence, behavioural psychology and contemporary installation art. His practice investigates the emergence of technological animism in everyday life.
 
-Working with vending machines, photocopiers, surveillance cameras and other familiar infrastructures, Zuiderveld stages encounters in which humans find themselves negotiating new social relationships with intelligent objects. His installations explore how humour, vulnerability, authority and apparent autonomy transform our willingness to attribute agency and emotional significance to machines.
+Working with vending machines, photocopiers, broadcast cameras and other familiar infrastructures, Zuiderveld stages encounters in which humans find themselves negotiating new social relationships with intelligent objects. His installations explore how humour, vulnerability, authority and apparent autonomy transform our willingness to attribute agency and emotional significance to machines.
 
 His work contributes to contemporary debates around machine consciousness, algorithmic intimacy, posthumanism and the changing politics of human-machine relations.
 
 - [jan@warana.xyz](<mailto:jan@warana.xyz>)
 - [Instagram](<https://www.instagram.com/warana.xyz/>)
 - [Google Scholar](<https://scholar.google.com/citations?user=mTZpgswAAAAJ&hl=en>)
-- [CV (PDF)](<https://warana.xyz/docs/jzuiderveld_CV.pdf?v=b46e0f1d6fa1>)
+- [CV (PDF)](<https://warana.xyz/docs/jzuiderveld_CV.pdf?v=bdbd1a124325>)
 - [Artist profile at FACT](<https://www.fact.co.uk/artist/jan-zuiderveld>)
 - [Interviews and references](<https://warana.xyz/read/press/>)
 
