@@ -78,7 +78,7 @@ const asset = path => readFile(join(source, 'src/assets', path), 'utf8');
 // Verify the source at build time so an updated document cannot silently leave a stale transcript.
 const pdfEditions = [
   {label:'CV (plain text)', text:'cv.txt', file:'src/assets/Jan-Zuiderveld-CV.pdf', pdf:'jzuiderveld_CV.pdf',
-    sha256:'bdbd1a1243257227917b02f0b1e8c7f16e6dca420149138f2f56555e2a8bcede'},
+    sha256:'c2dc12460660b8f4c04ba1438ee80726e0ca15e26ca43c89ae2f26c63027debc'},
   {label:'Master’s thesis, 2023 (plain text)', text:'thesis-2023.txt', file:'../docs/Jan_Thesis_MMu.pdf', pdf:'Jan_Thesis_MMu.pdf',
     sha256:'f0f60994a566ab9806393c9411e20c7c4a053818cdd9aa77fdb3699143283dd8'},
 ];
