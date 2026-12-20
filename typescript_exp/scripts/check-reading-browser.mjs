@@ -143,6 +143,24 @@ async function inspect(browser, engine, viewport, javaScriptEnabled) {
     await page.locator('main a[href="/read/essays/who-serves-whom/"]').click();
     assert.equal(await page.locator('article').count(),1);
     await page.goto(base+'/read/');
+    for (const [file, sample] of [['cv','Guest Lecture for Networked Materiality'], ['thesis-2023','from mitigation to active restoration. Score: 8/10']]) {
+      const summary = page.getByText('Other pages and formats',{exact:true});
+      const href = '/read/'+file+'.txt';
+      const link = page.locator('details a[href="'+href+'"]');
+      assert.equal(await link.count(),1);
+      assert.ok(!await link.isVisible());
+      if (touch) await summary.tap(); else await summary.click();
+      assert.ok(await link.isVisible());
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1));
+      const response = page.waitForResponse(r=>r.url()===base+href,{timeout:10000});
+      if (touch) await link.tap(); else await link.click();
+      const doc = await response;
+      assert.ok([200,304].includes(doc.status()));
+      assert.match(doc.headers()['content-type'],/^text\/plain/);
+      await page.waitForURL(base+href);
+      assert.ok((await page.locator('body').textContent()).includes(sample),file);
+      await page.goto(base+'/read/');
+    }
     const choose = async lang => {
       const link = page.locator('nav.languages a[hreflang="'+lang+'"]');
       const target = await link.getAttribute('href',{timeout:4000});

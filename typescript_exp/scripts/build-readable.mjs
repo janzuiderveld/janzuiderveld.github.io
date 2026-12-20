@@ -1,4 +1,5 @@
 import { copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -73,6 +74,21 @@ export function parseCsv(text) {
   return data.map(values => Object.fromEntries(headers.map((key, i) => [key, values[i] ?? ''])));
 }
 const asset = path => readFile(join(source, 'src/assets', path), 'utf8');
+// The text is transcribed from the published PDFs, including the original page numbers.
+// Verify the source at build time so an updated document cannot silently leave a stale transcript.
+const pdfEditions = [
+  {label:'CV (plain text)', text:'cv.txt', file:'src/assets/Jan-Zuiderveld-CV.pdf', pdf:'jzuiderveld_CV.pdf',
+    sha256:'bdbd1a1243257227917b02f0b1e8c7f16e6dca420149138f2f56555e2a8bcede'},
+  {label:'Master’s thesis, 2023 (plain text)', text:'thesis-2023.txt', file:'../docs/Jan_Thesis_MMu.pdf', pdf:'Jan_Thesis_MMu.pdf',
+    sha256:'f0f60994a566ab9806393c9411e20c7c4a053818cdd9aa77fdb3699143283dd8'},
+];
+
+async function documentText({file, text, sha256}) {
+  const digest = createHash('sha256').update(await readFile(join(source, file))).digest('hex');
+  if (digest !== sha256) throw Error(`The PDF changed. Refresh documents/${text} and its source checksum.`);
+  return asset('documents/' + text);
+}
+
 const csv = async name => parseCsv(await readFile(join(source, 'public', name + '.csv'), 'utf8'));
 const table = (rows, columns, label, workLinks) => {
   const asHtml = (row, col) => col === 'work' ? workLinks(row[col], anchor) : col === 'title' && publicUrl(row.url) ? anchor(row[col], row.url) : xml(row[col]);
@@ -465,6 +481,7 @@ export async function renderEdition({home, robots, media}) {
     csv('selected_presentations'), csv('all_presentations'), csv('selected_awards'),
     csv('selected_publications'), csv('upcoming_exhibitions'), json('index-translations'),
   ]);
+  for (const document of pdfEditions) files.set('read/' + document.text, await documentText(document));
   const records = Object.values(routes);
   const history = archiveSources(Object.values(sources).flat());
   const {documents} = history;
@@ -538,6 +555,7 @@ export async function renderEdition({home, robots, media}) {
     contents,
     folded('Other pages and formats',links([
       ...[...projects.filter(p => !p.indexable),construction,demo].map(linkTo),
+      ...pdfEditions.map(({label,text}) => [label, base + text]),
       ['Full text','/llms-full.txt'], ['JSON catalog','/read/catalog.json'],
     ])),
   ], {members:[...works,...essays], locale:languages[0].locale, indexTools:{options,head:alternateHead(languages)}});
@@ -592,9 +610,8 @@ export async function buildReadable(out) {
   });
   await Promise.all([...files].map(([path, value]) => put(out, path, value)));
   await mkdir(join(out,'docs'), {recursive:true});
-  await copyFile(join(source,'../docs/Jan_Thesis_MMu.pdf'),join(out,'docs/Jan_Thesis_MMu.pdf'));
-  // Keep the address used by CINETic and other external biographies alive.
-  await copyFile(join(source,'src/assets/Jan-Zuiderveld-CV.pdf'),join(out,'docs/jzuiderveld_CV.pdf'));
+  // Keep the PDF addresses used by CINETic and other external biographies alive.
+  for (const {file, pdf} of pdfEditions) await copyFile(join(source, file),join(out, 'docs', pdf));
   await copyFile(join(source,'../404.html'),join(out,'404.html'));
   await copyFile(join(source,'icon_small.png'),join(out,'icon_small.png'));
   return pages;

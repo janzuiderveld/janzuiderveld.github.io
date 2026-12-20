@@ -27,6 +27,22 @@ test('the rendered catalogue, citations and reading links describe the public HT
   const parser = new DOMParser();
   const parse = html => parser.parseFromString(html, 'text/html');
   const landing = parse(home);
+  const formats = new Map([
+    ['/read/cv.txt','CV (plain text)'],
+    ['/read/thesis-2023.txt','Master’s thesis, 2023 (plain text)'],
+  ]);
+  const reading = parse(read('read/index.html'));
+  for (const [href, label] of formats) {
+    const matches = reading.querySelectorAll('a[href="'+href+'"]');
+    assert.equal(matches.length, 1, label);
+    assert.equal(matches[0].textContent,label);
+    assert.equal(matches[0].closest('details').querySelector('summary').textContent,'Other pages and formats');
+    assert.ok(!matches[0].closest('details').open);
+    assert.ok(read('read/index.md').includes('https://warana.xyz'+href));
+    assert.ok(read(href.slice(1)).includes('Jan Zuiderveld'));
+    assert.ok(!read('sitemap.xml').includes(href) && !home.includes(href));
+    assert.deepEqual([...files].filter(([key,body])=>key.endsWith('.html') && body.includes(href)).map(([key])=>key),['read/index.html']);
+  }
   const descriptions = [landing.querySelector('meta[name="description"]').content, ...listed.map(p=>p.description)];
   assert.equal(new Set(descriptions).size, descriptions.length);
   assert.deepEqual(descriptions.filter(s=>s.length<40 || s.length>160), [], 'Check public descriptions including localised indexes');
@@ -56,7 +72,7 @@ test('the rendered catalogue, citations and reading links describe the public HT
     assert.ok(!md.includes('undefined'));
     for (const a of doc.links) {
       const href = a.getAttribute('href');
-      if(href.startsWith('/read/')&&!href.endsWith('.json')) assert.ok(inventory.pages.some(x=>x.url==='https://warana.xyz'+href),href);
+      if(href.startsWith('/read/')&&!href.endsWith('.json')&&!formats.has(href)) assert.ok(inventory.pages.some(x=>x.url==='https://warana.xyz'+href),href);
     }
     if (!['work','essay'].includes(p.kind)) continue;
     assert.ok(p.summary.length>55 && p.topics.length >= 2,p.slug);

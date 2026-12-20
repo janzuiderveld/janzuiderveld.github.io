@@ -38,6 +38,24 @@ test('all editorial routes generate equivalent HTML and source Markdown', async 
   const index = await read('read/index.html');
   const sitemap = await read('sitemap.xml');
   const home = await read('index.html');
+  // Both downloads are the public PDFs in plain text, with the original page numbers.
+  const cvText = await read('read/cv.txt');
+  const thesis = await read('read/thesis-2023.txt');
+  const sourcePages = text => [...text.matchAll(/^\[PDF page (\d+)\]$/gm)].map(m=>Number(m[1]));
+  assert.deepEqual(sourcePages(cvText), [1, 2]);
+  assert.deepEqual(sourcePages(thesis), Array.from({length:68}, (_,i)=>i+1).filter(p=>![2,4,6,10,18,24,28,32,36,38,40].includes(p)));
+  for (const [file, text, pdf] of [['cv',cvText,cvHref],['thesis-2023',thesis,'/docs/Jan_Thesis_MMu.pdf']]) {
+    assert.ok(text.includes('https://warana.xyz'+pdf));
+    assert.match(text,/Jan Zuiderveld/);
+    assert.doesNotMatch(text,/\f|\uFFFD|\u00ad|[\ufb00-\ufb06]/);
+    assert.ok(index.includes('href="/read/'+file+'.txt"'));
+    assert.ok(!home.includes('/read/'+file+'.txt'));
+    assert.ok(!sitemap.includes('/read/'+file+'.txt'));
+  }
+  for(const name of ['broadcast cameras','Head of Machine Learning','Beyond Divergent Creativity','iii Research Residency Award','Security Machine','Guest Lecture for Networked Materiality','Dutch Design Week for Waag Futurelab']) assert.ok(cvText.includes(name), name);
+  for(const phrase of ['Unraveling Artificial Creativity','May 26, 2023','Through the adoption of Margaret Boden’s interdisciplinary approach','The technical foundations of LLMs are discussed in detail in Chapter 3.','7 Epilogue','Bibliography','A.5 Evaluation of GPT-4 Generations for Task Prompts','Symbiotic Climate Engineering','from mitigation to active restoration. Score: 8/10']) assert.ok(thesis.includes(phrase), phrase);
+  assert.ok(thesis.trim().split(/\s+/).length > 19000);
+  assert.deepEqual(await readFile(join(out,'docs/Jan_Thesis_MMu.pdf')),await readFile(new URL('../../docs/Jan_Thesis_MMu.pdf',import.meta.url)));
   const fallback = home.match(/<main id="site-text-index">([\s\S]+?)<\/main>/)?.[1];
   assert.ok(fallback?.includes('artistic studio and evolving host organism'));
   assert.ok(fallback?.includes('<a href="/read/about/">Jan Zuiderveld</a>'));

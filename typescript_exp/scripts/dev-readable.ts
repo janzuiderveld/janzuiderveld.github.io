@@ -40,7 +40,7 @@ export function devReadable(): Plugin {
       let pending: Promise<Edition> | undefined
       load = () => pending ??= generate()
       server.watcher.on('all', (_, path) => {
-        if (/\.(txt|json|csv|mjs|html)$/.test(path)) pending = undefined
+        if (/\.(txt|json|csv|mjs|html|pdf)$/.test(path)) pending = undefined
       })
       server.middlewares.use(async (req, res, next) => {
         const {path, query} = pathAndQuery(req.url)

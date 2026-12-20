@@ -1,0 +1,146 @@
+Jan Zuiderveld | Curriculum vitae
+December 2026
+Original PDF  https://warana.xyz/docs/jzuiderveld_CV.pdf?v=bdbd1a124325
+
+[PDF page 1]
+
+Jan Zuiderveld
+warana.xyz | jan@warana.xyz | LinkedIn | GitHub | Instagram
+
+Jan Zuiderveld is a Dutch artist and researcher working at the intersection of artificial intelligence, behavioural psychology and contemporary installation art. His practice investigates the emergence of technological animism in everyday life.
+
+Working with vending machines, photocopiers, broadcast cameras and other familiar infrastructures, Zuiderveld stages encounters in which humans find themselves negotiating new social relationships with intelligent objects. His installations explore how humour, vulnerability, authority and apparent autonomy transform our willingness to attribute agency and emotional significance to machines.
+
+His work contributes to contemporary debates around machine consciousness, algorithmic intimacy, posthumanism and the changing politics of human-machine relations.
+
+Selected Experience
+
+Independent Artist and Researcher  ·  Nov 2019 – present
+Warana, Creative Director  ·  Amsterdam, NL
+Conversations Beyond the Ordinary  ·  Coffee Machine, Copy Machine and Microwave
+Life on FACT  ·  FACT, Liverpool, 2026. Produced with support from SIGN.
+
+Research Supervisor and Assessor  ·  2025
+University of Amsterdam, Beyond Divergent Creativity  ·  Amsterdam, NL
+
+Guest Lecturer, ArtScience Interfaculty  ·  Oct 2023
+Royal Conservatoire & Royal Academy of Art, Bootstrapping Computational Art  ·  The Hague, NL
+
+Head of Machine Learning  ·  Feb 2019 – Jul 2022
+QV Technologies, speech-to-intent systems  ·  Amsterdam, NL
+
+Machine Learning Researcher  ·  Jan – Sep 2021
+Amsterdam Machine Learning Lab, University of Amsterdam, audio synthesis  ·  Amsterdam, NL
+
+Selected Education
+
+Master of Music, ArtScience  ·  Jun 2023
+Royal Conservatoire, University of the Arts The Hague  ·  The Hague, NL
+
+MSc Artificial Intelligence  ·  Mar 2022
+University of Amsterdam, GPA 8.27/10  ·  Amsterdam, NL
+
+Undergraduate exchange, The University of Hong Kong  ·  Jan – Jun 2018
+Coursework in Electrical and Electronic Engineering and Computer Science  ·  Hong Kong
+
+BSc Natural and Social Sciences  ·  Dec 2017
+University of Amsterdam, major in Brain and Cognition  ·  Amsterdam, NL
+Minors (30 ECTS each) Physics and Astronomy · Artificial Intelligence
+
+Publications, Preprints and Workshop Presentations
+
+Beyond Divergent Creativity: A Human-Based Evaluation of Creativity in Large Language Models
+Kumiko Nakajima, Jan Zuiderveld and Sandro Pezzelle  ·  Findings of EACL, 2026
+
+Style-Content Disentanglement in Language-Image Pretraining Representations for Zero-Shot Sketch-to-Image Synthesis
+Jan Zuiderveld  ·  Preprint, arXiv:2206.01661, 2022
+
+Towards Lightweight Controllable Audio Synthesis with Conditional Implicit Neural Representations
+Jan Zuiderveld, Marco Federici and Erik J. Bekkers  ·  Preprint, arXiv:2111.08462, 2021
+Oral presentation NeurIPS 2021 Workshop on Deep Generative Models and Downstream Applications
+Poster acceptance NeurIPS 2021 Workshop on Machine Learning for Creativity and Design
+
+Selected Awards, Grants and Residencies
+
+OpenAI Artist Program, selected artist  ·  2026
+
+Talent Development Grant, Creative Industries Fund NL  ·  2025
+
+Prix Ars Electronica, Honorary Mention, Interactive Art +, Conversations Beyond the Ordinary  ·  2024
+
+iii Research Residency Award, Instrument Inventors Initiative  ·  2023
+
+[PDF page 2]
+
+Selected Exhibitions and Residencies
+
+Security Machine  ·  2026
+Pre/Sense, 798 Multidisciplinary Residency, BOUNDED SPACE, 798 Art District (Beijing, CN)
+
+Coffee Machine  ·  2026
+KIKK Festival Art Trail, Le Delta (Namur, BE)
+
+Conversations Beyond the Ordinary (Coffee Machine, Copy Machine & Microwave)  ·  2026
+Hello Worlds!, Ars Electronica Center (Linz, AT)
+
+Coffee Machine  ·  2026
+Machine Consciousness 0001, Lighthaven (Berkeley, US)
+
+Life on FACT and Coffee Machine  ·  2026
+Can Meeple Escape the Neurophoria?, FACT (Liverpool, UK)
+
+Coffee Machine  ·  2026
+Triumph of Galatea: Art in the Age of Artificial Intelligence, Kumu Art Museum (Tallinn, EE)
+
+Coffee Machine  ·  2025
+Deutsches Museum Nürnberg (Nürnberg, DE)
+
+Copy Machine / Dream Machine  ·  2025
+Artificial vs. Intelligence, The Media Majlis at Northwestern University in Qatar (Doha, QA)
+
+Coffee Machine  ·  2024
+Flux Festival, Audrey Irmas Pavilion (Los Angeles, US)
+
+Conversations Beyond the Ordinary (Coffee Machine, Copy Machine & Microwave)  ·  2024
+Prix Ars Electronica Exhibition, Lentos Museum (Linz, AT)
+
+Coffee Machine  ·  2024–2026
+Dutch, More or Less. Contemporary Architecture, Design and Digital Culture, Nieuwe Instituut (Rotterdam, NL)
+
+Coffee Machine & Copy Machine  ·  2024
+Het Einde, De School (Amsterdam, NL)
+
+Copy Machine / Dream Machine  ·  2023
+Cinekid Festival, Pathé Noord (Amsterdam, NL)
+
+Selected Talks, Panels and Workshops
+
+Double Agents: Play and Performance in Digital Worlds, artist talk with Milia Xin Bi  ·  2026
+FACT and School of Digital Arts (SODA), Manchester Metropolitan University (Manchester, UK)
+
+Opening panel, Quo Vadis, Art in the Age of Artificial Intelligence?  ·  2026
+Kumu Art Museum (Tallinn, EE)
+
+Perceiving Aliveness in Embodied AI (keynote), Creating Presence in Embodied AI (workshop)  ·  2025
+AI in Art Practices and Research Conference, CINETic, UNATC (Bucharest, RO)
+
+Embodied LLMs, workshop with AIDA Lab  ·  2025
+Ars Electronica and ShanghaiTech University (Shanghai, CN)
+
+Guest Lecture for Networked Materiality  ·  2025
+Akademie der Bildenden Künste Nürnberg (Nürnberg, DE)
+
+Guest Lecture for HSLU’s Digital Ideation Class  ·  2025
+Hochschule Luzern (Lucerne, CH)
+
+Artificial Physical Intelligence, workshop leader  ·  2024
+Ars Electronica Festival (Linz, AT)
+
+Artificial Physical Intelligence, interactive lecture  ·  2024
+TU Delft Library (Delft, NL)
+
+Guest Lecture for Jesse Damiani’s class Art in Postreality  ·  2024
+USC Cinematic Arts (Los Angeles, US)
+
+Artificial Intelligence: Beyond the Doomsday Scenarios, Back to Reality  ·  2023
+Dutch Design Week for Waag Futurelab (Eindhoven, NL)

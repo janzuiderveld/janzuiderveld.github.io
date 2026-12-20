@@ -41,6 +41,8 @@ test('development navigation serves the same text routes before a production bui
   assert.match(await get('/llms.txt', 'text/plain'), /Who Serves Whom/);
   assert.match(await get('/sitemap.xml', 'xml'), /\/read\/coffee-machine\//);
   assert.match(await get('/BingSiteAuth.xml', 'xml'), /<users>\s*<user>[\da-f]{32}<\/user>\s*<\/users>/i);
+  assert.match(await get('/read/cv.txt', 'text/plain'), /broadcast cameras/);
+  assert.match(await get('/read/thesis-2023.txt', 'text/plain'), /Unraveling Artificial Creativity/);
   const cv = await readFile(new URL('../src/assets/Jan-Zuiderveld-CV.pdf', import.meta.url));
   assert.deepEqual(Buffer.from(await (await fetch(url + '/docs/jzuiderveld_CV.pdf')).arrayBuffer()), cv);
   assert.match(await get('/robots.txt', 'text/plain'), /Sitemap:/);
@@ -80,5 +82,11 @@ test('preview distinguishes published documents from missing pages and preserves
     assert.match(await normal.text(), /Who Serves Whom/);
   }
   assert.match(await (await get('/read/coffee-machine/index.md')).text(),/^# Coffee Machine/);
+  for (const address of ['/read/cv.txt','/read/thesis-2023.txt']) {
+    const res = await get(address);
+    assert.equal(res.status,200);
+    assert.match(res.headers.get('content-type'),/^text\/plain/);
+    assert.match(await res.text(),/Jan Zuiderveld/);
+  }
   assert.equal((await get('/docs/jzuiderveld_CV.pdf')).headers.get('content-type'), 'application/pdf');
 });
