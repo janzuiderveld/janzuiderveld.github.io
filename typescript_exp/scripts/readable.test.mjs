@@ -77,8 +77,7 @@ test('the rendered catalogue, citations and reading links describe the public HT
     if (!['work','essay'].includes(p.kind)) continue;
     assert.ok(p.summary.length>55 && p.topics.length >= 2,p.slug);
     const homeLink = landing.querySelector('a[href="/'+file+'"]');
-    if (p.slug==='security-machine') assert.equal(homeLink, null);
-    else assert.ok(homeLink.closest('li').textContent.includes(p.summary),p.slug);
+    assert.ok(homeLink.closest('li').textContent.includes(p.summary),p.slug);
     assert.ok(llms.includes(p.summary));
     assert.ok(doc.querySelector('main').textContent.includes('Jan Zuiderveld'));
     assert.ok(doc.querySelector('main').textContent.includes(p.summary));
@@ -242,7 +241,7 @@ test('the artist bio is a single, complete source across HTML, Markdown and stru
   for(const name of ['read/about/index.md','llms-full.txt'])assert.ok(files.get(name).includes(biography),name);
   assert.equal(JSON.parse(files.get('read/catalog.json')).pages.find(p=>p.slug==='about').biography,biography);
   assert.ok(home.getElementById('site-text-index').textContent.includes(biography.split('\n\n')[0]));
-  assert.equal(home.querySelectorAll('#site-text-index .summaries a').length,20);
+  assert.equal(home.querySelectorAll('#site-text-index .summaries a').length,21);
   assert.ok(home.querySelector('a[href="/read/essays/"]'));
   assert.ok(home.querySelector('a[href="/read/about/"]'));
   const graph=doc=>JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
@@ -263,7 +262,7 @@ test('the artist bio is a single, complete source across HTML, Markdown and stru
 });
 
 
-test('the studio address is below the introduction and Security Machine appears in discovery but stays off the homepage', async () => {
+test('the studio address is below the introduction and Security Machine is linked below Personal Audio Guide and remains searchable', async () => {
   const { files, pages } = await renderEdition({home:await readFile(new URL('../index.html', import.meta.url), 'utf8'),robots:'',media: name => '/assets/' + encodeURIComponent(name)});
   const doc = path => new JSDOM(files.get('read/'+path+'/index.html')).window.document;
   const studio = doc('about').querySelector('main > section');
@@ -274,7 +273,10 @@ test('the studio address is below the introduction and Security Machine appears 
   const security=pages.find(p=>p.slug==='security-machine');
   assert.equal(security?.indexable, true);
   assert.equal(security.visual,'https://warana.xyz/#/security');
-  assert.doesNotMatch(files.get('index.html'),/security-machine|Security Machine|#\/security/i);
+  const home = new JSDOM(files.get('index.html')).window.document;
+  const links = [...home.querySelectorAll('#site-text-index ol a')].map(a => a.getAttribute('href'));
+  assert.deepEqual(links.slice(0, 3), ['/read/personal-audio-guide/', '/read/security-machine/', '/read/biodiesellm/']);
+  assert.equal(links.filter(href => href === '/read/security-machine/').length, 1);
   const page = doc('security-machine');
   assert.ok(!page.querySelector('meta[name="robots"]'));
   const graph=JSON.parse(page.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
@@ -283,12 +285,13 @@ test('the studio address is below the introduction and Security Machine appears 
   assert.ok(page.querySelector('a[href="/#/security"]'));
   assert.ok(files.get('read/security-machine/index.md').includes('The belt inches back.'));
   assert.equal(page.querySelector('h1').textContent,'Security Machine');
-  assert.equal(page.querySelector('figure img').alt.includes('Cutaway'),true);
+  assert.match(page.querySelector('figure img').alt,/Security Machine.*tray.*BOUNDED SPACE/);
+  assert.match(page.querySelector('figure img').src,/security-bounded-space-white/);
   assert.ok(page.querySelector('a[href="/#/security?photo=1"]'));
   assert.ok(page.querySelector('a[href="https://www.boundedspace.cn/exhibitions/45?lang=en"]'));
   assert.ok(page.querySelector('a[href="/read/essays/the-intimacy-of-surveillance/"]'));
   assert.match(page.querySelector('main').textContent,/You give very little away\. The belt inches back\./);
-  assert.doesNotMatch(page.querySelector('main').textContent,/Photograph/);
+  assert.match(page.querySelector('main').textContent,/Edited photograph/);
   const indexes = ['','nl/','de/','fr/','zh-hans/','press/'];
   for (const name of ['llms.txt','llms-full.txt','sitemap.xml','read/catalog.json',...indexes.flatMap(p=>['md','html'].map(ext=>'read/'+p+'index.'+ext))]) {
     assert.ok(files.get(name).includes('/read/security-machine/'),name);

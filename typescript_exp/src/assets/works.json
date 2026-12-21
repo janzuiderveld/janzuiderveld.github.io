@@ -12,9 +12,9 @@
     ],
     "description": "In Security Machine by Jan Zuiderveld, you sit in a luggage tray. A scanner interviews you and moves the belt as you open up or hold back.",
     "photo": {
-      "file": "security/pictures/security_cutaway.svg",
-      "label": "Cutaway drawing",
-      "alt": "Cutaway drawing of Security Machine with a visitor seated in a luggage tray between the curtains."
+      "file": "security/pictures/security-bounded-space-white.png",
+      "label": "Edited photograph",
+      "alt": "Security Machine with a blue tray on the conveyor and a loudspeaker above the curtains. White-background edit of a photograph from BOUNDED SPACE."
     },
     "relatedEssays": [
       "essays/the-intimacy-of-surveillance"

@@ -29,7 +29,7 @@ describe('HomePage', () => {
     vi.useRealTimers();
   });
 
-  it('keeps the original works list, with no Security Machine or commissions link', async () => {
+  it('lists Security Machine once directly below Personal Audio Guide', async () => {
     render(<HomePage />);
 
     await act(async () => {
@@ -51,19 +51,25 @@ describe('HomePage', () => {
     const menu = lastCall.textContent?.find(item => item.name === 'about')?.text;
     expect(menu).toBe('–   [ABOUT](#/about)   –');
     expect(lastCall.textContent?.some(item => item.text?.includes('/read/'))).toBe(false);
-    expect(lastCall.textContent?.map(item => item.text).join(' ')).not.toMatch(/commissions|security/i);
+    expect(lastCall.textContent?.map(item => item.text).join(' ')).not.toMatch(/commissions/i);
     const workItems = (lastCall.textContent ?? []).filter(item => item.name?.startsWith('work-'));
 
-    expect(workItems.slice(0, 4)).toEqual([
+    expect(workItems.filter(item => item.text?.includes('#/security'))).toHaveLength(1);
+    expect(workItems.slice(0, 5)).toEqual([
       expect.objectContaining({
         name: 'work-guide',
         text: '[[Personal Audio Guide]](#guide)',
         anchorTo: 'upcoming'
       }),
       expect.objectContaining({
+        name: 'work-security',
+        text: '[[Security Machine]](#/security)',
+        anchorTo: 'work-guide'
+      }),
+      expect.objectContaining({
         name: 'work-biodiesellm',
         text: '[[B10d13$3L-LLM]](#/biodiesellm)',
-        anchorTo: 'work-guide'
+        anchorTo: 'work-security'
       }),
       expect.objectContaining({
         name: 'work-vending',

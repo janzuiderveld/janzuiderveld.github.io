@@ -31,6 +31,7 @@ export type PhotoLayerItem =
     mediaType?: 'image';
     lowSrc: string;
     highSrc: string;
+    hoverClipPath?: string;
   })
   | (PhotoLayerBase & {
     mediaType: 'video';

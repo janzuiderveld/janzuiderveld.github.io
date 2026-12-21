@@ -73,7 +73,7 @@ test('all editorial routes generate equivalent HTML and source Markdown', async 
     assert.ok(markdown.endsWith(prefix + 'index.md'));
     assert.equal(sitemap.includes(url + '</loc>'), indexable);
     assert.ok(html.includes(`property="og:url" content="${url}"`));
-    if (slug && indexable && slug !== 'security-machine') assert.ok(fallback.includes(`href="/${prefix}"`), `Homepage lacks ${prefix}`);
+    if (slug && indexable) assert.ok(fallback.includes(`href="/${prefix}"`), `Homepage lacks ${prefix}`);
     if (slug && !indexable) assert.ok(!fallback.includes(`href="/${prefix}"`));
     if (slug) assert.ok(index.includes(`href="/${prefix}"`));
   }
@@ -120,7 +120,7 @@ test('all editorial routes generate equivalent HTML and source Markdown', async 
   assert.ok(articles.every(p=>p.subject && llms.includes(p.subject)));
   assert.match(await read('read/coffee-machine/index.html'), /<title>.*Coffee Machine.*Jan Zuiderveld/i);
   const known = new Set(works.map(w=>w.slug));
-  assert.doesNotMatch(home,/security-machine|Security Machine|#\/security/i);
+  assert.ok(fallback.includes('href="/read/security-machine/"'));
   assert.ok(known.has('security-machine'));
   for (const text of [sitemap, index, full, llms]) assert.ok(text.includes('/read/security-machine/'));
   assert.doesNotMatch(await read('read/security-machine/index.html'),/noindex/i);

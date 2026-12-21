@@ -222,6 +222,8 @@ const PhotoHoverWindow: React.FC<PhotoHoverWindowProps> = ({
               top,
               width,
               height,
+              clipPath: item.hoverClipPath,
+              WebkitClipPath: item.hoverClipPath,
               overflow: 'hidden'
             }}
           >

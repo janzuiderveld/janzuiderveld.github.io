@@ -1,8 +1,9 @@
 import ProjectPage from '../components/ProjectPage';
-import { SECURITY_ALIGN_DEFAULT } from '../assets/security/align';
-import scanner from '../assets/security/security_ascii.txt?raw';
+import { SECURITY_ALIGN_DEFAULT, SECURITY_HOVER_CLIP } from '../assets/security/align';
+import scanner from '../assets/security/security_ascii_desktop.txt?raw';
+import compactScanner from '../assets/security/security_ascii.txt?raw';
 import description from '../assets/security/security_text.txt?raw';
-import cutaway from '../assets/security/pictures/security_cutaway.svg';
+import scannerPhoto from '../assets/security/pictures/security-bounded-space-white.png';
 
 export default function SecurityMachinePage() {
   return (
@@ -13,13 +14,22 @@ export default function SecurityMachinePage() {
       bodyAnchorOffsetY={-8}
       text={description}
       asciiArt={scanner.trimEnd()}
+      compactAsciiArt={compactScanner.trimEnd()}
       heroAnchorOffsetY={-10}
       photo={{
-        src: cutaway,
-        alt: 'Cutaway drawing of Security Machine with a visitor seated in a luggage tray between the curtains.'
+        src: scannerPhoto,
+        alt: 'Security Machine with a blue tray on the conveyor and a loudspeaker above the curtains. White-background edit of a photograph from BOUNDED SPACE.',
+        // The cutout's white varies from 253 to 255. Blend it into the page.
+        filter: 'brightness(1.01)',
+        hoverClipPath: SECURITY_HOVER_CLIP,
+        // Both drawings follow the same crop, from the horn down to the feet.
+        contentInsets: {
+          left: 42 / 1536, right: 42 / 1536,
+          top: 32 / 1024, bottom: 6 / 1024
+        }
       }}
       align={SECURITY_ALIGN_DEFAULT}
-      photoAlignmentKey="security-cutaway"
+      photoAlignmentKey="security-bounded-space-white"
       photoObjectFit="contain"
       photoCenterOnEnter="always"
     />

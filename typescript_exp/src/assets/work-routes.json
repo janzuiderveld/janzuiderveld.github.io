@@ -1,14 +1,13 @@
 {
-  "/security": {
-    "slug": "security-machine",
-    "homepage": false,
-    "title": "Security Machine",
-    "file": "security/security_text.txt"
-  },
   "/guide": {
     "slug": "personal-audio-guide",
     "title": "Personal Audio Guide",
     "file": "audio-guide/audio_guide_text.txt"
+  },
+  "/security": {
+    "slug": "security-machine",
+    "title": "Security Machine",
+    "file": "security/security_text.txt"
   },
   "/biodiesellm": {
     "slug": "biodiesellm",

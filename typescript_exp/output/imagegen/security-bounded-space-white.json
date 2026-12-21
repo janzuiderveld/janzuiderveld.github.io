@@ -1,0 +1,26 @@
+{
+  "source": "https://www.instagram.com/p/DhMlMQPn3ft/?img_index=4",
+  "sourceAccount": "BOUNDED SPACE (@boundedspace_)",
+  "sourceDate": "2026-12-20",
+  "sourceSize": [
+    1080,
+    721
+  ],
+  "sourceNote": "The gallery identifies slide 4 as Security Machine by Jan Zuiderveld. The post does not name a photographer.",
+  "superResolution": {
+    "model": "@upscalerjs/esrgan-slim/2x",
+    "version": "1.0.0",
+    "input": "Original gallery photograph",
+    "outputSize": [
+      2160,
+      1442
+    ]
+  },
+  "edit": "Built-in image_gen with the 2× photograph as its only input",
+  "prompt": "The sole edit target is the attached 2× super-resolved BOUNDED SPACE gallery photograph. Make a faithful photographic cutout of the complete Security Machine on flat, solid, opaque pure white (#FFFFFF). Use the highest resolution available, landscape 3:2. Remove only the surrounding room, ceiling, cameras, gallery wall, floor, floor markings and floor shadows, including the floor visible between and underneath the machine’s feet. Preserve the actual machine as photographed, including its proportions, exact three-quarter camera view, foreshortening, natural warm metal tones, uneven illumination, scuffs, shadows on the object, seams and small bolts. Keep the single blue-grey plastic tray on the left conveyor, black rubber curtains, red and green indicator lamps, top horn speaker, FISCAN marking, small yellow labels, short rear conveyor at right and every visible foot. Preserve the photographed details without inventing small lettering, polishing, relighting, or redesigning the object. Center the complete silhouette, filling roughly 90% of the width with white margin on every side. No floor line, gradient, cast shadow, border or extra elements.",
+  "output": "src/assets/security/pictures/security-bounded-space-white.png",
+  "outputSize": [
+    1536,
+    1024
+  ]
+}

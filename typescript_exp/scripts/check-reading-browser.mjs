@@ -61,7 +61,6 @@ async function inspect(browser, engine, viewport, javaScriptEnabled) {
   try {
     await page.goto(base+'/',{waitUntil:'load'});
     const fallback = page.locator('#site-text-index');
-    assert.equal(await page.locator('a[href*="security-machine"], [data-href^="#/security"]').count(),0);
     if(javaScriptEnabled){
       await paint(page);
       assert.equal(await fallback.isVisible(),false);
@@ -144,7 +143,8 @@ async function inspect(browser, engine, viewport, javaScriptEnabled) {
       }
     }else{
       assert.ok(await fallback.isVisible());
-      assert.equal(await fallback.locator('ol a').count(),works.filter(w=>w.slug!=='security-machine').length+essays.length);
+      assert.equal(await fallback.locator('ol a').count(),works.length+essays.length);
+      assert.equal(await fallback.locator('ol a').nth(1).getAttribute('href'), '/read/security-machine/');
       await capture(page,id+'-text');
       await fallback.getByRole('link',{name:'Jan Zuiderveld',exact:true}).first().click();
       await page.waitForURL(base+'/read/about/');

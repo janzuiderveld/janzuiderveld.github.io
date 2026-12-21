@@ -82,6 +82,7 @@ type ProjectPageProps = {
   hashPathOverride?: string;
   text: string;
   asciiArt: string;
+  compactAsciiArt?: string;
   photo:
     | {
       kind?: 'image';
@@ -89,6 +90,7 @@ type ProjectPageProps = {
       alt: string;
       filter?: string;
       contentInsets?: PhotoContentInsets;
+      hoverClipPath?: string;
     }
     | {
       kind: 'embed';
@@ -130,7 +132,7 @@ const DEFAULT_VIDEO_HEIGHT_RATIO = 0.35;
 const DEFAULT_VIDEO_MIN_HEIGHT = 10;
 const DEFAULT_VIDEO_MAX_HEIGHT = 60;
 const DEFAULT_VIDEO_GAP = 4;
-const COMPACT_TITLE_QUERY = '(max-width: 759px), (pointer: coarse)';
+const COMPACT_LAYOUT_QUERY = '(max-width: 759px), (pointer: coarse)';
 
 const ProjectPage = ({
   title,
@@ -142,6 +144,7 @@ const ProjectPage = ({
   hashPathOverride,
   text,
   asciiArt,
+  compactAsciiArt = asciiArt,
   photo,
   align,
   photoObjectFit = 'cover',
@@ -163,12 +166,12 @@ const ProjectPage = ({
   photoCenterOnEnter = false
 }: ProjectPageProps) => {
   const location = useLocation();
-  const [compactTitles, setCompactTitles] = useState(() => typeof window !== 'undefined'
-    && (window.matchMedia?.(COMPACT_TITLE_QUERY).matches ?? window.innerWidth < 760));
+  const [compactLayout, setCompactLayout] = useState(() => typeof window !== 'undefined'
+    && (window.matchMedia?.(COMPACT_LAYOUT_QUERY).matches ?? window.innerWidth < 760));
   useEffect(() => {
-    const query = window.matchMedia?.(COMPACT_TITLE_QUERY);
+    const query = window.matchMedia?.(COMPACT_LAYOUT_QUERY);
     if (!query) return;
-    const update = () => setCompactTitles(query.matches);
+    const update = () => setCompactLayout(query.matches);
     update();
     if (query.addEventListener) {
       query.addEventListener('change', update);
@@ -282,7 +285,7 @@ const ProjectPage = ({
     const textItems: TextContentItem[] = [
       {
         name: 'title', text: renderedTitle, x: 0, y: 10, centered: true, fontName: titleFontName,
-        maxWidthPercent: compactTitles && !pdfExportMode ? 88 : undefined
+        maxWidthPercent: compactLayout && !pdfExportMode ? 88 : undefined
       },
       ...(
         pdfExportMode
@@ -346,7 +349,7 @@ const ProjectPage = ({
           text: renderedTitle,
           x: 0,
           y: 0,
-          preRenderedAscii: asciiArt,
+          preRenderedAscii: compactLayout ? compactAsciiArt : asciiArt,
           centered: true,
           anchorTo: 'text' as const,
           anchorPoint: 'bottomCenter' as const,
@@ -371,9 +374,10 @@ const ProjectPage = ({
     inlinePhotoLinkLabel,
     showInlinePhotoLink,
     asciiArt,
+    compactAsciiArt,
     photoHref,
     pdfExportMode,
-    compactTitles,
+    compactLayout,
     renderedTitle,
     showHero,
     heroAnchorOffsetY,
@@ -430,6 +434,7 @@ const ProjectPage = ({
             alt: photo.alt,
             filter: photo.filter,
             contentInsets: photo.contentInsets,
+            hoverClipPath: photo.hoverClipPath,
             boundsSource: 'raw' as const,
             objectFit: photoObjectFit,
             offsetX: align.offsetX,
