@@ -55,7 +55,7 @@ article + section { border-top: 1px dashed var(--line); }
 article + section h2 { margin-top: 1.3rem; font-size: .9rem; }
 article + section p { font-size: .875rem; }
 .folio, .note, .credit, .disclosure, small, figcaption { color: var(--quiet); font-size: .84rem; line-height: 1.5; }
-.folio { margin: 0; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
+.folio { margin: 0; font-size: .75rem; letter-spacing: .06em; }
 .credit { margin-bottom: 2rem; }
 .disclosure { max-width: 58ch; }
 ul, ol { padding: 0; margin: 1.4rem 0; list-style: none; }

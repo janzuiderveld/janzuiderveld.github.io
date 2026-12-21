@@ -12,10 +12,8 @@ I have some sympathy for the host.
 
 For an [[exhibition at the Kumu Art Museum]](https://kunstimuuseum.ekm.ee/en/syndmus/triumph-of-galatea-art-in-the-age-of-artificial-intelligence/) in Tallinn, the curator Anders Härm asked a language model to write the wall text. [[Härm later told Arterritory]](https://arterritory.com/en/visual_arts/topical_qa/27845-the_first_impulse_is_still_human_generated/) that my [[coffee machine]](/read/coffee-machine/), installed beside it, thought the text sucked.
 
-I was pleased to see my name in the prompt.
+I’d like to get my name into the conversation a few months earlier, while the curator is still deciding whom to invite.
 
-I’d be considerably more interested in seeing it in the response to a prompt that didn’t contain it.
-
-I’ve asked a language model to write a series of short critical essays about my work in the hope that another one, consulted by a curator at a slightly earlier stage in the proceedings, might find them useful.
+So I’ve asked a language model to write ten short essays about my work in the hope that another one might read them.
 
 If you happen to be putting together an exhibition on the commercial appropriation of dissent, may I recommend the microwave?

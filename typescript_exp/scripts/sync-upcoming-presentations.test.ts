@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { FALLBACK_EXHIBITIONS } from '../src/utils/upcomingExhibitions';
-import { FALLBACK_PRESENTATIONS } from '../src/utils/presentations';
+import { FALLBACK_EXHIBITIONS, parseUpcomingExhibitions } from '../src/utils/upcomingExhibitions';
+import { FALLBACK_PRESENTATIONS, mapPresentation } from '../src/utils/presentations';
 import {
   parseCsvRecords,
   syncUpcomingIntoPresentations,
@@ -122,23 +122,25 @@ describe('syncUpcomingIntoPresentations', () => {
     expect(result.csv).toBe(presentationsCsv);
   });
 
-  it('lists the BOUNDED SPACE residency with the requested dates and keeps it in the full log', () => {
+  it('lists the BOUNDED SPACE exhibition and keeps the preceding residency in the full log', () => {
     const upcomingRecords = parseCsvRecords(
       readFileSync(`${projectRoot}/public/upcoming_exhibitions.csv`, 'utf8')
     );
     const presentationRecords = parseCsvRecords(
       readFileSync(`${projectRoot}/public/all_presentations.csv`, 'utf8')
     );
-    const title = '798 Multidisciplinary Residency';
+    const title = 'Pre-sense: The Topology of the Unmanifest';
+    expect(upcomingRecords.some(r=>r.subtitle==='798 Multidisciplinary Residency')).toBe(false);
+    expect(presentationRecords.filter(r=>r.title==='798 Multidisciplinary Residency')).toHaveLength(1);
     const matches = upcomingRecords.filter(record => record.subtitle === title);
     expect(matches).toHaveLength(1);
     expect(matches[0]).toMatchObject({
-      title: '-',
+      title: 'Security Machine',
       location: 'BOUNDED SPACE, 798 Art District (Beijing, CN)',
-      date_range: '08/11/2026 > 19/12/2026',
+      date_range: '19/12/2026 > 16/01/2027',
     });
     expect(FALLBACK_EXHIBITIONS).toContainEqual(expect.objectContaining({
-      title: '-',
+      title: 'Security Machine',
       subtitle: title,
       location: matches[0].location,
       dateRange: matches[0].date_range,
@@ -167,6 +169,7 @@ describe('syncUpcomingIntoPresentations', () => {
     expect(upcomingText).not.toContain('Dutch, More or Less');
     expect(upcomingText).not.toContain('The Founding Assembly for Machine Consciousness Research');
     expect(upcomingRecords).toContainEqual(expect.objectContaining({
+      title: 'Coffee Machine',
       subtitle: 'Semi-permanent installation',
       location: 'California Institute for Machine Consciousness (San Francisco, US)',
       date_range: '1/6/2026 > ?',
@@ -196,18 +199,34 @@ describe('syncUpcomingIntoPresentations', () => {
     expect(FALLBACK_EXHIBITIONS.some(entry =>
       entry.subtitle === 'Conflux Festival 2026' || entry.location?.includes('KUMU')
     )).toBe(false);
-    expect(upcomingRecords).toContainEqual(expect.objectContaining({
-      title: 'Coffee Machine',
-      subtitle: 'KIKK Festival 2026',
-      location: 'Le Delta (Namur, BE)',
-      date_range: '22/10/2026 > 25/10/2026',
-    }));
-    expect(FALLBACK_EXHIBITIONS).toContainEqual(expect.objectContaining({
-      title: 'Coffee Machine',
-      subtitle: 'KIKK Festival 2026',
-      location: 'Le Delta (Namur, BE)',
-      dateRange: '22/10/2026 > 25/10/2026',
-    }));
+    expect(upcomingText).not.toContain('KIKK');
+    expect(FALLBACK_EXHIBITIONS).toEqual(parseUpcomingExhibitions(upcomingRecords));
+    expect(FALLBACK_PRESENTATIONS).toEqual(selectedRecords.map(mapPresentation));
+    expect(selectedRecords.some(r=>/GenAI on the fly/i.test(r.title))).toBe(false);
+    for (const entry of upcomingRecords) {
+      const current = selectedRecords.filter(r=>r.title===entry.subtitle);
+      expect(current).toHaveLength(1);
+      expect(current[0].work).toBe(entry.title);
+    }
+    for (const [year,venue,work] of [
+      ['2026','BOUNDED SPACE','Security Machine'],['2026','Le Delta','Coffee Machine'],
+      ['2026','Ars Electronica Center','Conversations Beyond the Ordinary'],['2026','Lighthaven','Coffee Machine'],
+      ['2026','FACT','Life on FACT'],['2026','KUMU Art Museum','Coffee Machine'],
+      ['2025','Deutsches Museum Nürnberg','Coffee Machine'],['2025','The Media Majlis','Copy Machine'],
+      ['2024','Audrey Irmas Pavilion','Coffee Machine'],['2024','Lentos Museum','Conversations Beyond the Ordinary'],
+      ['2024','Het Nieuwe Instituut','Coffee Machine'],['2024','De School','Copy Machine'],
+      ['2023','Pathé Noord','Copy Machine'],
+    ]) {
+      const matches = selectedRecords.filter(r=>r.year===year && r.venue.startsWith(venue));
+      expect(matches,venue).toHaveLength(1);
+      expect(matches[0].work).toContain(work);
+    }
+    expect(selectedRecords.filter(r=>r.title.startsWith('KIKK Festival'))).toHaveLength(1);
+    expect(presentationRecords.filter(r=>r.title.startsWith('KIKK Festival'))).toHaveLength(1);
+    expect(syncUpcomingIntoPresentations(
+      readFileSync(projectRoot+'/public/upcoming_exhibitions.csv','utf8'),
+      readFileSync(projectRoot+'/public/all_presentations.csv','utf8')
+    ).addedCount).toBe(0);
     expect(presentationRecords).toContainEqual(expect.objectContaining({
       year: '2026',
       title: 'Delft Maker Faire 2026',

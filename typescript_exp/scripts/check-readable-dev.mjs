@@ -23,6 +23,16 @@ test('development navigation serves the same text routes before a production bui
     if (path !== '/') assert.ok(!raw.includes('/@vite/client'), path);
     return raw;
   };
+  for (const [module, csv] of [
+    ['upcomingExhibitions', 'upcoming_exhibitions'],
+    ['presentations', 'selected_presentations'],
+  ]) {
+    const js = await get('/src/utils/' + module + '.ts', 'javascript');
+    const asset = js.match(/from ["']([^"']+\.csv\?[^"']+)["']/);
+    assert.ok(asset,module);
+    const raw = await readFile('public/' + csv + '.csv', 'utf8');
+    assert.ok((await get(asset[1], 'javascript')).includes(JSON.stringify(raw)),csv);
+  }
   assert.match(await get('/read/essays/', 'text/html'), /Who Serves Whom/);
   assert.match(await get('/read/zh-hans/', 'text/html'), /lang="zh-Hans"/);
   assert.match(await get('/read/nl/index.md', 'text/markdown'), /^# Werken en teksten/);

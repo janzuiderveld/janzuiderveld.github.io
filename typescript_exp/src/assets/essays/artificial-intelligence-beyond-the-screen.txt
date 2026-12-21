@@ -6,7 +6,7 @@ From an engineering perspective I’m rather pleased with this solution. Motoris
 
 In Lygia Clark’s [[Sundial]](https://portal.lygiaclark.org.br/acervo/113/relogio-de-sol-sobre-o-redondo), a series of hinged aluminium planes accommodates some of the participant’s intentions and quietly rules out others. A hinge is a fairly precise way of making a suggestion.
 
-When discussing [[embodied artificial intelligence]](https://ars.electronica.art/hope/en/events/artificial-physical-intelligence/), it’s tempting to draw the outline of the body around the hardware. This would leave my camera with very limited mobility. Include the people it can persuade to do things for it and the extent of its body becomes rather difficult to establish.
+Where, in a diagram of [[embodied artificial intelligence]](https://ars.electronica.art/hope/en/events/artificial-physical-intelligence/), should I draw the outline of the camera’s body? If I stop at the wheels I’ve left out the part that makes it move.
 
 In an [[interview at SIGN]](https://sign2.nl/websign/publicaties/breathing-life-into-the-machine-by-martina-denegri-and-jemin-kim/) I briefly considered my own position in this arrangement.
 

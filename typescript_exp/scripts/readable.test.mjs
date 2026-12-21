@@ -5,6 +5,32 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'vitest';
 import { renderEdition } from './build-readable.mjs';
 
+test('the studio name, short preview and media agree across the public editions', async () => {
+  const { files, pages } = await renderEdition({home:await readFile(new URL('../index.html', import.meta.url), 'utf8'),robots:'',media: name => '/assets/' + encodeURIComponent(name)});
+  const home = new JSDOM(files.get('index.html')).window.document;
+  const title = 'Jan Zuiderveld · warana.xyz';
+  const description = 'Performative installations by Jan Zuiderveld.';
+  assert.equal(home.querySelector('h1').textContent, title);
+  assert.equal(home.querySelector('[property="og:title"]').content, title);
+  assert.equal(home.querySelector('[property="og:description"]').content, description);
+  assert.equal(home.querySelector('[name="description"]').content, description);
+  const schema = JSON.parse(home.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+  assert.ok(schema.some(n => n.url === 'https://warana.xyz/' && n.name === title && n.description === description));
+  assert.ok(files.get('llms.txt').startsWith('# ' + title + '\n'));
+  assert.equal(JSON.parse(files.get('read/catalog.json')).publisher,'warana.xyz');
+  for (const [file, text] of files) {
+    if (file === 'read/thesis-2023.txt') continue;
+    assert.ok(!/\bWarana\b(?!\.xyz)|\bWARANA\b(?!\.xyz)|warana\.xyz\.xyz/.test(text), file);
+    assert.ok(!/interactive (?:\w+ )?installations?\b|interactieve installaties|interaktive[nr]? Installationen|installations interactives|互动装置|a vending machine can refuse you coffee/i.test(text), file);
+  }
+  for (const p of pages.filter(p=>p.kind==='work')) {
+    assert.match(p.medium, /performative (?:\w+ )?installations?\b/i, p.slug);
+  }
+  assert.ok(files.get('read/coffee-machine/index.md').includes('A performative installation in which a vending machine exercises the right to refuse service.'));
+  assert.ok(files.get('read/conversations-beyond-the-ordinary/index.md').includes('Interactive Art +'));
+  assert.ok(files.get('read/about/index.md').includes('## warana.xyz\n'));
+});
+
 // Vitest owns the DOM environment. The build and node:test checks must also run
 // on the older Pages build runtime without loading jsdom.
 test('the rendered catalogue, citations and reading links describe the public HTML', async () => {
@@ -65,6 +91,12 @@ test('the rendered catalogue, citations and reading links describe the public HT
     assert.equal(doc.querySelector('meta[property="og:description"]').content,p.description);
     assert.equal(doc.querySelector('meta[name="description"]').content,p.description);
     const graph = JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+    assert.equal(doc.querySelector('header .wordmark').textContent, 'warana.xyz');
+    const folio = doc.querySelector('.folio').textContent;
+    if (p.kind === 'essay') assert.match(folio, /^Essay \d+ \/ \d+\s+·\s+Jan Zuiderveld$/);
+    else assert.ok(folio.includes('warana.xyz'), p.slug);
+    assert.equal(doc.querySelector('meta[property="og:site_name"]').content,'warana.xyz');
+    for (const type of ['Organization','WebSite']) assert.equal(graph.find(n=>n['@type']===type).name,'warana.xyz');
     assert.ok(graph.find(n=>n.name==='Jan Zuiderveld'&&n['@type']==='Person'));
     assert.ok(graph.some(n=>n.url===p.url));
     assert.ok(llms.includes(p.markdown));
@@ -85,6 +117,7 @@ test('the rendered catalogue, citations and reading links describe the public HT
     assert.ok(p.topics.every(t=>md.includes(t)&&doc.querySelector('main').textContent.includes(t)));
     if (p.kind==='work') {
       const work = graph.find(n=>n['@type']==='VisualArtwork');
+      assert.equal(work.artform,'Performative installation');
       assert.ok(work?.creator?.length);
       for (const ref of p.references) {
         assert.ok([...doc.links].some(a=>a.href===ref.url), p.slug+' missing '+ref.title);
@@ -132,7 +165,13 @@ test('venue titles lead to the relevant year and source, while work titles lead 
   assert.match(byTitle(all,'Big Dada'),/^https:\/\/arti\.nl\//);
   assert.match(byTitle(read('life-on'),'Respirare'),/^https:\/\/sign2\.nl\/events\//);
   assert.equal(byTitle(all,'Life on _'),'/read/life-on/');
-  assert.match(byTitle(read('upcoming'),'KIKK Festival 2026'),/^https:\/\/www\.info-lux\.com\//);
+  assert.match(byTitle(read('about'),'KIKK Festival Art Trail'),/^https:\/\/www\.info-lux\.com\//);
+  assert.doesNotMatch(read('upcoming').querySelector('main').textContent,/KIKK|798 Multidisciplinary Residency/);
+  for (const page of ['upcoming','about','presentations']) {
+    assert.equal(byTitle(read(page),'Pre-sense: The Topology of the Unmanifest'),'https://www.boundedspace.cn/exhibitions/45?lang=en');
+    assert.equal(byTitle(read(page),'Security Machine'),'/read/security-machine/');
+  }
+  assert.match(read('upcoming').querySelector('main').textContent,/19\/12\/2026 > 16\/01\/2027/);
   assert.match(byTitle(read('upcoming'),'Hello Worlds!'),/^https:\/\/ars\.electronica\.art\//);
   const lookup=doc=>[...doc.querySelectorAll('tbody tr')].filter(tr=>tr.cells[1].textContent==='PublicSpaces');
   const rows=lookup(all);
@@ -266,6 +305,36 @@ test('the studio address is below the introduction and Security Machine is linke
   const { files, pages } = await renderEdition({home:await readFile(new URL('../index.html', import.meta.url), 'utf8'),robots:'',media: name => '/assets/' + encodeURIComponent(name)});
   const doc = path => new JSDOM(files.get('read/'+path+'/index.html')).window.document;
   const studio = doc('about').querySelector('main > section');
+  const intro = (await readFile(new URL('../src/assets/studio-intro.txt', import.meta.url), 'utf8')).trim();
+  assert.match(intro, /Working at the intersection of artificial intelligence, behavioural psychology and contemporary installation art, the studio investigates the emergence of technological animism in everyday life\./);
+  assert.equal([...studio.querySelectorAll('p')].slice(0, -1).map(p => p.textContent).join('\n\n'), intro);
+  assert.match(intro,/We stage encounters in which humans find themselves negotiating/);
+  const sections = [...doc('about').querySelectorAll('main h2, main summary')].map(e=>e.textContent.trim());
+  assert.ok(intro.includes('make us attribute agency, aliveness and emotional significance to machines.'));
+  assert.equal(sections.at(-1),'Selected publications');
+  assert.ok(!sections.includes('Approach'));
+  assert.doesNotMatch(doc('about').querySelector('main').textContent,/Our inquiry into technological animism/);
+  const approach = (await readFile(new URL('../src/assets/studio-approach.txt',import.meta.url), 'utf8')).trim();
+  const essays = doc('essays');
+  const fold = essays.querySelector('main details');
+  assert.equal(fold.querySelector('summary').textContent,'Approach');
+  assert.ok(!fold.open);
+  assert.equal([...fold.querySelectorAll('p')].map(p=>p.textContent).join('\n\n'), approach.replaceAll('//',''));
+  assert.equal(essays.querySelectorAll('.summaries li').length,10);
+  assert.ok(fold.compareDocumentPosition(essays.querySelector('.summaries')) & 4);
+  for(const name of ['read/essays/index.md','llms-full.txt']){
+    const text=files.get(name);
+    assert.ok(text.includes('## Approach\n\n'+approach.replaceAll('//','*')),name);
+    assert.equal(text.split('## Approach\n').length,2,name);
+  }
+  for (const name of ['read/about/index.md', 'llms-full.txt']) {
+    const text=files.get(name);
+    assert.ok(text.includes(intro), name);
+    const start=text.indexOf(intro);
+    const publications=text.indexOf('## Selected publications',start);
+    assert.ok(publications>start,name);
+    if(name==='read/about/index.md')assert.doesNotMatch(text,/## Approach|Our inquiry into technological animism/);
+  }
   assert.match(studio.textContent, /academic and art contexts\.\s*Exhibition loans and commissions\s*studio@warana\.xyz/);
   assert.equal(studio.querySelector('a[href="mailto:studio@warana.xyz"]').textContent,'studio@warana.xyz');
   assert.equal(studio.querySelector('p:last-child').textContent.trim(), 'Exhibition loans and commissions\nstudio@warana.xyz');

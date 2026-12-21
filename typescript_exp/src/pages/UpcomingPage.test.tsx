@@ -13,7 +13,8 @@ vi.mock('../components/ascii-art2/AsciiArtGenerator', () => ({
   }
 }));
 
-vi.mock('../utils/csv', () => ({
+vi.mock('../utils/csv', async importOriginal => ({
+  ...await importOriginal<typeof import('../utils/csv')>(),
   loadCsv: vi.fn()
 }));
 

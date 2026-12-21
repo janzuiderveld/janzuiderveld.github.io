@@ -40,6 +40,11 @@ test('all editorial routes generate equivalent HTML and source Markdown', async 
   const home = await read('index.html');
   // Both downloads are the public PDFs in plain text, with the original page numbers.
   const cvText = await read('read/cv.txt');
+  assert.match(cvText,/Through my studio, warana\.xyz, I investigate the emergence of technological animism in everyday life\./);
+  assert.match(cvText,/In my performative installations, visitors negotiate with vending machines/);
+  assert.match(cvText,/I’m a Dutch artist and researcher working/);
+  assert.doesNotMatch(cvText,/Jan Zuiderveld is a Dutch artist|His work contributes to contemporary debates|algorithmic intimacy, posthumanism|surveillance cameras/i);
+  assert.match(cvText, /^warana\.xyz, Creative Director  ·  Amsterdam, NL$/m);
   const thesis = await read('read/thesis-2023.txt');
   const sourcePages = text => [...text.matchAll(/^\[PDF page (\d+)\]$/gm)].map(m=>Number(m[1]));
   assert.deepEqual(sourcePages(cvText), [1, 2]);
@@ -95,7 +100,9 @@ test('all editorial routes generate equivalent HTML and source Markdown', async 
   assert.ok(!full.includes('placeholder page'));
   assert.ok(!llms.includes('Under construction'));
   assert.equal(home.match(/<title>(.+?)<\/title>/)[1].normalize('NFD').replace(/\p{M}/gu,''),'warana.xyz');
-  assert.match(home, /property="og:title" content="Jan Zuiderveld · Warana Studio"/);
+  assert.match(home, /property="og:title" content="Jan Zuiderveld · warana\.xyz"/);
+  assert.match(home, /property="og:description" content="Performative installations by Jan Zuiderveld\."/);
+  assert.match(lost, /Return to warana\.xyz/);
   assert.match(home, /rel="author" href="\/read\/about\/"/);
   assert.match(home, /rel="alternate" href="\/read\/"/);
   assert.match(home, /rel="alternate" href="\/llms.txt"/);
@@ -114,7 +121,10 @@ test('all editorial routes generate equivalent HTML and source Markdown', async 
   assert.match(await read('read/about/index.html'), /behavioural psychology/);
   assert.match(await read('read/about/index.html'), /publication_training-materials.pdf#page=41/);
   assert.match(await read('read/upcoming/index.html'), /href="\/read\/conversations-beyond-the-ordinary\/"/);
-  assert.match(await read('read/upcoming/index.md'), /https:\/\/warana.xyz\/read\/coffee-machine\//);
+  assert.match(await read('read/upcoming/index.md'), /https:\/\/warana\.xyz\/read\/security-machine\//);
+  assert.match(await read('read/upcoming/index.md'), /https:\/\/warana\.xyz\/read\/coffee-machine\/.*California Institute for Machine Consciousness/);
+  assert.doesNotMatch(await read('read/upcoming/index.md'), /KIKK|798 Multidisciplinary Residency/);
+  assert.match(await read('read/about/index.md'), /KIKK Festival Art Trail.*https:\/\/warana\.xyz\/read\/coffee-machine\//);
   assert.match(await read('read/essays/who-serves-whom/index.html'), /<title>Who Serves Whom\? .*?emotional labour.*Jan Zuiderveld/i);
   assert.equal(new Set(listed.map(p=>p.url)).size,listed.length);
   assert.ok(articles.every(p=>p.subject && llms.includes(p.subject)));

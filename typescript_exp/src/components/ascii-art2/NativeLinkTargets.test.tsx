@@ -9,7 +9,7 @@ const links = [link, {...link, y: 93}, {...link, textKey:'back', url:'#/', y: 2}
 const props = {
   links,
   bounds: { back: { minX: 0, maxX: 7, minY: 1, maxY: 2, fixed: true } },
-  labels: { [href]: 'Exhibition loans and commissions', '#/': 'Back to Warana' },
+  labels: { [href]: 'Exhibition loans and commissions', '#/': 'Back to warana.xyz' },
   width: 390, height: 844, offset: 0, max: 2950, go: vi.fn(),
 };
 

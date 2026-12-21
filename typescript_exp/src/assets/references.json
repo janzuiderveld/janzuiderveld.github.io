@@ -131,7 +131,8 @@
       "presentations": [
         {
           "year": "2026",
-          "title": "KIKK Festival 2026"
+          "title": "KIKK Festival Art Trail",
+          "sourceTitle": "KIKK Festival 2026"
         }
       ]
     },
@@ -168,6 +169,12 @@
       "url": "https://www.boundedspace.cn/exhibitions/45?lang=en",
       "works": [
         "security-machine"
+      ],
+      "presentations": [
+        {
+          "year": "2026",
+          "title": "Pre-sense: The Topology of the Unmanifest"
+        }
       ],
       "event": {
         "name": "Pre-sense: The Topology of the Unmanifest",
@@ -479,7 +486,8 @@
       "presentations": [
         {
           "year": "2025",
-          "title": "New Food"
+          "title": "Eigensinnige Kaffeemaschine",
+          "sourceTitle": "New Food"
         }
       ]
     },

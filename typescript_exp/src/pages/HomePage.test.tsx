@@ -13,7 +13,8 @@ vi.mock('../components/ascii-art2/AsciiArtGenerator', () => ({
   }
 }));
 
-vi.mock('../utils/csv', () => ({
+vi.mock('../utils/csv', async importOriginal => ({
+  ...await importOriginal<typeof import('../utils/csv')>(),
   loadCsv: vi.fn(async () => [])
 }));
 
@@ -109,6 +110,9 @@ describe('HomePage', () => {
     expect(upcomingText).toContain('==Hello Worlds!==');
     expect(upcomingText).toContain('//Ars Electronica Center (Linz, AT)//');
     expect(upcomingText).toContain('9/9/2026 > ?');
+    expect(upcomingText).toContain('==Pre-sense: The Topology of the Unmanifest==');
+    expect(upcomingText).toContain('19/12/2026 > 16/01/2027');
+    expect(upcomingText).not.toMatch(/KIKK|798 Multidisciplinary Residency|2025/);
   });
 
   it('applies the automatic home layout correction once per viewport/content generation', async () => {

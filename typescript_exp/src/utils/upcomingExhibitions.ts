@@ -1,4 +1,5 @@
-import { loadCsv } from './csv';
+import { loadCsv, parseCsv } from './csv';
+import upcomingCsv from '../../public/upcoming_exhibitions.csv?raw';
 import type { CsvRecord } from './csv';
 
 export type Exhibition = {
@@ -9,62 +10,6 @@ export type Exhibition = {
 };
 
 export const UPCOMING_EXHIBITIONS_PATH = '/upcoming_exhibitions.csv';
-
-export const FALLBACK_EXHIBITIONS: Exhibition[] = [
-  {
-    title: 'Coffee Machine',
-    location: 'Deutsches Museum Nürnberg (Nürnberg, DE)',
-    dateRange: '29/04/2025 > 29/06/2025',
-  },
-  {
-    title: 'Coffee Machine',
-    subtitle: 'AI Ecologies',
-    location: 'Artphy (Onstwedde, NL)',
-    dateRange: '06/07/2025 > 30/08/2025',
-  },
-  {
-    title: 'Keynote lecture',
-    subtitle: 'AI in Art Practices and Research Conference',
-    location: 'I.L. Caragiale - National University of Theatre and Film (Bucharest, RO)',
-    dateRange: '24/10/2025',
-  },
-  {
-    title: 'Workshop',
-    subtitle: 'AI in Art Practices and Research Conference',
-    location: 'I.L. Caragiale - National University of Theatre and Film (Bucharest, RO)',
-    dateRange: '25/10/2025',
-  },
-  {
-    title: 'Life on _',
-    subtitle: 'Big Dada',
-    location: 'Arti et Amicae (Amsterdam, NL)',
-    dateRange: '30/10/2025 > 21/11/2025',
-  },
-  {
-    title: '-',
-    subtitle: 'Semi-permanent installation',
-    location: 'California Institute for Machine Consciousness (San Francisco, US)',
-    dateRange: '1/6/2026 > ?',
-  },
-  {
-    title: '-',
-    subtitle: 'Hello Worlds!',
-    location: 'Ars Electronica Center (Linz, AT)',
-    dateRange: '9/9/2026 > ?',
-  },
-  {
-    title: 'Coffee Machine',
-    subtitle: 'KIKK Festival 2026',
-    location: 'Le Delta (Namur, BE)',
-    dateRange: '22/10/2026 > 25/10/2026',
-  },
-  {
-    title: '-',
-    subtitle: '798 Multidisciplinary Residency',
-    location: 'BOUNDED SPACE, 798 Art District (Beijing, CN)',
-    dateRange: '08/11/2026 > 19/12/2026',
-  },
-];
 
 export const mapExhibition = (record: CsvRecord): Exhibition | null => {
   const title = record.title?.trim();
@@ -96,6 +41,8 @@ export const parseUpcomingExhibitions = (records: CsvRecord[]): Exhibition[] => 
     .map(mapExhibition)
     .filter((item): item is Exhibition => Boolean(item));
 };
+
+export const FALLBACK_EXHIBITIONS = parseUpcomingExhibitions(parseCsv(upcomingCsv));
 
 export const loadUpcomingExhibitions = async (): Promise<Exhibition[]> => {
   const records = await loadCsv(UPCOMING_EXHIBITIONS_PATH);

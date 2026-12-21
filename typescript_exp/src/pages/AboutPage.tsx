@@ -1,12 +1,10 @@
 import studioContact from '../assets/studio-contact.json';
 import studioIntro from '../assets/studio-intro.txt?raw';
-import artistBio from '../assets/artist-bio.txt?raw';
 import artistProfiles from '../assets/artist-profiles.json';
-import studioApproach from '../assets/studio-approach.txt?raw';
 import { useEffect, useState } from 'react';
 import AsciiArtGenerator from '../components/ascii-art2/AsciiArtGenerator';
 import { TextContentItem } from '../components/ascii-art2/types';
-import { BLOB_PADDING, updateCharMetricsForViewport } from '../components/ascii-art2/constants';
+import { updateCharMetricsForViewport } from '../components/ascii-art2/constants';
 import { loadCsv } from '../utils/csv';
 import {
   FALLBACK_PRESENTATIONS,
@@ -33,12 +31,12 @@ import {
 const ABOUT_MOBILE_SCALE = 12;
 const studioEnquiries = studioContact.caption + '\n[[' + studioContact.contact + '](mailto:' + studioContact.contact + ')]';
 const linkLabels = {
-  '#/': 'Back to Warana',
+  '#/': 'Back to warana.xyz',
   'mailto:jan@warana.xyz': 'Jan Zuiderveld · jan@warana.xyz',
   ['mailto:' + studioContact.contact]: studioContact.caption + ' · ' + studioContact.contact,
   [artistProfiles.cv]: 'Jan Zuiderveld · CV (PDF)',
   [artistProfiles.scholar]: 'Google Scholar',
-  'https://www.instagram.com/warana.xyz/': 'Warana on Instagram',
+  'https://www.instagram.com/warana.xyz/': 'warana.xyz on Instagram',
   '#/presentations': 'All presentations',
   '/docs/Jan_Thesis_MMu.pdf': 'Unraveling Artificial Creativity',
   'https://arxiv.org/abs/2601.20546': 'Beyond Divergent Creativity',
@@ -251,7 +249,6 @@ function AboutPage() {
     const subtitleXOffsetPercent = 0;
     const bioXOffsetPercent = 0;
 
-    const bioApproachText = 'APPROACH';
     const janMaxWidthPercent = Math.max(100 * 22 / columnCount, isNarrow ? 32 : 26);
     const janXPercent = 98 - janMaxWidthPercent; // Position so right edge is near screen edge
 
@@ -290,57 +287,6 @@ function AboutPage() {
         alignment: 'center'
       },
       {
-        name: 'bio-approach',
-        text: bioApproachText,
-        x: -bioMaxWidthPercent / 2 + 12 * 100 / columnCount,
-        y: 0,
-        centered: true,
-        fontName: 'microAscii',
-        anchorTo: 'bio-intro',
-        anchorPoint: 'bottomCenter',
-        anchorOffsetY: -5,
-        maxWidthPercent: bioMaxWidthPercent,
-        alignment: 'left'
-      },
-      {
-        name: 'bio-middle',
-        text: studioApproach.trimEnd(),
-        x: bioXOffsetPercent,
-        y: 0,
-        centered: true,
-        anchorTo: 'bio-approach',
-        anchorPoint: 'bottomCenter',
-        anchorOffsetY: -10,
-        maxWidthPercent: bioMaxWidthPercent,
-        alignment: 'left'
-      },
-      {
-        name: 'artist-heading',
-        text: 'JAN ZUIDERVELD',
-        x: 0,
-        y: 0,
-        centered: false,
-        fontName: 'microAscii',
-        anchorTo: 'bio-middle',
-        anchorPoint: 'bottomLeft',
-        anchorOffsetX: BLOB_PADDING,
-        anchorOffsetY: -5,
-        maxWidthPercent: bioMaxWidthPercent,
-        alignment: 'left'
-      },
-      {
-        name: 'artist-bio',
-        text: artistBio.trimEnd(),
-        x: bioXOffsetPercent,
-        y: 0,
-        centered: true,
-        anchorTo: 'artist-heading',
-        anchorPoint: 'bottomCenter',
-        anchorOffsetY: -10,
-        maxWidthPercent: bioMaxWidthPercent,
-        alignment: 'left'
-      },
-      {
         name: 'jan',
         text: janText,
         x: janXPercent,
@@ -357,7 +303,7 @@ function AboutPage() {
         y: 0,
         centered: true,
         fixed: false,
-        anchorTo: 'artist-bio',
+        anchorTo: 'bio-intro',
         anchorPoint: 'bottomCenter',
         anchorOffsetY: exhibitionsAnchorOffsetY,
         maxWidthPercent: exhibitionsMaxWidthPercent,
@@ -389,7 +335,7 @@ function AboutPage() {
         anchorOffsetY: 4,
         maxWidthPercent: tableMaxWidthPercent,
         alignment: 'center'
-      }
+      },
     ];
 
     setTimeout(() => {
@@ -425,13 +371,21 @@ function AboutPage() {
       ) : (
         <>
           <article className="ascii-transcript">
-            <h1>About Warana</h1>
+            <h1>About warana.xyz</h1>
             <p>{studioIntro}</p>
             <p>{studioContact.caption} · {studioContact.contact}</p>
-            <h2>Approach</h2>
-            <p>{studioApproach.split('//').join('')}</p>
-            <h2>Jan Zuiderveld</h2>
-            <p>{artistBio}</p>
+            <h2>Selected presentations</h2>
+            <ul>{presentations.map(({ year, title, venue, location }, i) => (
+              <li key={i}>{[year, title, venue, location].filter(Boolean).join(' · ')}</li>
+            ))}</ul>
+            <h2>Selected awards</h2>
+            <ul>{awards.map(({ year, title, organization }, i) => (
+              <li key={i}>{[year, title, organization].filter(Boolean).join(' · ')}</li>
+            ))}</ul>
+            <h2>Selected publications</h2>
+            <ul>{publications.map(({ year, title, venue }, i) => (
+              <li key={i}>{[year, title, venue].filter(Boolean).join(' · ')}</li>
+            ))}</ul>
           </article>
           <AsciiArtGenerator textContent={textContent} mobileScale={ABOUT_MOBILE_SCALE} nativeLinkLabels={linkLabels} />
         </>

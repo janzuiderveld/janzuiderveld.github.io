@@ -85,22 +85,31 @@ async function inspect(browser, engine, viewport, javaScriptEnabled) {
       assert.equal(await page.locator('#root pre a').count(), 0);
       assert.equal(await page.locator('#root a[href="#/commissions"]').count(), 0);
       const journey = [];
-      for(let step=0;step<18;step++){
+      for(let step=0;step<42;step++){
         const frame=await page.locator('pre').first().textContent();
         journey.push(frame);
-        if(frame.includes('posthumanism')) await capture(page,id+'-bio');
-        if(frame.includes('SELECTED PRESENTATIONS'))break;
+        if(frame.includes('SELECTED PRESENTATIONS') && !journey.slice(0,-1).some(f=>f.includes('SELECTED PRESENTATIONS'))) await capture(page,id+'-presentations');
+        if(frame.includes('SELECTED PUBLICATIONS')) await capture(page,id+'-publications');
+        if(/SELECTED PUBLICATIONS[\s\S]*2021/.test(journey.join('\n'))){
+          await capture(page,id+'-end');
+          break;
+        }
         await page.evaluate(()=>document.querySelector('pre').dispatchEvent(new WheelEvent('wheel',{deltaY:innerHeight*.63,bubbles:true,cancelable:true})));
         await page.waitForTimeout(300);
       }
       const text=journey.join('\n');
-      for(const word of ['warana.xyz','Aliveness','Zuiderveld','negotiating','posthumanism','SELECTED PRESENTATIONS']){
+      for(const word of ['warana.xyz','intersection','behavioural','investigates','vulnerability','autonomy','Honorary','aliveness','Zuiderveld','negotiating','SELECTED PRESENTATIONS','SELECTED AWARDS','SELECTED PUBLICATIONS','2021']){
         assert.ok(text.includes(word),id+' missing '+word);
       }
       assert.ok(text.includes('studio@warana.xyz'));
-      assert.ok(text.indexOf('studio@warana.xyz')<text.indexOf('Aliveness'));
-      assert.ok(text.indexOf('Aliveness')<text.indexOf('posthumanism'));
-      assert.ok(text.indexOf('posthumanism')<text.indexOf('SELECTED PRESENTATIONS'));
+      assert.match(text,/Pre-sense/);
+      assert.match(text,/KIKK/);
+      assert.doesNotMatch(text,/GenAI on the fly/);
+      assert.match(text,/SELECTED PUBLICATIONS[\s\S]*2021/);
+      assert.doesNotMatch(text,/Aliveness is not explainable|that holds your gaze/);
+      assert.doesNotMatch(text,/posthumanism|photocopiers, broadcast cameras|Grounded in cognitive science|We embed algorithms/);
+      const order=['studio@warana.xyz','SELECTED PRESENTATIONS','SELECTED AWARDS','SELECTED PUBLICATIONS'];
+      for(const [i,word] of order.entries()) if(i)assert.ok(text.indexOf(word)>text.indexOf(order[i-1]),id+' order '+word);
       // On phones, About's back control scrolls with the title.
       if (viewport.width < 1120) {
         await page.evaluate(()=>document.querySelector('pre').dispatchEvent(new WheelEvent('wheel',{deltaY:-10000,bubbles:true,cancelable:true})));
@@ -156,6 +165,16 @@ async function inspect(browser, engine, viewport, javaScriptEnabled) {
     await page.goto(base+'/read/essays/');
     assert.equal(await page.locator('ol a').count(),10);
     await capture(page,id+'-essays');
+    const approach = page.locator('main details > summary');
+    assert.equal(await approach.innerText(),'Approach');
+    const paragraphs = page.locator('main details p');
+    assert.equal(await paragraphs.count(),5);
+    assert.ok(!await paragraphs.first().isVisible());
+    await approach.click();
+    assert.ok(await paragraphs.first().isVisible());
+    assert.match(await paragraphs.last().innerText(),/that holds your gaze\./);
+    await approach.click();
+    assert.ok(!await paragraphs.first().isVisible());
     await page.locator('ol a').first().click();
     await page.waitForURL(base+'/read/essays/who-serves-whom/');
     await capture(page,id+'-essay');
@@ -224,9 +243,21 @@ async function inspect(browser, engine, viewport, javaScriptEnabled) {
       }
       if(entry.slug==='about'){
         const bio = await page.locator('main').textContent();
-        assert.match(bio,/technological animism in everyday life\./);
+        assert.match(bio,/the studio investigates the emergence of technological animism in everyday life\./);
+        assert.match(bio,/We stage encounters in which humans/);
+        assert.ok(bio.includes('make us attribute agency, aliveness and emotional significance to machines.'));
+        assert.doesNotMatch(bio,/Our inquiry into technological animism/);
         assert.match(bio,/algorithmic intimacy, posthumanism/);
+        assert.match(bio,/KIKK Festival Art Trail/);
+        assert.match(bio,/Cinekid Festival/);
+        assert.doesNotMatch(bio,/GenAI on the fly/);
         await capture(page,id+'-artist');
+      }
+      if(entry.slug==='upcoming'){
+        const calendar = await page.locator('main').textContent();
+        assert.match(calendar,/Pre-sense: The Topology of the Unmanifest/);
+        assert.match(calendar,/19\/12\/2026 > 16\/01\/2027/);
+        assert.doesNotMatch(calendar,/KIKK|798 Multidisciplinary Residency/);
       }
       if(entry.kind==='essay'){
         assert.equal(await page.locator('article').count(),1);

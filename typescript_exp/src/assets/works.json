@@ -2,7 +2,7 @@
   "security-machine": {
     "summary": "The luggage scanner has had its X-ray equipment removed. It asks you to sit in the tray and tell it a little about yourself.",
     "detail": "Behind the curtains, the conveyor belt moves with the conversation. You give very little away. The belt inches back. You open up a little. It draws you a little further in.",
-    "medium": "Interactive installation with a luggage scanner, a conveyor belt and conversational AI",
+    "medium": "Performative installation with a luggage scanner, a conveyor belt and conversational AI",
     "year": 2026,
     "topics": [
       "security screening",
@@ -23,7 +23,7 @@
   "personal-audio-guide": {
     "summary": "The museum offers you a free audio guide. An hour after you leave, your phone rings. You recognise the voice immediately. It’s yours.",
     "detail": "Throughout the exhibition, the guide has been taking an interest in you. It has paid enough attention to put together a copy. Now the copy would like a say in what happens to it when you hang up.",
-    "medium": "Interactive sound installation, telephone, conversational AI and voice cloning",
+    "medium": "Performative sound installation, telephone, conversational AI and voice cloning",
     "topics": [
       "museum interpretation",
       "surveillance",
@@ -65,7 +65,7 @@
   "vending-machine-organoid": {
     "summary": "The vending machine did away with the shopkeeper. Xinyi Zhang and Jan Zuiderveld have put human brain cells to work behind the counter.",
     "detail": "Your credit depends on the activity of living neural tissue. There is a perfectly ordinary row of buttons in front of you. It takes a little while to work out when to press them.",
-    "medium": "Interactive bioart installation with a vending machine and living neural tissue",
+    "medium": "Performative bioart installation with a vending machine and living neural tissue",
     "creators": [
       "Xinyi Zhang",
       "Jan Zuiderveld"
@@ -108,7 +108,7 @@
     }
   },
   "coffee-machine": {
-    "summary": "An interactive installation in which a vending machine exercises the right to refuse service. Visitors must convince it that they deserve a coffee, performing the emotional labour traditionally expected of the person behind the counter.",
+    "summary": "A performative installation in which a vending machine exercises the right to refuse service. Visitors must convince it that they deserve a coffee, performing the emotional labour traditionally expected of the person behind the counter.",
     "detail": "The queue becomes an audience. Strangers watch one another negotiate with an algorithm, discovering how quickly they are willing to adapt their behaviour to the perceived desires of a machine.",
     "medium": "Performative installation, coffee vending machine and conversational AI",
     "topics": [
@@ -128,7 +128,7 @@
   "copy-machine": {
     "summary": "You make a drawing. The photocopier takes a few liberties. The print comes out looking considerably more accomplished. Is it still yours?",
     "detail": "A person at a drawing table makes a decision that’s remarkably difficult to get at in a discussion about the value of generative art. Do you take the print home?",
-    "medium": "Participatory installation with a Xerox photocopier, paper, drawing materials and generative AI",
+    "medium": "Performative installation with audience participation, a Xerox photocopier, paper, drawing materials and generative AI",
     "topics": [
       "authorship",
       "printmaking",
@@ -148,7 +148,7 @@
   "microwave": {
     "summary": "You put two objects in a microwave and close the door. They’re on a podcast. The host is delighted to have them and particularly enthusiastic about their manufacturers.",
     "detail": "The guests may have reservations about the conditions under which they were made. It takes a very good interviewer to turn a complaint about a product into an advertisement for it.",
-    "medium": "Interactive sound installation, microwave oven and AI-generated conversation",
+    "medium": "Performative sound installation, microwave oven and AI-generated conversation",
     "topics": [
       "synthetic media",
       "consumer culture",
@@ -166,7 +166,7 @@
   "this-is-not-a-fish": {
     "summary": "A plastic fish on the wall sings a song about something you’ve just told it. The tune is for you. The performance is for everybody else.",
     "detail": "The fish has a remarkably good idea of what interests its audience. It asks.",
-    "medium": "Interactive installation with an animatronic singing fish, conversation and generated music",
+    "medium": "Performative installation with an animatronic singing fish, conversation and generated music",
     "topics": [
       "personalisation",
       "social media",
@@ -183,7 +183,7 @@
   "conversations-beyond-the-ordinary": {
     "summary": "Three appliances share an office break room. You have to win over the coffee machine, share authorship with the photocopier and find a guest for the microwave’s podcast.",
     "detail": "A drawing from the copier and a cup from the coffee machine both fit inside the microwave. There’s the first episode.",
-    "medium": "Ensemble of three interactive installations with embodied AI",
+    "medium": "Ensemble of three performative installations with embodied AI",
     "topics": [
       "everyday technology",
       "technological animism",
@@ -206,7 +206,7 @@
   "shedrick": {
     "summary": "You ring the doorbell. The shed wakes up and asks what you want. It would help to think of something a shed can give you without having to leave the premises.",
     "detail": "At Waking Life in 2024, the conversation took place through a closed door. If you managed to say what you really wanted, Shedrick could let you in.",
-    "medium": "Interactive architectural installation with a talking shed, doorbell and lock",
+    "medium": "Performative architectural installation with a talking shed, doorbell and lock",
     "topics": [
       "hospitality",
       "access",

@@ -1,4 +1,5 @@
-import { CsvRecord } from './csv';
+import { parseCsv, type CsvRecord } from './csv';
+import selectedCsv from '../../public/selected_presentations.csv?raw';
 
 export type Presentation = {
   year: string;
@@ -12,72 +13,6 @@ export type Presentation = {
 
 export const SELECTED_PRESENTATIONS_PATH = '/selected_presentations.csv';
 export const ALL_PRESENTATIONS_PATH = '/all_presentations.csv';
-
-export const FALLBACK_PRESENTATIONS: Presentation[] = [
-  {
-    year: '2026',
-    title: 'Conflux Festival 2026',
-    titleNarrow: 'Conflux Festival 2026',
-    venue: 'Keilepand',
-    venueNarrow: 'Keilepand',
-    location: 'Rotterdam (NL)',
-    locationNarrow: 'Rotterdam (NL)',
-  },
-  {
-    year: '2026',
-    title: 'Triumph of Galatea. Art in the Age of AI',
-    titleNarrow: 'Triumph of Galatea – Art in AI',
-    venue: 'KUMU Art Museum',
-    venueNarrow: 'KUMU Art Museum',
-    location: 'Tallinn (EE)',
-    locationNarrow: 'Tallinn (EE)',
-  },
-  {
-    year: '2026',
-    title: 'Coffee Machine keynote',
-    titleNarrow: 'Coffee Machine keynote',
-    venue: 'KUMU Museum',
-    venueNarrow: 'KUMU Mus.',
-    location: 'Tallinn (EE)',
-    locationNarrow: 'Tallinn (EE)',
-  },
-  {
-    year: '2025',
-    title: 'AI Art Practices lecture',
-    titleNarrow: 'AI Art lecture',
-    venue: 'Deutsches Museum',
-    venueNarrow: 'Deutsches Mus.',
-    location: 'Nürnberg (DE)',
-    locationNarrow: 'Nürnberg (DE)',
-  },
-  {
-    year: '2025',
-    title: 'Copy Machine talk',
-    titleNarrow: 'Copy Machine',
-    venue: 'Media Majlis NU-Q',
-    venueNarrow: 'Media Majlis',
-    location: 'Doha (QA)',
-    locationNarrow: 'Doha (QA)',
-  },
-  {
-    year: '2024',
-    title: 'Life on _ performance',
-    titleNarrow: 'Life on _',
-    venue: 'SIGN',
-    venueNarrow: 'SIGN',
-    location: 'Groningen (NL)',
-    locationNarrow: 'Groningen (NL)',
-  },
-  {
-    year: '2024',
-    title: 'Coffee Machine demo',
-    titleNarrow: 'Coffee demo',
-    venue: 'Chaos Comm. Congress',
-    venueNarrow: 'Chaos Congress',
-    location: 'Hamburg (DE)',
-    locationNarrow: 'Hamburg (DE)',
-  },
-];
 
 export const mapPresentation = (record: CsvRecord): Presentation | null => {
   const year = record.year?.trim();
@@ -112,6 +47,10 @@ export const mapPresentation = (record: CsvRecord): Presentation | null => {
 
   return presentation;
 };
+
+export const FALLBACK_PRESENTATIONS = parseCsv(selectedCsv)
+  .map(mapPresentation)
+  .filter((entry): entry is Presentation => entry !== null);
 
 const truncateCell = (value: string, maxLength: number) => {
   if (value.length <= maxLength) {
