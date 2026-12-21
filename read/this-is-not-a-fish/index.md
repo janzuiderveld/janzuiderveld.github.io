@@ -9,7 +9,7 @@ A plastic fish on the wall sings a song about something you’ve just told it. T
 
 The fish has a remarkably good idea of what interests its audience. It asks.
 
-Interactive installation with an animatronic singing fish, conversation and generated music
+Performative installation with an animatronic singing fish, conversation and generated music
 
 - [Visual edition](<https://warana.xyz/#/fish>)
 - [Photographs and media](<https://warana.xyz/#/fish?photo=1>)

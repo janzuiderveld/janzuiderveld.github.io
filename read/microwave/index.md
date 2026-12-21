@@ -9,7 +9,7 @@ You put two objects in a microwave and close the door. They’re on a podcast. T
 
 The guests may have reservations about the conditions under which they were made. It takes a very good interviewer to turn a complaint about a product into an advertisement for it.
 
-Interactive sound installation, microwave oven and AI-generated conversation
+Performative sound installation, microwave oven and AI-generated conversation
 
 - [Visual edition](<https://warana.xyz/#/microwave>)
 - [Photographs and media](<https://warana.xyz/#/microwave?photo=1>)

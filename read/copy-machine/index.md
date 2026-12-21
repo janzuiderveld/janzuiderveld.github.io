@@ -9,7 +9,7 @@ You make a drawing. The photocopier takes a few liberties. The print comes out l
 
 A person at a drawing table makes a decision that’s remarkably difficult to get at in a discussion about the value of generative art. Do you take the print home?
 
-Participatory installation with a Xerox photocopier, paper, drawing materials and generative AI
+Performative installation with audience participation, a Xerox photocopier, paper, drawing materials and generative AI
 
 Also presented as Dream Machine
 
@@ -57,7 +57,7 @@ By repurposing the photocopier, Copy Machine grounds contemporary debates about 
 | 2024 | [Prix Ars Electronica Exhibition](<https://ars.electronica.art/hope/en/conversations-beyond-the-ordinary/>) | Lentos Museum | Linz (AT) |
 | 2024 | The Platform X The Nightmare Disorder | DOOR OPEN SPACE | Amsterdam (NL) |
 | 2024 | Het Einde | De School | Amsterdam (NL) |
-| 2023 | Cinekid Festival | Pathe Noord | Amsterdam (NL) |
+| 2023 | Cinekid Festival | Pathé Noord | Amsterdam (NL) |
 | 2023 | Het Weekend | De School | Amsterdam (NL) |
 | 2023 | De Groene Amsterdammer: Andere Intelligentie | De Waag | Amsterdam (NL) |
 | 2023 | [Graduation Show](<https://graduation.kabk.nl/2023/jan-zuiderveld>) | Royal Academy of Art | The Hague (NL) |

@@ -7,7 +7,7 @@ Visuelle Fassung: https://warana.xyz/
 
 Übersetzung mit einem Sprachmodell. [EN] führt zu Texten auf Englisch.
 
-Jan Zuiderveld ist ein niederländischer Künstler und Forscher. In seinen interaktiven Installationen verweigert ein Automat die Bedienung. Ein Kopierer korrigiert Ihre Zeichnung. Nach dem Museumsbesuch hat der Audioguide eine Kopie Ihrer Stimme.
+Jan Zuiderveld ist ein niederländischer Künstler und Forscher. In seinen performativen Installationen verweigert ein Automat die Bedienung. Ein Kopierer korrigiert Ihre Zeichnung. Nach dem Museumsbesuch hat der Audioguide eine Kopie Ihrer Stimme.
 
 ## Arbeiten
 
@@ -38,7 +38,7 @@ Auf Wunsch von Jan Zuiderveld von einem Sprachmodell verfasst. Es durfte »ich«
 - [The Metabolism of Intelligence](<https://warana.xyz/read/essays/the-metabolism-of-intelligence/>) [EN] Eine Maschine läuft mit Abfall, eine mit lebendem Gewebe. Und das Geld der Kundschaft hat einen Stoffwechsel.
 - [The Politics of Convenience](<https://warana.xyz/read/essays/the-politics-of-convenience/>) [EN] Eine Mikrowelle verleiht Konsumgütern eine Stimme. Zum Glück für die Hersteller führt sie auch das Interview.
 
-Warana ist das von Jan Zuiderveld gegründete Atelier, in dem Algorithmen einen Körper bekommen.
+warana.xyz ist das von Jan Zuiderveld gegründete Atelier, in dem Algorithmen einen Körper bekommen.
 
 - [Essays](<https://warana.xyz/read/essays/>) [EN]
 - [Quellen](<https://warana.xyz/read/press/>) [EN]

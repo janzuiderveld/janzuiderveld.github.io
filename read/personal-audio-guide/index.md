@@ -9,7 +9,7 @@ The museum offers you a free audio guide. An hour after you leave, your phone ri
 
 Throughout the exhibition, the guide has been taking an interest in you. It has paid enough attention to put together a copy. Now the copy would like a say in what happens to it when you hang up.
 
-Interactive sound installation, telephone, conversational AI and voice cloning
+Performative sound installation, telephone, conversational AI and voice cloning
 
 - [Visual edition](<https://warana.xyz/#/guide>)
 - [Photographs and media](<https://warana.xyz/#/guide?photo=1>)

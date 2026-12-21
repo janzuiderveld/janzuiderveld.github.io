@@ -9,7 +9,7 @@ The luggage scanner has had its X-ray equipment removed. It asks you to sit in t
 
 Behind the curtains, the conveyor belt moves with the conversation. You give very little away. The belt inches back. You open up a little. It draws you a little further in.
 
-Interactive installation with a luggage scanner, a conveyor belt and conversational AI
+Performative installation with a luggage scanner, a conveyor belt and conversational AI
 
 - [Visual edition](<https://warana.xyz/#/security>)
 - [Edited photograph](<https://warana.xyz/#/security?photo=1>)
@@ -37,6 +37,12 @@ It begins to form an image of you. You begin to feel seen.
 ## Selected exhibitions
 
 - [Pre-sense: The Topology of the Unmanifest](<https://www.boundedspace.cn/exhibitions/45?lang=en>) · BOUNDED SPACE, Beijing, China · 19 Dec 2026 to 16 Jan 2027
+
+## From the presentation archive
+
+| Year | Title | Venue | Location |
+| --- | --- | --- | --- |
+| 2026 | [Pre-sense: The Topology of the Unmanifest](<https://www.boundedspace.cn/exhibitions/45?lang=en>) | BOUNDED SPACE, 798 Art District | Beijing (CN) |
 
 security screening · intimacy · access · self-disclosure
 

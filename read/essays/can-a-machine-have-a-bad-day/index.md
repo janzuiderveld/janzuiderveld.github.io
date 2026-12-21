@@ -15,15 +15,15 @@ If it tells you it’s broken, please try to find out why it would say something
 
 One advantage of giving an appliance a personality is the considerable amount of bad engineering you can get away with. A delay in the network becomes a moment of hesitation. A failure to recognise speech acquires the particular cruelty of making somebody repeat a compliment.
 
-I’m interested in the point at which a technician feels compelled to intervene. It makes a difference whether you apologise to the visitor for the machine or to the machine for the interruption.
+Before intervening, establish whether you owe the visitor an apology for the machine or the machine an apology for the interruption.
 
 In a [study of politeness towards computers](<https://www.coli.uni-saarland.de/courses/agentinteraction/contents/papers/Nass00.pdf#page=8>), participants evaluated a computer more favourably when it conducted its own assessment. They were more critical when questioned by an identical computer.
 
 In [Conversations Beyond the Ordinary](<https://warana.xyz/read/conversations-beyond-the-ordinary/>) I’ve provided two other appliances to whom visitors can address their complaints. I’d recommend the photocopier. The microwave has a podcast.
 
-There’s a very simple way for me to establish whether the machine is still capable of making coffee. I can make it do so.
+I can always make the machine dispense a coffee to check that it still works.
 
-This puts me in a slightly uncomfortable position. I’ve just spent the afternoon convincing you that the machine is entitled to refuse service. You’ve taken the trouble to respect that.
+I’ve just spent the afternoon convincing you that the machine is entitled to refuse service. You’ve taken the trouble to respect that.
 
 I arrive with a set of keys.
 

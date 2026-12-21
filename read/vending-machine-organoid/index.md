@@ -9,7 +9,7 @@ The vending machine did away with the shopkeeper. Xinyi Zhang and Jan Zuiderveld
 
 Your credit depends on the activity of living neural tissue. There is a perfectly ordinary row of buttons in front of you. It takes a little while to work out when to press them.
 
-Interactive bioart installation with a vending machine and living neural tissue
+Performative bioart installation with a vending machine and living neural tissue
 
 Also presented as Organoid Vending Machine
 

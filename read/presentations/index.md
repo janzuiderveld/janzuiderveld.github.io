@@ -19,14 +19,15 @@ Linked event titles open the exhibition or programme record. Work titles lead to
 | 2026 | Digital is Forever | [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) | KUMU Art Museum | Tallinn (EE) |
 | 2026 | [Triumph of Galatea. Art in the Age of AI](<https://kunstimuuseum.ekm.ee/en/syndmus/triumph-of-galatea-art-in-the-age-of-artificial-intelligence/>) | [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) | KUMU Kunstimuuseum | Tallinn (EE) |
 | 2026 | [re:publica](<https://re-publica.com/en/node/10763>) | [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) | STATION Berlin | Berlin (DE) |
-| 2026 | The Founding Assembly for Machine Consciousness Research |  | Lighthaven | Berkeley, CA (US) |
+| 2026 | The Founding Assembly for Machine Consciousness Research | [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) | Lighthaven | Berkeley, CA (US) |
 | 2026 | [Delft Maker Faire 2026](<https://makerfaire.com/yearbook/projects/coffeemachine-2026/>) | [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) & [Copy Machine](<https://warana.xyz/read/copy-machine/>) | Delft Maker Faire | Delft (NL) |
-| 2026 | Semi-permanent installation |  | California Institute for Machine Consciousness | San Francisco (US) |
+| 2026 | Semi-permanent installation | [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) | California Institute for Machine Consciousness | San Francisco (US) |
 | 2026 | [Hello Worlds!](<https://ars.electronica.art/center/en/conversations-beyond-the-ordinary/>) | [Conversations Beyond the Ordinary](<https://warana.xyz/read/conversations-beyond-the-ordinary/>) | Ars Electronica Center | Linz (AT) |
-| 2026 | [KIKK Festival 2026](<https://www.info-lux.com/kikk-festival-namur-2026-reportage-photos/pays/belgique/wallonie/province-de-namur/namur/>) | [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) | Le Delta | Namur (BE) |
+| 2026 | [KIKK Festival Art Trail](<https://www.info-lux.com/kikk-festival-namur-2026-reportage-photos/pays/belgique/wallonie/province-de-namur/namur/>) | [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) | Le Delta | Namur (BE) |
 | 2026 | [Conflux Festival 2026](<https://www.keilecollectief.nl/evenementen/conflux-festival>) | [Vending Machine Organoid](<https://warana.xyz/read/vending-machine-organoid/>) | Keilepand | Rotterdam (NL) |
 | 2026 | 798 Multidisciplinary Residency |  | BOUNDED SPACE, 798 Art District | Beijing (CN) |
-| 2025 | [New Food](<https://www.deutsches-museum.de/nuernberg/aktuell/eigensinnige-ki-kaffeemaschine>) | [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) | Deutsches Museum Nürnberg | Nürnberg (DE) |
+| 2026 | [Pre-sense: The Topology of the Unmanifest](<https://www.boundedspace.cn/exhibitions/45?lang=en>) | [Security Machine](<https://warana.xyz/read/security-machine/>) | BOUNDED SPACE, 798 Art District | Beijing (CN) |
+| 2025 | [Eigensinnige Kaffeemaschine](<https://www.deutsches-museum.de/nuernberg/aktuell/eigensinnige-ki-kaffeemaschine>) | [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) | Deutsches Museum Nürnberg | Nürnberg (DE) |
 | 2025 | [Ai or Nay? Artificial vs. Intelligent](<https://www.qatar.northwestern.edu/news/articles/2025/1-mm-ai-or-nay.html>) | [Copy Machine / Dream Machine](<https://warana.xyz/read/copy-machine/>) | The Media Majlis at Northwestern University in Qatar | Doha (QA) |
 | 2025 | Dutch. More or Less. Contemporary Architecture Design and Digital Culture | [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) | Het Nieuwe Instituut | Rotterdam (NL) |
 | 2025 | AI Ecologies |  | Artphy | Groningen (NL) |
@@ -74,7 +75,7 @@ Linked event titles open the exhibition or programme record. Work titles lead to
 | 2023 | [Flipchart](<https://instrumentinventors.org/wp-content/uploads/2025/02/iii-annual-report_241209_resized_with_tables.pdf#page=39>) | [Microwave](<https://warana.xyz/read/microwave/>) | iii Event Space | The Hague (NL) |
 | 2023 | De Open Dag | Touching Distance | De School | Amsterdam (NL) |
 | 2023 | Het Weekend | Touching Distance | De School | Amsterdam (NL) |
-| 2023 | Cinekid Festival | [Copy Machine / Dream Machine](<https://warana.xyz/read/copy-machine/>) | Pathe Noord | Amsterdam (NL) |
+| 2023 | Cinekid Festival | [Copy Machine / Dream Machine](<https://warana.xyz/read/copy-machine/>) | Pathé Noord | Amsterdam (NL) |
 | 2023 | Het Weekend | [Copy Machine / Dream Machine](<https://warana.xyz/read/copy-machine/>) | De School | Amsterdam (NL) |
 | 2023 | De Groene Amsterdammer: Andere Intelligentie | [Copy Machine / Dream Machine](<https://warana.xyz/read/copy-machine/>) | De Waag | Amsterdam (NL) |
 | 2023 | [Graduation Show](<https://graduation.kabk.nl/2023/jan-zuiderveld>) | [Copy Machine / Dream Machine](<https://warana.xyz/read/copy-machine/>) | Royal Academy of Art | The Hague (NL) |

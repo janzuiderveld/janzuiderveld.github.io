@@ -1,5 +1,5 @@
 {
-  "publisher": "Warana Studio",
+  "publisher": "warana.xyz",
   "language": "en",
   "languages": [
     "en",
@@ -14,7 +14,7 @@
     {
       "slug": "",
       "title": "Works and writing",
-      "description": "Interactive installations, essays and exhibition records by Jan Zuiderveld and collaborators at Warana Studio. The text edition of the ASCII portfolio.",
+      "description": "Performative installations, essays and exhibition records by Jan Zuiderveld and collaborators at warana.xyz. The text edition of the ASCII portfolio.",
       "url": "https://warana.xyz/read/",
       "markdown": "https://warana.xyz/read/index.md",
       "kind": "page",
@@ -34,7 +34,7 @@
       "visual": "https://warana.xyz/#/guide",
       "indexable": true,
       "summary": "The museum offers you a free audio guide. An hour after you leave, your phone rings. You recognise the voice immediately. It’s yours.",
-      "medium": "Interactive sound installation, telephone, conversational AI and voice cloning",
+      "medium": "Performative sound installation, telephone, conversational AI and voice cloning",
       "topics": [
         "museum interpretation",
         "surveillance",
@@ -63,7 +63,7 @@
       "visual": "https://warana.xyz/#/security",
       "indexable": true,
       "summary": "The luggage scanner has had its X-ray equipment removed. It asks you to sit in the tray and tell it a little about yourself.",
-      "medium": "Interactive installation with a luggage scanner, a conveyor belt and conversational AI",
+      "medium": "Performative installation with a luggage scanner, a conveyor belt and conversational AI",
       "year": 2026,
       "topics": [
         "security screening",
@@ -191,7 +191,7 @@
       "visual": "https://warana.xyz/#/vending",
       "indexable": true,
       "summary": "The vending machine did away with the shopkeeper. Xinyi Zhang and Jan Zuiderveld have put human brain cells to work behind the counter.",
-      "medium": "Interactive bioart installation with a vending machine and living neural tissue",
+      "medium": "Performative bioart installation with a vending machine and living neural tissue",
       "aliases": [
         "Organoid Vending Machine"
       ],
@@ -418,7 +418,7 @@
       "language": "en",
       "visual": "https://warana.xyz/#/coffee",
       "indexable": true,
-      "summary": "An interactive installation in which a vending machine exercises the right to refuse service. Visitors must convince it that they deserve a coffee, performing the emotional labour traditionally expected of the person behind the counter.",
+      "summary": "A performative installation in which a vending machine exercises the right to refuse service. Visitors must convince it that they deserve a coffee, performing the emotional labour traditionally expected of the person behind the counter.",
       "medium": "Performative installation, coffee vending machine and conversational AI",
       "year": 2023,
       "topics": [
@@ -805,7 +805,7 @@
       "visual": "https://warana.xyz/#/copy",
       "indexable": true,
       "summary": "You make a drawing. The photocopier takes a few liberties. The print comes out looking considerably more accomplished. Is it still yours?",
-      "medium": "Participatory installation with a Xerox photocopier, paper, drawing materials and generative AI",
+      "medium": "Performative installation with audience participation, a Xerox photocopier, paper, drawing materials and generative AI",
       "aliases": [
         "Dream Machine"
       ],
@@ -1028,7 +1028,7 @@
       "visual": "https://warana.xyz/#/microwave",
       "indexable": true,
       "summary": "You put two objects in a microwave and close the door. They’re on a podcast. The host is delighted to have them and particularly enthusiastic about their manufacturers.",
-      "medium": "Interactive sound installation, microwave oven and AI-generated conversation",
+      "medium": "Performative sound installation, microwave oven and AI-generated conversation",
       "topics": [
         "synthetic media",
         "consumer culture",
@@ -1170,7 +1170,7 @@
       "visual": "https://warana.xyz/#/fish",
       "indexable": true,
       "summary": "A plastic fish on the wall sings a song about something you’ve just told it. The tune is for you. The performance is for everybody else.",
-      "medium": "Interactive installation with an animatronic singing fish, conversation and generated music",
+      "medium": "Performative installation with an animatronic singing fish, conversation and generated music",
       "topics": [
         "personalisation",
         "social media",
@@ -1199,7 +1199,7 @@
       "visual": "https://warana.xyz/#/conversations-beyond-the-ordinary",
       "indexable": true,
       "summary": "Three appliances share an office break room. You have to win over the coffee machine, share authorship with the photocopier and find a guest for the microwave’s podcast.",
-      "medium": "Ensemble of three interactive installations with embodied AI",
+      "medium": "Ensemble of three performative installations with embodied AI",
       "award": "Honorary Mention, Interactive Art +, Prix Ars Electronica 2024",
       "topics": [
         "everyday technology",
@@ -1348,7 +1348,7 @@
       "visual": "https://warana.xyz/#/shedrick",
       "indexable": true,
       "summary": "You ring the doorbell. The shed wakes up and asks what you want. It would help to think of something a shed can give you without having to leave the premises.",
-      "medium": "Interactive architectural installation with a talking shed, doorbell and lock",
+      "medium": "Performative architectural installation with a talking shed, doorbell and lock",
       "year": 2024,
       "topics": [
         "hospitality",
@@ -1392,7 +1392,7 @@
     {
       "slug": "essays",
       "title": "Essays",
-      "description": "Ten essays on Jan Zuiderveld’s interactive installations, generated at his request. On emotional labour, artificial intelligence, authorship and surveillance.",
+      "description": "Ten essays on Jan Zuiderveld’s performative installations, generated at his request. On emotional labour, artificial intelligence, authorship and surveillance.",
       "url": "https://warana.xyz/read/essays/",
       "markdown": "https://warana.xyz/read/essays/index.md",
       "kind": "page",
@@ -1403,7 +1403,7 @@
     {
       "slug": "press",
       "title": "Interviews and references",
-      "description": "Interviews with Jan Zuiderveld, exhibition reviews, museum records, workshops and research on interactive installation art and artificial intelligence.",
+      "description": "Interviews with Jan Zuiderveld, exhibition reviews, museum records, workshops and research on performative installation art and artificial intelligence.",
       "url": "https://warana.xyz/read/press/",
       "markdown": "https://warana.xyz/read/press/index.md",
       "kind": "page",
@@ -1414,7 +1414,7 @@
     {
       "slug": "about",
       "title": "Jan Zuiderveld",
-      "description": "Jan Zuiderveld is a Dutch artist and researcher. His interactive installations give vending machines, photocopiers and broadcast cameras social roles.",
+      "description": "Jan Zuiderveld is a Dutch artist and researcher. His performative installations give vending machines, photocopiers and broadcast cameras social roles.",
       "url": "https://warana.xyz/read/about/",
       "markdown": "https://warana.xyz/read/about/index.md",
       "kind": "page",
@@ -1422,7 +1422,7 @@
       "visual": "https://warana.xyz/#/about",
       "indexable": true,
       "biography": "Jan Zuiderveld is a Dutch artist and researcher working at the intersection of artificial intelligence, behavioural psychology and contemporary installation art. His practice investigates the emergence of technological animism in everyday life.\n\nWorking with vending machines, photocopiers, broadcast cameras and other familiar infrastructures, Zuiderveld stages encounters in which humans find themselves negotiating new social relationships with intelligent objects. His installations explore how humour, vulnerability, authority and apparent autonomy transform our willingness to attribute agency and emotional significance to machines.\n\nHis work contributes to contemporary debates around machine consciousness, algorithmic intimacy, posthumanism and the changing politics of human-machine relations.",
-      "folio": "Artist and founder of Warana Studio"
+      "folio": "Artist and founder of warana.xyz"
     },
     {
       "slug": "upcoming",
@@ -1805,7 +1805,7 @@
     {
       "slug": "nl",
       "title": "Werken en teksten",
-      "description": "Interactieve installaties van Jan Zuiderveld en zijn medemakers over kunstmatige intelligentie, emotionele arbeid en hoe we met machines omgaan.",
+      "description": "Performatieve installaties van Jan Zuiderveld en zijn medemakers over kunstmatige intelligentie, emotionele arbeid en hoe we met machines omgaan.",
       "url": "https://warana.xyz/read/nl/",
       "markdown": "https://warana.xyz/read/nl/index.md",
       "kind": "page",
@@ -1840,7 +1840,7 @@
     {
       "slug": "de",
       "title": "Arbeiten und Texte",
-      "description": "Interaktive Installationen von Jan Zuiderveld und seinen Projektpartnern über künstliche Intelligenz, emotionale Arbeit und Höflichkeit gegenüber Maschinen.",
+      "description": "Performative Installationen von Jan Zuiderveld und seinen Projektpartnern über künstliche Intelligenz, emotionale Arbeit und Höflichkeit gegenüber Maschinen.",
       "url": "https://warana.xyz/read/de/",
       "markdown": "https://warana.xyz/read/de/index.md",
       "kind": "page",
@@ -1875,7 +1875,7 @@
     {
       "slug": "fr",
       "title": "Œuvres et textes",
-      "description": "Art interactif de Jan Zuiderveld et de ses collaborateurs sur l’intelligence artificielle, le travail émotionnel et la politesse envers les machines.",
+      "description": "Installations performatives de Jan Zuiderveld et de ses collaborateurs sur l’IA, le travail émotionnel et la politesse envers les machines.",
       "url": "https://warana.xyz/read/fr/",
       "markdown": "https://warana.xyz/read/fr/index.md",
       "kind": "page",
@@ -1910,7 +1910,7 @@
     {
       "slug": "zh-hans",
       "title": "作品与文章",
-      "description": "荷兰艺术家 Jan Zuiderveld 与合作者的互动装置及相关短文。售货机可以拒绝为你服务，复印机会改动你的画，博物馆的语音导览则带走了你的声音。关于人工智能、情绪劳动和人机关系。",
+      "description": "荷兰艺术家 Jan Zuiderveld 与合作者的表演性装置及相关短文，探讨人工智能、情绪劳动和人机关系。",
       "url": "https://warana.xyz/read/zh-hans/",
       "markdown": "https://warana.xyz/read/zh-hans/index.md",
       "kind": "page",

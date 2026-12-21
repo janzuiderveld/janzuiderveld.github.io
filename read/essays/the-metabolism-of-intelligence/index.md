@@ -17,9 +17,7 @@ In [Anatomy of an AI System](<https://anatomyof.ai/>), Kate Crawford and Vladan 
 
 For [B10d13$3L-LLM](<https://warana.xyz/read/biodiesellm/>), initiated by Gökay Atabek in collaboration with Ritsert Mans and me, a small refinery, a diesel engine, a dynamo and a collection of discarded computers sustain a conversation between language models. A printer produces a paper record. A human being reads through the output and selects material for the next question.
 
-It’s an elaborate digestive tract.
-
-There’s a great deal of excitement about the possibility of machines doing our intellectual labour for us. Somewhere towards the end of this particular industrial process a new occupation presents itself.
+There’s one job at the end of this elaborate digestive tract I haven’t worked out how to automate.
 
 Somebody has to be interested in what they have to say.
 

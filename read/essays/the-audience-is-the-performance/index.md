@@ -15,11 +15,7 @@ The first few seconds belong to the fish. Once the audience recognises whom the 
 
 Jonny Sun’s [The Laughing Room](<https://arts.mit.edu/the-laughing-room/>) invited visitors into a sitcom set where an algorithm supplied the laughter. You could find out you’d made a joke at approximately the same time as everybody else.
 
-I wonder what’s involved in being a convincing audience.
-
 The fish has gone to the trouble of remembering your name, finding a rhyme for your profession and working a confidence into the chorus. Your friends are delighted. You have the duration of a song to produce a response sufficiently personal to justify the effort.
-
-It’s a peculiar achievement of automated entertainment that the one person in the room who can no longer afford to look bored is the person it was made for.
 
 ## In this essay
 

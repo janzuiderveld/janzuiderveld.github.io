@@ -9,7 +9,7 @@ You ring the doorbell. The shed wakes up and asks what you want. It would help t
 
 At Waking Life in 2024, the conversation took place through a closed door. If you managed to say what you really wanted, Shedrick could let you in.
 
-Interactive architectural installation with a talking shed, doorbell and lock
+Performative architectural installation with a talking shed, doorbell and lock
 
 - [Visual edition](<https://warana.xyz/#/shedrick>)
 - [Photographs and media](<https://warana.xyz/#/shedrick?photo=1>)

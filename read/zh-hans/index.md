@@ -7,7 +7,7 @@ HTML: https://warana.xyz/read/zh-hans/
 
 本页由语言模型翻译。[EN] 表示英文页面。
 
-Jan Zuiderveld 是荷兰艺术家、研究者。在他的互动装置里，自动售货机保留拒绝服务的权利，复印机擅自修改你的画。你离开了博物馆，声音却留在了语音导览里。
+Jan Zuiderveld 是荷兰艺术家、研究者。在他的表演性装置里，自动售货机保留拒绝服务的权利，复印机擅自修改你的画。你离开了博物馆，声音却留在了语音导览里。
 
 ## 作品
 
@@ -38,7 +38,7 @@ Jan Zuiderveld 是荷兰艺术家、研究者。在他的互动装置里，自�
 - [The Metabolism of Intelligence](<https://warana.xyz/read/essays/the-metabolism-of-intelligence/>) [EN] 一台机器靠废料运转，另一台靠活体组织。顾客口袋里的钱也有了新陈代谢。
 - [The Politics of Convenience](<https://warana.xyz/read/essays/the-politics-of-convenience/>) [EN] 微波炉让商品有了发言权。厂家可以放心，采访也是它来做。
 
-在 Jan Zuiderveld 创办的 Warana 工作室里，算法有了身体。
+在 Jan Zuiderveld 创办的 warana.xyz 工作室里，算法有了身体。
 
 - [短文](<https://warana.xyz/read/essays/>) [EN]
 - [资料](<https://warana.xyz/read/press/>) [EN]

@@ -7,7 +7,7 @@ Visuele versie: https://warana.xyz/
 
 Overzicht vertaald met een taalmodel. Links met [EN] gaan naar Engelse teksten.
 
-Jan Zuiderveld is beeldend kunstenaar en onderzoeker uit Nederland. In zijn interactieve installaties weigert een koffieautomaat je te bedienen. Een kopieerapparaat neemt de vrijheid je tekening te verbeteren. Een museumgids gaat er met je stem vandoor.
+Jan Zuiderveld is beeldend kunstenaar en onderzoeker uit Nederland. In zijn performatieve installaties weigert een koffieautomaat je te bedienen. Een kopieerapparaat neemt de vrijheid je tekening te verbeteren. Een museumgids gaat er met je stem vandoor.
 
 ## Werken
 
@@ -38,7 +38,7 @@ Op verzoek van Jan Zuiderveld geschreven door een taalmodel. Het mocht van hem â
 - [The Metabolism of Intelligence](<https://warana.xyz/read/essays/the-metabolism-of-intelligence/>) [EN] Een machine die op afval draait, een machine die op levend weefsel draait en een klant wiens geld een stofwisseling heeft.
 - [The Politics of Convenience](<https://warana.xyz/read/essays/the-politics-of-convenience/>) [EN] Een magnetron geeft consumptiegoederen een stem. Gelukkig voor de fabrikanten neemt hij ook het interview af.
 
-Warana is het door Jan Zuiderveld opgerichte kunstenaarsatelier waar algoritmes een lichaam krijgen.
+warana.xyz is het door Jan Zuiderveld opgerichte kunstenaarsatelier waar algoritmes een lichaam krijgen.
 
 - [Essays](<https://warana.xyz/read/essays/>) [EN]
 - [Bronnen](<https://warana.xyz/read/press/>) [EN]

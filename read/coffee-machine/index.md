@@ -5,7 +5,7 @@ Visual edition: https://warana.xyz/#/coffee
 
 Jan Zuiderveld · 2023
 
-An interactive installation in which a vending machine exercises the right to refuse service. Visitors must convince it that they deserve a coffee, performing the emotional labour traditionally expected of the person behind the counter.
+A performative installation in which a vending machine exercises the right to refuse service. Visitors must convince it that they deserve a coffee, performing the emotional labour traditionally expected of the person behind the counter.
 
 The queue becomes an audience. Strangers watch one another negotiate with an algorithm, discovering how quickly they are willing to adapt their behaviour to the perceived desires of a machine.
 
@@ -67,9 +67,11 @@ It's a coffee machine. You thanked it. You meant it.
 | 2026 | Digital is Forever | KUMU Art Museum | Tallinn (EE) |
 | 2026 | [Triumph of Galatea. Art in the Age of AI](<https://kunstimuuseum.ekm.ee/en/syndmus/triumph-of-galatea-art-in-the-age-of-artificial-intelligence/>) | KUMU Kunstimuuseum | Tallinn (EE) |
 | 2026 | [re:publica](<https://re-publica.com/en/node/10763>) | STATION Berlin | Berlin (DE) |
+| 2026 | The Founding Assembly for Machine Consciousness Research | Lighthaven | Berkeley, CA (US) |
 | 2026 | [Delft Maker Faire 2026](<https://makerfaire.com/yearbook/projects/coffeemachine-2026/>) | Delft Maker Faire | Delft (NL) |
-| 2026 | [KIKK Festival 2026](<https://www.info-lux.com/kikk-festival-namur-2026-reportage-photos/pays/belgique/wallonie/province-de-namur/namur/>) | Le Delta | Namur (BE) |
-| 2025 | [New Food](<https://www.deutsches-museum.de/nuernberg/aktuell/eigensinnige-ki-kaffeemaschine>) | Deutsches Museum Nürnberg | Nürnberg (DE) |
+| 2026 | Semi-permanent installation | California Institute for Machine Consciousness | San Francisco (US) |
+| 2026 | [KIKK Festival Art Trail](<https://www.info-lux.com/kikk-festival-namur-2026-reportage-photos/pays/belgique/wallonie/province-de-namur/namur/>) | Le Delta | Namur (BE) |
+| 2025 | [Eigensinnige Kaffeemaschine](<https://www.deutsches-museum.de/nuernberg/aktuell/eigensinnige-ki-kaffeemaschine>) | Deutsches Museum Nürnberg | Nürnberg (DE) |
 | 2025 | Dutch. More or Less. Contemporary Architecture Design and Digital Culture | Het Nieuwe Instituut | Rotterdam (NL) |
 | 2024 | [Chaos Communication Congress](<https://events.ccc.de/congress/2024/hub/de/project/coffee-machine/>) | Chaos Communication Congress | Hamburg (DE) |
 | 2024 | De Reünie | Radion | Amsterdam (NL) |

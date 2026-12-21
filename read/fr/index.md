@@ -7,7 +7,7 @@ Version visuelle: https://warana.xyz/
 
 Sommaire traduit par un modèle de langage. Les liens [EN] sont en anglais.
 
-Jan Zuiderveld est un artiste et chercheur néerlandais. Dans ses installations interactives, un distributeur refuse de vous servir. Une photocopieuse se permet de retoucher votre dessin. L’audioguide du musée repart avec votre voix.
+Jan Zuiderveld est un artiste et chercheur néerlandais. Dans ses installations performatives, un distributeur refuse de vous servir. Une photocopieuse se permet de retoucher votre dessin. L’audioguide du musée repart avec votre voix.
 
 ## Œuvres
 
@@ -38,7 +38,7 @@ Ces essais ont été rédigés par un modèle de langage à la demande de Jan Zu
 - [The Metabolism of Intelligence](<https://warana.xyz/read/essays/the-metabolism-of-intelligence/>) [EN] Une machine fonctionne avec des déchets, une autre avec du tissu vivant. Quant à l’argent du client, il a un métabolisme.
 - [The Politics of Convenience](<https://warana.xyz/read/essays/the-politics-of-convenience/>) [EN] Un micro-ondes donne la parole aux biens de consommation. Heureusement pour les fabricants, c’est aussi lui qui pose les questions.
 
-Warana est l’atelier fondé par Jan Zuiderveld pour donner un corps aux algorithmes.
+warana.xyz est l’atelier fondé par Jan Zuiderveld pour donner un corps aux algorithmes.
 
 - [Essais](<https://warana.xyz/read/essays/>) [EN]
 - [Sources](<https://warana.xyz/read/press/>) [EN]

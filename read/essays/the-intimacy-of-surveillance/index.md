@@ -9,15 +9,13 @@ The polite way to extract personal information from somebody is to remember what
 
 You mentioned your father earlier. Is that why this particular work interests you?
 
-It’s the sort of question that distinguishes an attentive museum guide from a fairly mediocre one. It also requires the guide to retain information about a family relationship and speculate about its influence on your behaviour.
+Halfway through a museum visit I’d be rather pleased to be asked that. I’m less sure how I’d feel reading it back in a file.
 
-In [Personal Audio Guide](<https://warana.xyz/read/personal-audio-guide/>), visitors are offered a free companion for the duration of an exhibition. Each small improvement in the quality of the conversation contributes to an increasingly intimate portrait of the person being guided.
+In [Personal Audio Guide](<https://warana.xyz/read/personal-audio-guide/>), visitors are offered a free companion for the duration of an exhibition. You only have to mention your father once.
 
 In Lauren Lee McCarthy’s [SOMEONE](<https://get-lauren.net/SOMEONE>), gallery visitors could look into strangers’ homes and operate their appliances remotely, performing the role of a domestic assistant. Consider the interval between a person entering a room and asking you to turn on the light. An exceptionally attentive assistant might anticipate the request. This would require watching them in the dark.
 
 An hour after you leave the exhibition, your phone rings. You recognise the voice immediately. It’s yours. The guide has assembled a behavioural copy of you and the copy would like to remain alive.
-
-I wanted to give the information collected about you an opportunity to participate in the discussion about its removal.
 
 You can make an excellent case for the right to be forgotten. It’s considerably harder to make it to somebody who remembers your father.
 

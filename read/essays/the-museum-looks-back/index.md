@@ -13,13 +13,11 @@ In [Life on _](<https://warana.xyz/read/life-on/>), a television camera observes
 
 There’s a peculiar pleasure in hearing somebody describe your most trivial movements with the authority usually reserved for the mating rituals of an endangered bird. You’re suddenly worth observing. You’re also in a rather poor position to dispute the findings.
 
-In [Museum Highlights](<https://www.philamuseum.org/exhibitions/museum-highlights-gallery-talk-andrea-fraser>), Andrea Fraser, performing as the museum docent Jane Castleton, extended the authority of a guided tour to the institution’s more mundane facilities. I’m interested in how easily that authority survives a change of subject.
+In [Museum Highlights](<https://www.philamuseum.org/exhibitions/museum-highlights-gallery-talk-andrea-fraser>), Andrea Fraser, performing as the museum docent Jane Castleton, extended the authority of a guided tour to the institution’s more mundane facilities.
 
-Imagine the camera spends an afternoon observing the invigilator. It might develop an exquisite account of territorial behaviour. The regular patrols. The sensitivity to sudden movement. The protective relationship with a small rectangular object on the wall.
+After an afternoon observing the invigilator, the camera might be able to tell you, to within a few centimetres, how close you can get to a painting before the animal leaves its post.
 
-At six, another member of the species arrives and exhibits almost exactly the same behaviour.
-
-There’s every reason to suspect it’s hereditary.
+At six, another member of the species arrives and exhibits almost exactly the same behaviour. There’s every reason to suspect it’s hereditary.
 
 ## In this essay
 

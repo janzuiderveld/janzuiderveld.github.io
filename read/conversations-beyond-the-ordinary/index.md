@@ -9,7 +9,7 @@ Three appliances share an office break room. You have to win over the coffee mac
 
 A drawing from the copier and a cup from the coffee machine both fit inside the microwave. There’s the first episode.
 
-Ensemble of three interactive installations with embodied AI
+Ensemble of three performative installations with embodied AI
 
 Honorary Mention, Interactive Art +, Prix Ars Electronica 2024
 

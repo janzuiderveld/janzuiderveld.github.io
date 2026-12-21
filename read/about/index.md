@@ -12,30 +12,20 @@ His work contributes to contemporary debates around machine consciousness, algor
 - [jan@warana.xyz](<mailto:jan@warana.xyz>)
 - [Instagram](<https://www.instagram.com/warana.xyz/>)
 - [Google Scholar](<https://scholar.google.com/citations?user=mTZpgswAAAAJ&hl=en>)
-- [CV (PDF)](<https://warana.xyz/docs/jzuiderveld_CV.pdf?v=c2dc12460660>)
+- [CV (PDF)](<https://warana.xyz/docs/jzuiderveld_CV.pdf?v=b9037316b6ac>)
 - [Artist profile at FACT](<https://www.fact.co.uk/artist/jan-zuiderveld>)
 - [Interviews and references](<https://warana.xyz/read/press/>)
 
-## Warana Studio
+## warana.xyz
 
-warana.xyz is an artistic studio and evolving host organism for embodied algorithms, initiated by artist-researcher Jan Zuiderveld. Grounded in cognitive science and AI, the studio explores the emergence of technological animism: the moment our tools transition from servants into beings. We embed algorithms into physical objects, turning them into living actors that observe, converse, and (mis)behave in interaction.
+warana.xyz is an artistic studio and evolving host organism for embodied algorithms, initiated by artist-researcher Jan Zuiderveld. Working at the intersection of artificial intelligence, behavioural psychology and contemporary installation art, the studio investigates the emergence of technological animism in everyday life.
 
-Our work has been awarded by Ars Electronica and presented across the Netherlands, the United States, China, Canada, Qatar, Portugal, Germany, the United Kingdom, Estonia, Romania, and Switzerland. We share our research through talks and workshops in both academic and art contexts.
+We stage encounters in which humans find themselves negotiating new social relationships with intelligent objects. Our installations explore how humour, vulnerability, authority and apparent autonomy make us attribute agency, aliveness and emotional significance to machines.
+
+Our work has been shown across Europe, Asia and North America. In 2024, Conversations Beyond the Ordinary received an Honorary Mention at the Prix Ars Electronica. We share our research through talks and workshops in both academic and art contexts.
 
 Exhibition loans and commissions  
 [studio@warana.xyz](<mailto:studio@warana.xyz>)
-
-## Approach
-
-Our inquiry into technological animism centers on one question: *what happens when our tools start to gaze back?* To find out, we must first understand what makes something feel alive. Our works are staged encounters, each one testing conditions where perceptions of aliveness might emerge.
-
-Aliveness is not explainable. It's felt. We don’t perceive aliveness by inspecting what something is made of. We infer it from how it behaves: actions that seem directed, responses that carry personality, behaviour that feels authentic. The moment something seems to want, the category shifts.
-
-Traditional interfaces to smart technology break that inference. A screen announces "this is a computer," and that label frames all behaviour as mechanical output. Aliveness is ruled out before interaction begins. This frame holds because the internal processes of digital systems are hard to grasp; we expect anything, so nothing surprises.
-
-Our experiments subvert expected utility, turning familiar tools feral. A photocopier that stops copying to collaborate on your drawings, a camera that narrates your movements like a wildlife documentary. By embodying intelligence in physical technology, we bypass the "just a computer" frame. Sometimes, this results in interactions that slip past logic and create an emotional connection.
-
-These installations are performative probes, completed by the audience. A visitor leans toward a vending machine, whispering, trying to convince it. The machine pauses, deliberates, refuses. They're publicly rehearsing a new social relationship. The work lives in this spectacle: a human genuinely negotiating with an object, an object responding as if it has a position. The tool stops being a servant. It becomes something that holds your gaze.
 
 ## Talks and workshops
 
@@ -47,11 +37,16 @@ In Bucharest, the keynote [Perceiving Aliveness in Embodied AI](<https://cinetic
 
 | Year | Title | Work | Venue | Location |
 | --- | --- | --- | --- | --- |
+| 2026 | [Pre-sense: The Topology of the Unmanifest](<https://www.boundedspace.cn/exhibitions/45?lang=en>) | [Security Machine](<https://warana.xyz/read/security-machine/>) | BOUNDED SPACE, 798 Art District | Beijing (CN) |
+| 2026 | [KIKK Festival Art Trail](<https://www.info-lux.com/kikk-festival-namur-2026-reportage-photos/pays/belgique/wallonie/province-de-namur/namur/>) | [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) | Le Delta | Namur (BE) |
 | 2026 | [Conflux Festival 2026](<https://www.keilecollectief.nl/evenementen/conflux-festival>) | [Vending Machine Organoid](<https://warana.xyz/read/vending-machine-organoid/>) | Keilepand | Rotterdam (NL) |
-| 2026 | The Founding Assembly for Machine Consciousness Research |  | Lighthaven | Berkeley (US) |
+| 2026 | [Hello Worlds!](<https://ars.electronica.art/center/en/conversations-beyond-the-ordinary/>) | [Conversations Beyond the Ordinary](<https://warana.xyz/read/conversations-beyond-the-ordinary/>) | Ars Electronica Center | Linz (AT) |
+| 2026 | Semi-permanent installation | [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) | California Institute for Machine Consciousness | San Francisco (US) |
+| 2026 | Machine Consciousness 0001 | [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) | Lighthaven | Berkeley (US) |
 | 2026 | [Can Meeple Escape the Neurophoria?](<https://www.fact.co.uk/event/can-meeple-escape-the-neurophoria>) | [Life on FACT](<https://warana.xyz/read/life-on/>) and [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) | FACT | Liverpool (UK) |
 | 2026 | [Triumph of Galatea. Art in the Age of AI](<https://kunstimuuseum.ekm.ee/en/syndmus/triumph-of-galatea-art-in-the-age-of-artificial-intelligence/>) | [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) | KUMU Art Museum | Tallinn (EE) |
 | 2025 | [Future Sensing](<https://www.shanghaitech.edu.cn/2025/0507/c9a1110697/page.htm>) |  | AI and Digital Art Lab, ShanghaiTech University | Shanghai (CN) |
+| 2025 | [Eigensinnige Kaffeemaschine](<https://www.deutsches-museum.de/nuernberg/aktuell/eigensinnige-ki-kaffeemaschine>) | [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) | Deutsches Museum Nürnberg | Nürnberg (DE) |
 | 2025 | [Ai or Nay? Artificial vs. Intelligent](<https://www.qatar.northwestern.edu/news/articles/2025/1-mm-ai-or-nay.html>) | [Copy Machine / Dream Machine](<https://warana.xyz/read/copy-machine/>) | The Media Majlis at Northwestern University in Qatar | Doha (QA) |
 | 2025 | Artificial Physical Intelligence |  | Hochschule Luzern | Lucerne (CH) |
 | 2025 | [AI in art Practices and Research Conference](<https://cinetic.arts.ro/en/evenimente/perceiving-aliveness-in-embodied-ai-keynote/>) |  | National University of Theatre and Film | Bucharest (RO) |
@@ -60,8 +55,8 @@ In Bucharest, the keynote [Perceiving Aliveness in Embodied AI](<https://cinetic
 | 2024 | Art in Postreality |  | USC Cinematic Arts | Los Angeles (US) |
 | 2024 | [Ars Electronica Workshops](<https://ars.electronica.art/hope/en/events/artificial-physical-intelligence/>) |  | Ars Electronica | Linz (AT) |
 | 2024 | Flux Festival | [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) | Audrey Irmas Pavilion | Los Angeles (US) |
-| 2024 | GenAI on the fly |  | TU Delft | Delft (NL) |
 | 2024 | Het Einde | [Coffee Machine](<https://warana.xyz/read/coffee-machine/>) & [Copy Machine](<https://warana.xyz/read/copy-machine/>) | De School | Amsterdam (NL) |
+| 2023 | Cinekid Festival | [Copy Machine / Dream Machine](<https://warana.xyz/read/copy-machine/>) | Pathé Noord | Amsterdam (NL) |
 | 2023 | [Waag Futurelab](<https://ddw.nl/nl/programma/archief/2023/over-intelligentie>) |  | Dutch Design Week | Eindhoven (NL) |
 | 2021 | Machine Learning for Creativity and Design |  | NeurIPS | Vancouver (CA) |
 
