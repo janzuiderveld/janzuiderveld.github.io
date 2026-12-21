@@ -12,7 +12,7 @@ Behind the curtains, the conveyor belt moves with the conversation. You give ver
 Interactive installation with a luggage scanner, a conveyor belt and conversational AI
 
 - [Visual edition](<https://warana.xyz/#/security>)
-- [Cutaway drawing](<https://warana.xyz/#/security?photo=1>)
+- [Edited photograph](<https://warana.xyz/#/security?photo=1>)
 
 ## From the visual edition
 
@@ -26,9 +26,9 @@ You give very little away. The belt inches back. You open up a little. It draws 
 
 It begins to form an image of you. You begin to feel seen.
 
-## Cutaway drawing
+## Edited photograph
 
-[Cutaway drawing of Security Machine with a visitor seated in a luggage tray between the curtains.](<https://warana.xyz/assets/security_cutaway-Drq7rbll.svg>)
+[Security Machine with a blue tray on the conveyor and a loudspeaker above the curtains. White-background edit of a photograph from BOUNDED SPACE.](<https://warana.xyz/assets/security-bounded-space-white-LjNAL3MW.png>)
 
 ## Related reading
 

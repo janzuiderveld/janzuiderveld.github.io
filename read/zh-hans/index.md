@@ -11,8 +11,8 @@ Jan Zuiderveld 是荷兰艺术家、研究者。在他的互动装置里，自�
 
 ## 作品
 
-- [Security Machine](<https://warana.xyz/read/security-machine/>) [EN] 行李安检机里的 X 光设备被拆掉了。它请你坐进托盘，跟它聊聊你自己。
 - [Personal Audio Guide](<https://warana.xyz/read/personal-audio-guide/>) [EN] 博物馆免费提供语音导览。离馆一小时后，电话响了。你一下就听出了对方的声音。是你自己的。
+- [Security Machine](<https://warana.xyz/read/security-machine/>) [EN] 行李安检机里的 X 光设备被拆掉了。它请你坐进托盘，跟它聊聊你自己。
 - [B10d13$3L-LLM](<https://warana.xyz/read/biodiesellm/>) [EN] 要让语言模型一直聊下去，需要多少设备？一座小型炼油厂、一台柴油机、一台发电机、几台废旧电脑。还得有个人，肯把它们聊的内容读完。作品由 Gökay Atabek 发起，与 Jan Zuiderveld、Ritsert Mans 合作完成。
 - [Vending Machine Organoid](<https://warana.xyz/read/vending-machine-organoid/>) [EN] 有了自动售货机，店员就下岗了。Xinyi Zhang 和 Jan Zuiderveld 则让人脑细胞到柜台后面上班。顾客的余额随神经组织的电活动而变化。
 - [Life on _](<https://warana.xyz/read/life-on/>) [EN] 一台电视摄像机用野生动物纪录片的口吻，解说展厅里观众的一举一动。它想再靠近一点。能劳驾你推它一把吗？

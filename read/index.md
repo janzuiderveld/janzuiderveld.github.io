@@ -11,8 +11,8 @@ A vending machine exercises the right to refuse service. A photocopier takes lib
 
 ## Works
 
-- [Security Machine](<https://warana.xyz/read/security-machine/>) The luggage scanner has had its X-ray equipment removed. It asks you to sit in the tray and tell it a little about yourself.
 - [Personal Audio Guide](<https://warana.xyz/read/personal-audio-guide/>) The museum offers you a free audio guide. An hour after you leave, your phone rings. You recognise the voice immediately. It’s yours.
+- [Security Machine](<https://warana.xyz/read/security-machine/>) The luggage scanner has had its X-ray equipment removed. It asks you to sit in the tray and tell it a little about yourself.
 - [B10d13$3L-LLM](<https://warana.xyz/read/biodiesellm/>) How much machinery does it take to keep a conversation going? A small refinery, a diesel engine, a dynamo, some discarded computers and a person to ask the next question.
 - [Vending Machine Organoid](<https://warana.xyz/read/vending-machine-organoid/>) The vending machine did away with the shopkeeper. Xinyi Zhang and Jan Zuiderveld have put human brain cells to work behind the counter.
 - [Life on _](<https://warana.xyz/read/life-on/>) A television camera narrates the visitors to an exhibition as if they were wildlife. The camera would like to get a little closer. Would you mind pushing it?

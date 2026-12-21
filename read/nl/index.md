@@ -11,8 +11,8 @@ Jan Zuiderveld is beeldend kunstenaar en onderzoeker uit Nederland. In zijn inte
 
 ## Werken
 
-- [Security Machine](<https://warana.xyz/read/security-machine/>) [EN] De röntgenapparatuur is uit de bagagescanner gehaald. Hij vraagt je in de bak te gaan zitten en iets over jezelf te vertellen.
 - [Personal Audio Guide](<https://warana.xyz/read/personal-audio-guide/>) [EN] Het museum biedt je een gratis audiotour aan. Een uur na je bezoek gaat je telefoon. Je herkent de stem aan de andere kant meteen. Het is de jouwe.
+- [Security Machine](<https://warana.xyz/read/security-machine/>) [EN] De röntgenapparatuur is uit de bagagescanner gehaald. Hij vraagt je in de bak te gaan zitten en iets over jezelf te vertellen.
 - [B10d13$3L-LLM](<https://warana.xyz/read/biodiesellm/>) [EN] Wat heb je nodig om een gesprek tussen taalmodellen gaande te houden? Een raffinaderij, een dieselmotor, een dynamo, afgedankte computers en iemand die de moeite neemt om het gesprek terug te lezen. Een initiatief van Gökay Atabek, in samenwerking met Jan Zuiderveld en Ritsert Mans.
 - [Vending Machine Organoid](<https://warana.xyz/read/vending-machine-organoid/>) [EN] Met de komst van de verkoopautomaat verdween de winkelier. Xinyi Zhang en Jan Zuiderveld hebben nu menselijke hersencellen achter de toonbank aan het werk gezet.
 - [Life on _](<https://warana.xyz/read/life-on/>) [EN] Een televisiecamera doet verslag van het gedrag van museumbezoekers in hun natuurlijke habitat. Hij wil graag wat dichterbij. Zou je hem even willen duwen?

@@ -24,59 +24,6 @@
       "locale": "en_GB"
     },
     {
-      "slug": "security-machine",
-      "title": "Security Machine",
-      "description": "In Security Machine by Jan Zuiderveld, you sit in a luggage tray. A scanner interviews you and moves the belt as you open up or hold back.",
-      "url": "https://warana.xyz/read/security-machine/",
-      "markdown": "https://warana.xyz/read/security-machine/index.md",
-      "kind": "work",
-      "language": "en",
-      "visual": "https://warana.xyz/#/security",
-      "indexable": true,
-      "summary": "The luggage scanner has had its X-ray equipment removed. It asks you to sit in the tray and tell it a little about yourself.",
-      "medium": "Interactive installation with a luggage scanner, a conveyor belt and conversational AI",
-      "year": 2026,
-      "topics": [
-        "security screening",
-        "intimacy",
-        "access",
-        "self-disclosure"
-      ],
-      "creators": [
-        "Jan Zuiderveld"
-      ],
-      "image": {
-        "path": "/assets/security_cutaway-Drq7rbll.svg",
-        "url": "https://warana.xyz/assets/security_cutaway-Drq7rbll.svg",
-        "alt": "Cutaway drawing of Security Machine with a visitor seated in a luggage tray between the curtains."
-      },
-      "references": [
-        {
-          "title": "BOUNDED SPACE · Pre-sense: The Topology of the Unmanifest",
-          "note": "Jan Zuiderveld took part in the group exhibition that concluded the first 798 Multidisciplinary Residency in Beijing.",
-          "url": "https://www.boundedspace.cn/exhibitions/45?lang=en",
-          "works": [
-            "security-machine"
-          ],
-          "event": {
-            "name": "Pre-sense: The Topology of the Unmanifest",
-            "location": "BOUNDED SPACE, Beijing, China",
-            "startDate": "2026-12-19",
-            "endDate": "2027-01-16"
-          }
-        }
-      ],
-      "events": [
-        {
-          "name": "Pre-sense: The Topology of the Unmanifest",
-          "location": "BOUNDED SPACE, Beijing, China",
-          "startDate": "2026-12-19",
-          "endDate": "2027-01-16",
-          "url": "https://www.boundedspace.cn/exhibitions/45?lang=en"
-        }
-      ]
-    },
-    {
       "slug": "personal-audio-guide",
       "title": "Personal Audio Guide",
       "description": "Jan Zuiderveld’s Personal Audio Guide turns a museum visit into a conversation about privacy and consent. The guide calls back in the visitor’s own voice.",
@@ -104,6 +51,59 @@
       },
       "references": [],
       "events": []
+    },
+    {
+      "slug": "security-machine",
+      "title": "Security Machine",
+      "description": "In Security Machine by Jan Zuiderveld, you sit in a luggage tray. A scanner interviews you and moves the belt as you open up or hold back.",
+      "url": "https://warana.xyz/read/security-machine/",
+      "markdown": "https://warana.xyz/read/security-machine/index.md",
+      "kind": "work",
+      "language": "en",
+      "visual": "https://warana.xyz/#/security",
+      "indexable": true,
+      "summary": "The luggage scanner has had its X-ray equipment removed. It asks you to sit in the tray and tell it a little about yourself.",
+      "medium": "Interactive installation with a luggage scanner, a conveyor belt and conversational AI",
+      "year": 2026,
+      "topics": [
+        "security screening",
+        "intimacy",
+        "access",
+        "self-disclosure"
+      ],
+      "creators": [
+        "Jan Zuiderveld"
+      ],
+      "image": {
+        "path": "/assets/security-bounded-space-white-LjNAL3MW.png",
+        "url": "https://warana.xyz/assets/security-bounded-space-white-LjNAL3MW.png",
+        "alt": "Security Machine with a blue tray on the conveyor and a loudspeaker above the curtains. White-background edit of a photograph from BOUNDED SPACE."
+      },
+      "references": [
+        {
+          "title": "BOUNDED SPACE · Pre-sense: The Topology of the Unmanifest",
+          "note": "Jan Zuiderveld took part in the group exhibition that concluded the first 798 Multidisciplinary Residency in Beijing.",
+          "url": "https://www.boundedspace.cn/exhibitions/45?lang=en",
+          "works": [
+            "security-machine"
+          ],
+          "event": {
+            "name": "Pre-sense: The Topology of the Unmanifest",
+            "location": "BOUNDED SPACE, Beijing, China",
+            "startDate": "2026-12-19",
+            "endDate": "2027-01-16"
+          }
+        }
+      ],
+      "events": [
+        {
+          "name": "Pre-sense: The Topology of the Unmanifest",
+          "location": "BOUNDED SPACE, Beijing, China",
+          "startDate": "2026-12-19",
+          "endDate": "2027-01-16",
+          "url": "https://www.boundedspace.cn/exhibitions/45?lang=en"
+        }
+      ]
     },
     {
       "slug": "biodiesellm",
