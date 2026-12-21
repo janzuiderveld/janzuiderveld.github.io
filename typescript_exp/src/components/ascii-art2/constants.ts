@@ -7,7 +7,7 @@ const MOBILE_SCALE_FACTOR = 9;
 const MOBILE_BREAKPOINT_PX = 760;
 const WIDTH_TO_HEIGHT_RATIO = 0.6; // Estimated monospace width/height ratio
 
-const deriveScaleFactor = (viewportWidth?: number, mobileScale = MOBILE_SCALE_FACTOR) => {
+export const deriveScaleFactor = (viewportWidth?: number, mobileScale = MOBILE_SCALE_FACTOR) => {
   const width = viewportWidth ?? (typeof window !== 'undefined'
     ? (window.visualViewport?.width ?? window.innerWidth)
     : undefined);

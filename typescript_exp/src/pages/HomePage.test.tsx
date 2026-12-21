@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import HomePage from './HomePage';
@@ -26,9 +26,34 @@ describe('HomePage', () => {
   });
 
   afterEach(() => {
+    cleanup();
     window.sessionStorage.clear();
+    vi.unstubAllGlobals();
     vi.useRealTimers();
   });
+
+  it.each([[1440,900],[1280,720],[390,844],[320,640]])(
+    'keeps the five-row xyz drawing behind the A at %i by %i',
+    async (width,height) => {
+      vi.stubGlobal('innerWidth',width);
+      vi.stubGlobal('innerHeight',height);
+      render(<HomePage />);
+      await act(async () => { await vi.advanceTimersByTimeAsync(200); });
+      const { textContent, mobileScale } = asciiArtGeneratorSpy.mock.calls.at(-1)![0];
+      const item = (name:string) => textContent.find((t:{name:string}) => t.name === name);
+      const rows = item('title').preRenderedAscii.split('\n');
+      expect(rows).toHaveLength(5);
+      // The centre of WARANA must stay put. Its final row also carries the subtitle dot.
+      expect(rows[0].indexOf('\\')).toBe(3);
+      expect(item('subtitle').text).toBe('.');
+      expect(rows.map((s:string) => s.slice(3 + 55))).toEqual(['x','↑','│ y','\\↗','_\\─→z']);
+      expect(rows[4].length).toBe(63);
+      const cellHeight = width < 760 ? (mobileScale ?? 9) : 13;
+      expect(Math.floor(width / (cellHeight * .6))).toBeGreaterThanOrEqual(rows[4].length + 2);
+      expect(item('about').anchorOffsetY).toBeLessThanOrEqual(Math.ceil(height / cellHeight) - 13);
+      if (height >= 844) expect(item('about').anchorOffsetY).toBe(50);
+    }
+  );
 
   it('lists Security Machine once directly below Personal Audio Guide', async () => {
     render(<HomePage />);

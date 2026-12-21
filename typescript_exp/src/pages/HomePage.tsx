@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import AsciiArtGenerator from '../components/ascii-art2/AsciiArtGenerator';
-import { BLOB_PADDING, getCurrentCharMetrics } from '../components/ascii-art2/constants';
+import { BLOB_PADDING, deriveScaleFactor, getCurrentCharMetrics } from '../components/ascii-art2/constants';
 import type { AsciiLayoutInfo } from '../components/ascii-art2/types';
 import {
   areExhibitionsEqual,
@@ -45,6 +45,12 @@ const HOME_TITLE_ASCII =
 "  \\\\  /__\\  // /–\\ \\|||______//\\\\––––––//| \\ \\|||–\\ \\ \\\n" +
 "   \\\\//  \\\\// /   \\ \\|| ||\\ \\\\ //–––––//||  \\ \\||  \\ \\ \\\n" +
 "    \\/    \\/_/     \\_\\|_|| \\_\\\\/      \\\\||   \\_||   \\_\\_\\";
+// The last two columns of the A cover the origin. Balance the three added
+// columns on the left so the original word and its central dot stay aligned.
+const AXES = ['  x', ' ↑', '│ y', '↗', '─→z'];
+const HOME_TITLE_WITH_AXES = HOME_TITLE_ASCII.split('\n')
+  .map((row, i) => '   ' + row + AXES[i])
+  .join('\n');
 const ABOUT_LINK_LABEL = 'ABOUT';
 const ABOUT_LINK_TEXT = `[${ABOUT_LINK_LABEL}](#/about)`;
 const ABOUT_PADDING_X = 3;
@@ -135,6 +141,10 @@ function HomePage({ compatibilityOverlayActive = false }: HomePageProps) {
   const [narrowShiftRows, setNarrowShiftRows] = useState(0);
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const [windowHeight, setWindowHeight] = useState(window.innerHeight);
+  // The drawing needs 63 grid cells plus a margin on either side.
+  const mobileScale = windowWidth < 351 ? 8 : undefined;
+  const viewportRows = Math.ceil(windowHeight / deriveScaleFactor(windowWidth, mobileScale));
+  const titleToAboutRows = Math.max(14, Math.min(50, viewportRows - 15));
   const asciiContainerRef = useRef<HTMLDivElement | null>(null);
   const introRippleTimeoutRef = useRef<number | null>(null);
   const introRippleAttemptsRef = useRef(0);
@@ -321,7 +331,7 @@ function HomePage({ compatibilityOverlayActive = false }: HomePageProps) {
         // --- Narrow Layout (Anchored - Portrait/Tall Viewport) ---
         // Title is the first element, positioned near the top center
         textItems = [
-          { name: "title", text: "WARANA>", preRenderedAscii: HOME_TITLE_ASCII, x: 0, y: titleOffsetY, centered: true, fontName: 'ascii' },
+          { name: "title", text: "WARANA>", preRenderedAscii: HOME_TITLE_WITH_AXES, x: 0, y: titleOffsetY, centered: true, fontName: 'ascii' },
           {
             name: 'subtitle',
             text: HOME_SUBTITLE,
@@ -345,7 +355,7 @@ function HomePage({ compatibilityOverlayActive = false }: HomePageProps) {
               centered: true,
               anchorTo: isCenterLine ? 'title' : 'about',
               anchorPoint: 'center' as const,
-              anchorOffsetY: isCenterLine ? 50 : line.offsetY,
+              anchorOffsetY: isCenterLine ? titleToAboutRows : line.offsetY,
               alignment: 'center' as const,
               maxWidthPercent: 80
             };
@@ -410,7 +420,7 @@ function HomePage({ compatibilityOverlayActive = false }: HomePageProps) {
       }
     };
   // Rerun this effect when window dimensions change or new exhibition data arrives
-  }, [windowWidth, windowHeight, preRenderedArt, exhibitions, narrowShiftRows]);
+  }, [windowWidth, windowHeight, titleToAboutRows, preRenderedArt, exhibitions, narrowShiftRows]);
 
   return (
     <div style={{
@@ -441,6 +451,7 @@ function HomePage({ compatibilityOverlayActive = false }: HomePageProps) {
         // Pass the dynamically generated textContent
         <AsciiArtGenerator
           textContent={textContent}
+          mobileScale={mobileScale}
           initialScrollOffset={initialScrollOffset ?? undefined}
           onLayoutChange={handleLayoutChange}
           externalContainerRef={asciiContainerRef}
