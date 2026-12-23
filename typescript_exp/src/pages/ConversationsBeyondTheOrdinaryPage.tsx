@@ -5,7 +5,7 @@ import projectText from '../assets/conversations/conversations_text.txt?raw';
 import projectPhoto from '../assets/conversations/pictures/conversations_placeholder-web.png';
 import projectPhotoWebp from '../assets/conversations/pictures/conversations_placeholder-web.webp';
 import projectVideo from '../assets/conversations/pictures/iii_mini_docu-web.mp4';
-import { CONVERSATIONS_ALIGN_DEFAULT } from '../assets/conversations/align';
+import { CONVERSATIONS_ALIGN_DEFAULT, CONVERSATIONS_SUBJECT } from '../assets/conversations/align';
 
 const CONVERSATIONS_VIDEO_ANCHOR_NAME = 'hero-video-0';
 const CONVERSATIONS_PHOTO_ENTRY_ANCHOR_NAME = 'conversations-photo-entry';
@@ -45,7 +45,7 @@ function ConversationsBeyondTheOrdinaryPage() {
       title='Conversations Beyond the Ordinary'
       text={projectText}
       asciiArt={projectAscii}
-      photo={{ src: projectPhoto, webpSrc: projectPhotoWebp, alt: 'Conversations Beyond the Ordinary placeholder' }}
+      photo={{ src: projectPhoto, webpSrc: projectPhotoWebp, alt: 'Conversations Beyond the Ordinary placeholder', subject: CONVERSATIONS_SUBJECT }}
       align={CONVERSATIONS_ALIGN_DEFAULT}
       photoVideos={[
         {
@@ -53,11 +53,8 @@ function ConversationsBeyondTheOrdinaryPage() {
           videoSrc: projectVideo,
           alt: 'Conversations Beyond the Ordinary video',
           position: 'above',
-          widthReference: 'page',
-          widthScale: 0.5,
-          heightRatio: 0.5625,
-          gap: 6,
-          maxHeight: 36,
+          heightRatio: 9 / 16,
+          gap: 5,
           objectFit: 'cover',
           autoplay: true,
           controls: true,

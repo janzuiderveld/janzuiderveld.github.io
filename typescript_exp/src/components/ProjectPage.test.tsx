@@ -1,6 +1,7 @@
 import { act, cleanup, render, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { getCurrentCharMetrics } from './ascii-art2/constants';
 import ProjectPage from './ProjectPage';
 import { PhotorealisticLayout } from './photorealistic/PhotorealisticLayer';
 import { renderTextString } from './ascii-art2/ASCII_text_renderer';
@@ -162,6 +163,52 @@ describe('ProjectPage photo entry targets', () => {
       maxY: 15,
       fixed: false
     });
+  });
+
+  it('gives films and extra photos the edges of the object in the main picture', async () => {
+    const layoutFor = async (width: number) => {
+      vi.stubGlobal('innerWidth', width);
+      photoModeSceneSpy.mockClear();
+      const { unmount } = render(
+        <MemoryRouter initialEntries={['/copy']}>
+          <ProjectPage
+            title="Copy Machine" text="Body copy" asciiArt={'@@@'}
+            photo={{ src: '/photo.png', alt: 'Copy', subject: { size: [100, 100], left: 0.2, right: 0.7, top: 0, bottom: 1 } }}
+            align={{ offsetX: 0, offsetY: 0, scaleX: 1, scaleY: 1 }}
+            photoObjectFit="fill"
+            photoVideos={[{ kind: 'file', videoSrc: '/film.mp4', alt: 'Film', position: 'above', heightRatio: 9 / 16 }]}
+            photoImages={[{ src: '/extra.png', alt: 'Extra', position: 'below', heightRatio: 1.5, gap: 2 }]}
+          />
+        </MemoryRouter>
+      );
+      await waitFor(() => expect(photoModeSceneSpy).toHaveBeenCalled());
+      const { layoutAugmenter } = photoModeSceneSpy.mock.calls.at(-1)![0] as {
+        layoutAugmenter: (layout: PhotorealisticLayout) => PhotorealisticLayout;
+      };
+      unmount();
+      return layoutAugmenter;
+    };
+    // A square frame in pixels, so the object spans exactly 20 to 70 percent of it.
+    const { charWidth, charHeight } = getCurrentCharMetrics();
+    const rows = 40;
+    const columns = rows * charHeight / charWidth;
+    const hero = { minX: 10, maxX: 10 + columns - 1, minY: 100, maxY: 100 + rows - 1, fixed: false };
+    const layout = { rawBounds: { hero }, paddedBounds: { hero } };
+
+    const { rawBounds, paddedBounds } = (await layoutFor(4000))(layout);
+    expect(rawBounds.hero).toBe(hero);
+    for (const name of ['hero-video-0', 'hero-video-image-0']) {
+      expect(rawBounds[name].minX).toBeCloseTo(10 + columns * 0.2);
+      expect(rawBounds[name].maxX + 1).toBeCloseTo(10 + columns * 0.7);
+      expect(paddedBounds[name]).toEqual(rawBounds[name]);
+    }
+    expect(rawBounds['hero-video-0'].maxY).toBeLessThan(hero.minY - 6);
+    expect(rawBounds['hero-video-image-0'].minY).toBe(142);
+
+    const phone = (30 * charWidth);
+    const narrow = (await layoutFor(phone))(layout).rawBounds['hero-video-0'];
+    expect(narrow.maxX + 1).toBeCloseTo(30);
+    vi.unstubAllGlobals();
   });
 
   it('forwards main photo crop insets to the shared photo scene', async () => {

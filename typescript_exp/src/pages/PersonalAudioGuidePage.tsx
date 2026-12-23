@@ -17,6 +17,9 @@ const AUDIO_GUIDE_ALIGN_DEFAULT = {
   stretchY: 1
 } as const;
 
+// Edges of the sign in the main picture, as fractions of the file.
+const AUDIO_GUIDE_SUBJECT = { size: [1536, 2752], left: 0.2443, right: 0.7565, top: 0.1025, bottom: 0.9605 } as const;
+
 const DISPLAY_TITLE = 'PERSONAL AUDIO GUIDE';
 const SALES_REPRESENTATIVE_CALLOUT = calloutText.trimEnd();
 const VIMEO_AUDIO_GUIDE_SRC = 'https://player.vimeo.com/video/1171945928?app_id=122963&autoplay=1&muted=0&loop=1&autopause=0&playsinline=1&title=0&byline=0&portrait=0&controls=1';
@@ -58,17 +61,14 @@ function PersonalAudioGuidePage() {
       hashPathOverride='guide'
       text={audioGuideText}
       asciiArt={audioGuideAscii}
-      photo={{ src: audioGuidePhoto, webpSrc: audioGuidePhotoWebp, alt: 'Personal Audio Guide sign' }}
+      photo={{ src: audioGuidePhoto, webpSrc: audioGuidePhotoWebp, alt: 'Personal Audio Guide sign', subject: AUDIO_GUIDE_SUBJECT }}
       photoVideos={[
         {
           kind: 'embed',
           embedSrc: VIMEO_AUDIO_GUIDE_SRC,
           alt: 'Personal Audio Guide video',
           position: 'above',
-          widthReference: 'page',
-          widthScale: 0.62,
-          heightRatio: 0.5625,
-          maxHeight: 54,
+          heightRatio: 9 / 16,
           gap: 6
         }
       ]}
@@ -77,11 +77,8 @@ function PersonalAudioGuidePage() {
           src: audioGuideGalleryPhoto,
           alt: 'Visitors standing by the Personal Audio Guide installation',
           position: 'below',
-          widthReference: 'page',
-          widthScale: 0.68,
-          heightRatio: 0.7467,
-          maxHeight: 200,
-          gap: 8,
+          heightRatio: 1344 / 1800,
+          gap: 7,
           objectFit: 'contain'
         }
       ]}

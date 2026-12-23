@@ -356,6 +356,32 @@ describe('PhotoModeScene resize centering', () => {
     expect(playSpy).toHaveBeenCalled();
   });
 
+  it('starts only the first film and pauses it when another one plays', async () => {
+    const film = (id: string) => ({
+      id, anchorName: 'hero', mediaType: 'video' as const, kind: 'file' as const, videoSrc: `/${id}.mp4`, alt: id, autoplay: true
+    });
+    render(<PhotoModeScene textContent={[]} photoItems={[film('first'), film('second')]} asciiClickTargets={['hero']} />);
+    playSpy.mockClear();
+    await act(async () => {
+      (window as typeof window & {
+        __projectPhotoMode?: { enter: () => boolean };
+      }).__projectPhotoMode?.enter();
+      vi.runOnlyPendingTimers();
+    });
+
+    const [first, second] = [...document.querySelectorAll('video')];
+    expect(playSpy.mock.contexts).toContain(first);
+    expect(playSpy.mock.contexts).not.toContain(second);
+    expect(second.autoplay).toBe(false);
+
+    pauseSpy.mockClear();
+    fireEvent.play(second);
+    expect(pauseSpy.mock.contexts).toEqual([first]);
+    pauseSpy.mockClear();
+    fireEvent.play(first);
+    expect(pauseSpy.mock.contexts).toEqual([second]);
+  });
+
   it('stops downloading a file video when it leaves the page', async () => {
     const scene = (videoSrc: string) => (
       <PhotoModeScene

@@ -1,11 +1,21 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { normalizePhotoVideoEmbedSrc, primePhotoVideoEmbedPlayback } from './videoPlayback';
+import {
+  normalizePhotoVideoEmbedSrc,
+  pausePhotoVideoEmbed,
+  primePhotoVideoEmbedPlayback,
+  watchPhotoVideoEmbedPlay
+} from './videoPlayback';
 
 type InteractiveEmbedFrameProps = {
   src: string;
   label: string;
   style: CSSProperties;
   isVisible: boolean;
+  // Only one film plays at a time: the first one starts, and any film pauses
+  // when it is no longer the active one.
+  startsFirst?: boolean;
+  isActive?: boolean;
+  onPlay?: () => void;
   onForwardWheel: (event: WheelEvent) => void;
 };
 
@@ -42,12 +52,17 @@ const InteractiveEmbedFrame = ({
   label,
   style,
   isVisible,
+  startsFirst = true,
+  isActive = true,
+  onPlay,
   onForwardWheel
 }: InteractiveEmbedFrameProps) => {
   const frameRef = useRef<HTMLDivElement | null>(null);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const [isInteractive, setIsInteractive] = useState(false);
-  const playbackSrc = useMemo(() => normalizePhotoVideoEmbedSrc(src), [src]);
+  const playbackSrc = useMemo(() => normalizePhotoVideoEmbedSrc(src, startsFirst), [src, startsFirst]);
+  const playStateRef = useRef({ isActive, isInteractive, onPlay });
+  playStateRef.current = { isActive, isInteractive, onPlay };
 
   useEffect(() => {
     const node = frameRef.current;
@@ -75,7 +90,7 @@ const InteractiveEmbedFrame = ({
 
   useEffect(() => {
     const iframe = iframeRef.current;
-    if (!iframe || !isVisible) {
+    if (!iframe || !isVisible || !startsFirst || !isActive) {
       return;
     }
 
@@ -92,7 +107,26 @@ const InteractiveEmbedFrame = ({
       iframe.removeEventListener('load', requestPlayback);
       cancelPlaybackPrime();
     };
-  }, [isVisible, playbackSrc]);
+  }, [isActive, isVisible, playbackSrc, startsFirst]);
+
+  useEffect(() => {
+    const iframe = iframeRef.current;
+    if (!iframe) {
+      return;
+    }
+    return watchPhotoVideoEmbedPlay(iframe, () => {
+      const { isActive, isInteractive, onPlay } = playStateRef.current;
+      // A slow player can still start by itself after the visitor chose another film.
+      if (!isActive && !isInteractive) pausePhotoVideoEmbed(iframe);
+      else onPlay?.();
+    });
+  }, [playbackSrc]);
+
+  useEffect(() => {
+    if (!isActive && iframeRef.current) {
+      pausePhotoVideoEmbed(iframeRef.current);
+    }
+  }, [isActive]);
 
   useEffect(() => {
     if (!isInteractive) {

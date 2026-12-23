@@ -19,6 +19,7 @@
     "check:browsers": "node scripts/check-browser-performance.mjs",
     "check:touch": "node scripts/check-native-touch.mjs",
     "check:peek": "node scripts/check-picture-peek.mjs",
+    "check:alignment": "node scripts/check-media-alignment.mjs",
     "check:transition": "node scripts/check-photo-transition.mjs",
     "check:viewport": "node scripts/check-viewport.mjs",
     "check:updates": "node scripts/check-update-recovery.mjs",

@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { CAMERA_ALIGN_DEFAULT } from '../assets/camera/align';
 import CameraPage from './CameraPage';
 
 const projectPageSpy = vi.fn();
@@ -33,7 +32,8 @@ describe('CameraPage', () => {
           left: number;
         };
       };
-      extraPhotoItems?: Array<{ id: string }>;
+      photoVideos?: unknown[];
+      photoImages?: unknown[];
       photoLayoutAugmenter?: unknown;
       photoCenterOnEnter?: boolean;
       photoInitialScrollTargetId?: string;
@@ -61,58 +61,17 @@ describe('CameraPage', () => {
         left: 0
       }
     }));
-    expect(lastCall.extraPhotoItems).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({ id: 'camera-video' })
-      ])
-    );
-    expect(lastCall.photoLayoutAugmenter).toEqual(expect.any(Function));
+    expect(lastCall.photoVideos).toEqual([
+      expect.objectContaining({ kind: 'embed', embedSrc: expect.stringContaining('1070684213'), position: 'above', heightRatio: 9 / 16 })
+    ]);
+    expect(lastCall.photoImages).toEqual([
+      expect.objectContaining({ src: expect.stringContaining('Symposium_Zuiderveld'), position: 'below', heightRatio: 1302 / 1920 }),
+      expect.objectContaining({ src: expect.stringContaining('Zuiderveld_vanLoon'), position: 'below', heightRatio: 879 / 738 })
+    ]);
+    expect(lastCall.photoLayoutAugmenter).toBeUndefined();
     expect(lastCall.photoCenterOnEnter).toBe(true);
-    expect(lastCall.photoInitialScrollTargetId).toBe('photo-column-0');
+    expect(lastCall.photoInitialScrollTargetId).toBe('hero-video-0');
     expect(lastCall.photoInitialScrollAlignment).toBe('start');
     expect(lastCall.photoInitialScrollPaddingRows).toBe(2);
-  });
-
-  it('keeps the first photo-mode video above the aligned camera image with separation', () => {
-    Object.defineProperty(window, 'innerWidth', {
-      configurable: true,
-      value: 1024
-    });
-    Object.defineProperty(window, 'innerHeight', {
-      configurable: true,
-      value: 768
-    });
-
-    render(<CameraPage />);
-
-    const lastCall = projectPageSpy.mock.calls.at(-1)?.[0] as {
-      photoLayoutAugmenter?: (layout: {
-        rawBounds: Record<string, { minX: number; maxX: number; minY: number; maxY: number; fixed: boolean }>;
-        paddedBounds: Record<string, { minX: number; maxX: number; minY: number; maxY: number; fixed: boolean }>;
-      }) => {
-        rawBounds: Record<string, { minX: number; maxX: number; minY: number; maxY: number; fixed: boolean }>;
-        paddedBounds: Record<string, { minX: number; maxX: number; minY: number; maxY: number; fixed: boolean }>;
-      };
-    };
-
-    const layout = lastCall.photoLayoutAugmenter?.({
-      rawBounds: {
-        hero: {
-          minX: 30,
-          maxX: 60,
-          minY: 45,
-          maxY: 65,
-          fixed: false
-        }
-      },
-      paddedBounds: {}
-    });
-
-    const videoBounds = layout?.rawBounds['photo-column-0'];
-    expect(videoBounds).toBeDefined();
-    const imageTop = Math.floor(45 + CAMERA_ALIGN_DEFAULT.offsetY);
-    const bottomGap = imageTop - (videoBounds?.maxY ?? 0) - 1;
-    expect(bottomGap).toBe(2);
-    expect((videoBounds?.maxY ?? 0) - (videoBounds?.minY ?? 0) + 1).toBeLessThanOrEqual(18);
   });
 });

@@ -1,7 +1,5 @@
 import { render } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { getCurrentCharMetrics, updateCharMetricsForViewport } from '../components/ascii-art2/constants';
-import { resolvePhotoItemPixelRect } from '../components/photorealistic/PhotorealisticLayer';
+import { describe, expect, it, vi } from 'vitest';
 import VendingMachineOrganoidPage from './VendingMachineOrganoidPage';
 
 const projectPageSpy = vi.fn();
@@ -14,11 +12,6 @@ const pageProps = () => {
 };
 
 describe('VendingMachineOrganoidPage', () => {
-  afterEach(() => {
-    projectPageSpy.mockReset();
-    updateCharMetricsForViewport(1280);
-  });
-
   it('uses the approved white-background machine with ASCII matching its cropped proportions', () => {
     const props = pageProps();
     expect(props.photo.src).toContain('vending-white-max-web.jpg');
@@ -82,46 +75,11 @@ describe('VendingMachineOrganoidPage', () => {
     const props = pageProps();
     expect(props.photoVideos).toHaveLength(1);
     expect(props.photoVideos[0].embedSrc).toContain('1179367379');
-    expect(props.photoVideos[0].widthScale).toBeLessThan(props.photoImages[0].widthScale);
+    expect(props.photoVideos[0]).toMatchObject({ position: 'above', heightRatio: 9 / 16 });
     expect(props.photoInitialScrollTargetId).toBe('hero-video-0');
     expect(props.photoInitialScrollAlignment).toBe('start');
     expect(props.photoInitialScrollPaddingRows).toBe(5);
     expect(props.photoCenterOnEnter).toBe(true);
-  });
-
-  it.each([390, 900, 1280])('preserves the ASCII hero geometry and fits the supplemental gallery at %ipx', width => {
-    Object.defineProperty(window, 'innerWidth', { configurable: true, value: width });
-    Object.defineProperty(window, 'innerHeight', { configurable: true, value: 900 });
-    updateCharMetricsForViewport(width);
-    const props = pageProps();
-    const { charWidth, charHeight } = getCurrentCharMetrics();
-    const minX = Math.floor(width / charWidth / 2) - 28;
-    const hero = { minX, maxX: minX + 55, minY: 96, maxY: 137, fixed: false };
-    const rawBounds = {
-      hero,
-      'hero-video-0': { ...hero, minY: 60, maxY: 89 },
-      'hero-video-image-0': { ...hero, minY: 152, maxY: 181 },
-      'hero-video-image-1': { ...hero, minY: 190, maxY: 253 },
-      'hero-video-image-2': { ...hero, minY: 260, maxY: 323 }
-    };
-    const original = structuredClone(rawBounds);
-    const result = props.photoLayoutAugmenter({ rawBounds, paddedBounds: rawBounds });
-    expect(result.rawBounds.hero).toEqual(hero);
-    expect(rawBounds).toEqual(original);
-    let previous = hero;
-    for (const [name, ratio] of [['hero-video-image-0', 2 / 3], ['hero-video-image-1', 1.5], ['hero-video-image-2', 1.5]] as const) {
-      const b = result.rawBounds[name];
-      expect(b.minY).toBe(previous.maxY + 9);
-      expect(Math.abs((b.minX + b.maxX + 1) * charWidth / 2 - width / 2)).toBeLessThanOrEqual(charWidth);
-      expect((b.maxX - b.minX + 1) * charWidth).toBeLessThanOrEqual(width * 0.8);
-      expect(Math.abs((b.maxY - b.minY + 1) * charHeight / ((b.maxX - b.minX + 1) * charWidth) - ratio)).toBeLessThan(0.05);
-      previous = b;
-    }
-    const rect = resolvePhotoItemPixelRect({
-      id: 'hero', anchorName: 'hero', lowSrc: '', highSrc: '', alt: '', ...props.align
-    }, result);
-    expect(rect).toEqual({ left: minX * charWidth, top: 96 * charHeight, width: 56 * charWidth, height: 42 * charHeight });
-    expect(result.rawBounds['hero-video-0'].maxY).toBe(hero.minY - 7);
   });
 
   it('preserves the agreed text and credits', () => {

@@ -26,6 +26,7 @@ function BiodieseLLMPage() {
         src: documentaryMode ? projectPhoto : hoverPhoto,
         webpSrc: documentaryMode ? projectPhotoWebp : hoverPhotoWebp,
         contentInsets: documentaryMode ? undefined : { left: 1 / 6, right: 0.1510416667, top: 0.01953125, bottom: 0.0048828125 },
+        subject: { size: [1920, 1280], left: 0, right: 1, top: 0, bottom: 1 },
         alt: documentaryMode
           ? 'B10d13$3L-LLM by Gökay Atabek at Ars Electronica 2026: installation overview. Photo: Tom Mesic.'
           : 'B10d13$3L-LLM, AI-edited white-background presentation with reconstructed roof, based on a photograph by Tom Mesic.'
@@ -42,10 +43,8 @@ function BiodieseLLMPage() {
           webpSrc: performancePhotoWebp,
           alt: 'B10d13$3L-LLM by Gökay Atabek at Ars Electronica 2026: performance beside the diesel engine. Photo: Tom Mesic.',
           position: 'above',
-          widthReference: 'page',
-          widthScale: 0.8,
           heightRatio: 2 / 3,
-          gap: 4,
+          gap: 11,
           objectFit: 'contain'
         },
         {
@@ -53,10 +52,8 @@ function BiodieseLLMPage() {
           webpSrc: detailPhotoWebp,
           alt: 'B10d13$3L-LLM by Gökay Atabek at Ars Electronica 2026: controls and printed output. Photo: Tom Mesic.',
           position: 'below',
-          widthReference: 'page',
-          widthScale: 0.8,
           heightRatio: 2 / 3,
-          gap: 4,
+          gap: 11,
           objectFit: 'contain'
         }
       ]}

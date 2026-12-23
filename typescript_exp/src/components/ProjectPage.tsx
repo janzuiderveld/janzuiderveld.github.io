@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { getCurrentCharMetrics } from './ascii-art2/constants';
-import { TextBounds, TextContentItem } from './ascii-art2/types';
+import { TextContentItem } from './ascii-art2/types';
 import type { FontName } from './ascii-art2/ASCII_text_renderer';
 import PhotoModeScene, { type PhotoModeTransformResolver } from './photorealistic/PhotoModeScene';
 import {
@@ -9,6 +9,8 @@ import {
   PhotoLayerItem,
   PhotorealisticLayout
 } from './photorealistic/PhotorealisticLayer';
+import { resolveVisibleBounds, stackAroundPicture, type PictureSubject } from './photorealistic/supplementalLayout';
+import { getViewportSize } from '../utils/viewport';
 
 type PhotoAlign = {
   offsetX: number;
@@ -23,13 +25,10 @@ type ObjectFitMode = 'contain' | 'cover' | 'fill' | 'none' | 'scale-down';
 
 type SupplementalMediaConfig = {
   position?: 'above' | 'below';
-  widthReference?: 'anchor' | 'page';
-  heightRatio?: number;
-  widthScale?: number;
-  minHeight?: number;
-  maxHeight?: number;
+  // Height divided by width of the film or photo. Its width follows the main picture.
+  heightRatio: number;
+  // Empty rows between this item and the one before it, counted from visible edges.
   gap?: number;
-  offsetRows?: number;
 };
 
 type ProjectImageConfig = SupplementalMediaConfig & {
@@ -92,6 +91,8 @@ type ProjectPageProps = {
       alt: string;
       filter?: string;
       contentInsets?: PhotoContentInsets;
+      // Where the object sits in the file. Needed when the page has films or extra photos.
+      subject?: PictureSubject;
       hoverClipPath?: string;
     }
     | {
@@ -130,10 +131,7 @@ type ProjectPageProps = {
   photoCenterOnEnter?: boolean | 'always';
 };
 
-const DEFAULT_VIDEO_HEIGHT_RATIO = 0.35;
-const DEFAULT_VIDEO_MIN_HEIGHT = 10;
-const DEFAULT_VIDEO_MAX_HEIGHT = 60;
-const DEFAULT_VIDEO_GAP = 4;
+const DEFAULT_MEDIA_GAP = 6;
 const COMPACT_LAYOUT_QUERY = '(max-width: 759px), (pointer: coarse)';
 
 const ProjectPage = ({
@@ -190,7 +188,6 @@ const ProjectPage = ({
   const titleCalloutName = 'title-callout';
   const videoAnchorName = `${heroName}-video`;
   const renderedTitle = displayTitle ?? title;
-  const { charWidth, charHeight } = getCurrentCharMetrics();
   const resolvedPhotoAnchorName = photoAnchorName ?? (showHero ? heroName : 'text');
   const mainPhotoItemId = `${title}-main`;
   const resolvedInitialScrollTargetId = photoInitialScrollTargetId ?? resolvedPhotoAnchorName;
@@ -509,100 +506,32 @@ const ProjectPage = ({
       return undefined;
     }
 
-    return (layout: { rawBounds: Record<string, TextBounds>; paddedBounds: Record<string, TextBounds> }) => {
-      const anchorBounds = layout.rawBounds[resolvedPhotoAnchorName];
-      if (!anchorBounds) {
+    return (layout: PhotorealisticLayout) => {
+      const hero = layout.rawBounds[resolvedPhotoAnchorName];
+      if (!hero) {
         return layout;
       }
-
-      const layoutBounds = Object.values(layout.rawBounds);
-      const pageMinX = layoutBounds.length > 0
-        ? Math.min(...layoutBounds.map(bounds => bounds.minX))
-        : anchorBounds.minX;
-      const pageMaxX = layoutBounds.length > 0
-        ? Math.max(...layoutBounds.map(bounds => bounds.maxX))
-        : anchorBounds.maxX;
-
-      const nextRawBounds = { ...layout.rawBounds };
-      const nextPaddedBounds = { ...layout.paddedBounds };
-      const aboveEntries = supplementalEntries.filter(entry => (entry.position ?? 'above') === 'above');
-      const belowEntries = supplementalEntries.filter(entry => (entry.position ?? 'above') === 'below');
-      const baseFrameWidth = anchorBounds.maxX - anchorBounds.minX + 1;
-      const anchorCenterX = Math.round((anchorBounds.minX + anchorBounds.maxX) / 2);
-      const pageFrameWidth = pageMaxX - pageMinX + 1;
-      const pageCenterX = Math.round((pageMinX + pageMaxX) / 2);
-      let aboveEdge = anchorBounds.minY;
-      let belowEdge = anchorBounds.maxY;
-
-      const getFrameMetrics = (entry: typeof supplementalEntries[number]) => {
-        const referenceWidth = entry.widthReference === 'page'
-          ? pageFrameWidth
-          : baseFrameWidth;
-        const centerX = entry.widthReference === 'page'
-          ? pageCenterX
-          : anchorCenterX;
-        const widthScale = entry.widthScale ?? 1;
-        const safeScale = Number.isFinite(widthScale) && widthScale > 0 ? widthScale : 1;
-        return {
-          frameWidth: Math.max(1, Math.round(referenceWidth * safeScale)),
-          centerX
-        };
-      };
-
-      const applyBounds = (
-        entry: typeof supplementalEntries[number],
-        minY: number,
-        frameHeight: number,
-        frameWidth: number,
-        centerX: number
-      ) => {
-        const minX = centerX - Math.floor(frameWidth / 2);
-        const maxX = minX + frameWidth - 1;
-        const bounds: TextBounds = {
-          minX,
-          maxX,
-          minY,
-          maxY: minY + frameHeight - 1,
-          fixed: anchorBounds.fixed
-        };
-        nextRawBounds[entry.anchorName] = bounds;
-        nextPaddedBounds[entry.anchorName] = bounds;
-      };
-
-      aboveEntries.forEach(entry => {
-        const heightRatio = entry.heightRatio ?? DEFAULT_VIDEO_HEIGHT_RATIO;
-        const minHeight = entry.minHeight ?? DEFAULT_VIDEO_MIN_HEIGHT;
-        const maxHeight = entry.maxHeight ?? DEFAULT_VIDEO_MAX_HEIGHT;
-        const gap = entry.gap ?? DEFAULT_VIDEO_GAP;
-        const offsetRows = entry.offsetRows ?? 0;
-        const { frameWidth, centerX } = getFrameMetrics(entry);
-        const targetHeight = Math.round(frameWidth * heightRatio * (charWidth / charHeight));
-        const frameHeight = Math.min(maxHeight, Math.max(minHeight, targetHeight));
-        const minY = aboveEdge - gap - frameHeight + offsetRows;
-        applyBounds(entry, minY, frameHeight, frameWidth, centerX);
-        aboveEdge = minY;
+      const metrics = getCurrentCharMetrics();
+      const isPicture = photo.kind !== 'embed' && photo.kind !== 'file';
+      const picture = resolveVisibleBounds({
+        hero,
+        align,
+        subject: isPicture ? photo.subject : undefined,
+        contentInsets: isPicture ? photo.contentInsets : undefined,
+        objectFit: photoObjectFit,
+        metrics,
+        viewportWidth: getViewportSize().width
       });
-
-      belowEntries.forEach(entry => {
-        const heightRatio = entry.heightRatio ?? DEFAULT_VIDEO_HEIGHT_RATIO;
-        const minHeight = entry.minHeight ?? DEFAULT_VIDEO_MIN_HEIGHT;
-        const maxHeight = entry.maxHeight ?? DEFAULT_VIDEO_MAX_HEIGHT;
-        const gap = entry.gap ?? DEFAULT_VIDEO_GAP;
-        const offsetRows = entry.offsetRows ?? 0;
-        const { frameWidth, centerX } = getFrameMetrics(entry);
-        const targetHeight = Math.round(frameWidth * heightRatio * (charWidth / charHeight));
-        const frameHeight = Math.min(maxHeight, Math.max(minHeight, targetHeight));
-        const minY = belowEdge + gap + 1 + offsetRows;
-        applyBounds(entry, minY, frameHeight, frameWidth, centerX);
-        belowEdge = minY + frameHeight - 1;
-      });
-
+      const media = supplementalEntries.map(({ anchorName, position = 'above', heightRatio, gap = DEFAULT_MEDIA_GAP }) => (
+        { anchorName, position, heightRatio, gap }
+      ));
+      const bounds = stackAroundPicture({ media, picture, fixed: hero.fixed, metrics });
       return {
-        rawBounds: nextRawBounds,
-        paddedBounds: nextPaddedBounds
+        rawBounds: { ...layout.rawBounds, ...bounds },
+        paddedBounds: { ...layout.paddedBounds, ...bounds }
       };
     };
-  }, [charHeight, charWidth, resolvedPhotoAnchorName, supplementalEntries]);
+  }, [align, photo, photoObjectFit, resolvedPhotoAnchorName, supplementalEntries]);
 
   const combinedLayoutAugmenter = useMemo(() => {
     if (!defaultLayoutAugmenter && !photoLayoutAugmenter) {

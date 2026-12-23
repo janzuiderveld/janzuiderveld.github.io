@@ -39,7 +39,7 @@ describe('ConversationsBeyondTheOrdinaryPage', () => {
       expect.objectContaining({
         kind: 'file',
         position: 'above',
-        widthReference: 'page',
+        heightRatio: 9 / 16,
         videoSrc: expect.stringContaining('iii_mini_docu-web.mp4'),
         autoplay: true,
         controls: true,

@@ -46,6 +46,11 @@ type PhotoVideoFrameProps = {
   item: PhotoVideoItem;
   style: CSSProperties;
   isVisible: boolean;
+  // Only one film plays at a time: the first one starts, and any film pauses
+  // when it is no longer the active one.
+  startsFirst: boolean;
+  isActive: boolean;
+  onPlay: () => void;
   onForwardWheel: (event: WheelEvent) => void;
 };
 
@@ -113,15 +118,17 @@ const parseStoredTransform = (raw: string | null): PhotoTransform | null => {
   }
 };
 
-const PhotoVideoFrame = ({ item, style, isVisible, onForwardWheel }: PhotoVideoFrameProps) => {
+const PhotoVideoFrame = ({ item, style, isVisible, startsFirst, isActive, onPlay, onForwardWheel }: PhotoVideoFrameProps) => {
   const frameRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const isActiveRef = useRef(isActive);
+  isActiveRef.current = isActive;
   const applyPlaybackPreferences = useCallback((node: HTMLVideoElement) => {
     if (item.kind !== 'file') {
       return;
     }
     const shouldMute = Boolean(item.muted);
-    node.autoplay = Boolean(item.autoplay);
+    node.autoplay = Boolean(item.autoplay) && startsFirst;
     node.defaultMuted = shouldMute;
     node.muted = shouldMute;
     node.volume = shouldMute ? 0 : 1;
@@ -130,7 +137,7 @@ const PhotoVideoFrame = ({ item, style, isVisible, onForwardWheel }: PhotoVideoF
     } else {
       node.removeAttribute('muted');
     }
-  }, [item]);
+  }, [item, startsFirst]);
   const handleVideoRef = useCallback((node: HTMLVideoElement | null) => {
     videoRef.current = node;
     if (node) {
@@ -210,9 +217,11 @@ const PhotoVideoFrame = ({ item, style, isVisible, onForwardWheel }: PhotoVideoF
       // Ignore currentTime resets before metadata is ready.
     }
 
-    const playResult = node.play();
-    if (playResult && typeof playResult.catch === 'function') {
-      playResult.catch(() => {});
+    if (startsFirst && isActiveRef.current) {
+      const playResult = node.play();
+      if (playResult && typeof playResult.catch === 'function') {
+        playResult.catch(() => {});
+      }
     }
     return () => {
       node.removeEventListener('loadedmetadata', syncPlaybackPreferences);
@@ -220,7 +229,13 @@ const PhotoVideoFrame = ({ item, style, isVisible, onForwardWheel }: PhotoVideoF
       window.cancelAnimationFrame(syncFrame);
       window.clearTimeout(syncTimeout);
     };
-  }, [applyPlaybackPreferences, isVisible, item.kind]);
+  }, [applyPlaybackPreferences, isVisible, item.kind, startsFirst]);
+
+  useEffect(() => {
+    if (!isActive) {
+      videoRef.current?.pause();
+    }
+  }, [isActive]);
 
   if (item.kind === 'embed') {
     return (
@@ -229,6 +244,9 @@ const PhotoVideoFrame = ({ item, style, isVisible, onForwardWheel }: PhotoVideoF
         label={item.alt}
         style={style}
         isVisible={isVisible}
+        startsFirst={startsFirst}
+        isActive={isActive}
+        onPlay={onPlay}
         onForwardWheel={onForwardWheel}
       />
     );
@@ -259,7 +277,8 @@ const PhotoVideoFrame = ({ item, style, isVisible, onForwardWheel }: PhotoVideoF
           height: '100%',
           objectFit: item.objectFit ?? 'cover'
         }}
-        autoPlay={Boolean(item.autoplay)}
+        autoPlay={Boolean(item.autoplay) && startsFirst}
+        onPlay={onPlay}
         loop={Boolean(item.loop)}
         muted={Boolean(item.muted)}
         onLoadedMetadata={() => {
@@ -328,6 +347,7 @@ const PhotoModeScene = ({
     paddedBounds: {}
   });
   const [showHighRes, setShowHighRes] = useState(false);
+  const [chosenVideoId, setChosenVideoId] = useState<string | null>(null);
   const [photoOpacity, setPhotoOpacity] = useState(0);
   const [photoOpacityTransition, setPhotoOpacityTransition] = useState<string | undefined>(undefined);
   const [whiteInRequest, setWhiteInRequest] = useState<WhiteInRequest | undefined>(undefined);
@@ -1436,6 +1456,9 @@ const PhotoModeScene = ({
     photoImageItems,
     scrollOffset
   ]);
+  useEffect(() => {
+    if (!showPhotoVideos) setChosenVideoId(null);
+  }, [showPhotoVideos]);
   const photoVideoNodes = useMemo(() => {
     if (!showPhotoVideos || photoVideoItems.length === 0) {
       return null;
@@ -1448,6 +1471,7 @@ const PhotoModeScene = ({
 
     const transition = photoLayerTransition ?? (showPhotoVideos ? 'opacity 0.2s ease' : 'opacity 0s');
 
+    const firstVideoId = photoVideoItems[0].id;
     return photoVideoItems.map(item => {
       const boundsMap = item.boundsSource === 'padded' ? mergedPhotoLayout.paddedBounds : mergedPhotoLayout.rawBounds;
       const bounds = boundsMap[item.anchorName];
@@ -1475,6 +1499,9 @@ const PhotoModeScene = ({
           key={item.id}
           item={item}
           isVisible={showPhotoVideos}
+          startsFirst={item.id === firstVideoId}
+          isActive={item.id === (chosenVideoId ?? firstVideoId)}
+          onPlay={() => setChosenVideoId(item.id)}
           onForwardWheel={forwardVideoWheel}
           style={{
             position: 'fixed',
@@ -1493,6 +1520,7 @@ const PhotoModeScene = ({
       );
     });
   }, [
+    chosenVideoId,
     forwardVideoWheel,
     mergedPhotoLayout.paddedBounds,
     mergedPhotoLayout.rawBounds,

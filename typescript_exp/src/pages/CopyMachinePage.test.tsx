@@ -49,11 +49,8 @@ describe('CopyMachinePage', () => {
       expect.objectContaining({
         kind: 'file',
         position: 'above',
-        widthReference: 'page',
-        widthScale: 0.48,
-        heightRatio: 0.5625,
+        heightRatio: 9 / 16,
         gap: 6,
-        maxHeight: 36,
         objectFit: 'cover',
         videoSrc: expect.stringContaining('copy_machine_sequence_720p.mp4'),
         autoplay: true,
@@ -62,11 +59,8 @@ describe('CopyMachinePage', () => {
       expect.objectContaining({
         kind: 'file',
         position: 'below',
-        widthReference: 'page',
-        widthScale: 0.24,
-        heightRatio: 640 / 360,
-        gap: 6,
-        maxHeight: 52,
+        heightRatio: 16 / 9,
+        gap: 4,
         objectFit: 'cover',
         videoSrc: expect.stringContaining('copy_machine_instagram_reel.mp4'),
         loop: true

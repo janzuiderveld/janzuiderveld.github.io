@@ -17,7 +17,7 @@ describe('PersonalAudioGuidePage', () => {
     projectPageSpy.mockReset();
   });
 
-  it('keeps the guide video smaller and tighter than the gallery image below it', () => {
+  it('places the guide video above the sign and the gallery image below it', () => {
     render(
       <MemoryRouter initialEntries={['/guide']}>
         <PersonalAudioGuidePage />
@@ -44,9 +44,8 @@ describe('PersonalAudioGuidePage', () => {
 
     expect(lastCall.photoVideos).toHaveLength(1);
     expect(lastCall.photoImages).toHaveLength(1);
-    expect(lastCall.photoVideos?.[0]?.widthScale).toBeLessThan(lastCall.photoImages?.[0]?.widthScale ?? 0);
-    expect(lastCall.photoVideos?.[0]?.gap).toBeLessThanOrEqual(8);
-    expect(lastCall.photoVideos?.[0]?.maxHeight).toBeLessThanOrEqual(64);
+    expect(lastCall.photoVideos?.[0]).toMatchObject({ position: 'above', heightRatio: 9 / 16 });
+    expect(lastCall.photoImages?.[0]).toMatchObject({ position: 'below', heightRatio: 1344 / 1800 });
     expect(lastCall.photoInitialScrollTargetId).toBe('hero-video-0');
     expect(lastCall.photoInitialScrollAlignment).toBe('start');
     expect(lastCall.photoInitialScrollPaddingRows).toBe(5);
