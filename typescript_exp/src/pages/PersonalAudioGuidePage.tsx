@@ -4,7 +4,8 @@ import { useLocation } from 'react-router-dom';
 import ProjectPage from '../components/ProjectPage';
 import audioGuideText from '../assets/audio-guide/audio_guide_text.txt?raw';
 import audioGuideAscii from '../assets/audio-guide/audio_guide_ascii.txt?raw';
-import audioGuidePhoto from '../assets/audio-guide/sign.png';
+import audioGuidePhoto from '../assets/audio-guide/sign-web.png';
+import audioGuidePhotoWebp from '../assets/audio-guide/sign-web.webp';
 import audioGuideGalleryPhoto from '../assets/audio-guide/guide_gallery.jpg';
 
 const AUDIO_GUIDE_ALIGN_DEFAULT = {
@@ -57,7 +58,7 @@ function PersonalAudioGuidePage() {
       hashPathOverride='guide'
       text={audioGuideText}
       asciiArt={audioGuideAscii}
-      photo={{ src: audioGuidePhoto, alt: 'Personal Audio Guide sign' }}
+      photo={{ src: audioGuidePhoto, webpSrc: audioGuidePhotoWebp, alt: 'Personal Audio Guide sign' }}
       photoVideos={[
         {
           kind: 'embed',

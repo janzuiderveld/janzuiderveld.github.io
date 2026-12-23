@@ -36,8 +36,8 @@ describe('Security Machine', () => {
     expect(props.alignmentKey).toBe('security-bounded-space-white');
     expect(props.photoItems).toEqual([expect.objectContaining({
       anchorName: 'hero',
-      lowSrc: expect.stringContaining('security-bounded-space-white.png'),
-      highSrc: expect.stringContaining('security-bounded-space-white.png'),
+      lowSrc: expect.stringContaining('security-bounded-space-white-web.jpg'),
+      highSrc: expect.stringContaining('security-bounded-space-white-web.jpg'),
       alt: expect.stringMatching(/Security Machine.*tray.*BOUNDED SPACE/i),
       filter: 'brightness(1.01)',
       hoverClipPath: expect.stringMatching(/^polygon\(/),

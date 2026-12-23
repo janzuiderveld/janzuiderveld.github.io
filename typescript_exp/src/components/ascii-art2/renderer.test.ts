@@ -29,20 +29,18 @@ const textPositionCache: TextPositionCacheResult = {
 
 const emptyBlobCache: BlobGridCache = {
   fixed: {
-    grid: [],
+    grid: new Uint8Array(0),
     startX: 0,
     startY: 0,
     width: 0,
-    height: 0,
-    cacheGridWidth: 0
+    height: 0
   },
   scroll: {
-    grid: [],
+    grid: new Uint8Array(0),
     startX: 0,
     startY: 0,
     width: 0,
-    height: 0,
-    cacheGridWidth: 0
+    height: 0
   }
 };
 

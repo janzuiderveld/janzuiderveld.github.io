@@ -4,11 +4,15 @@ import { getCurrentCharMetrics } from '../components/ascii-art2/constants';
 import type { PhotorealisticLayout } from '../components/photorealistic/PhotorealisticLayer';
 import vendingAscii from '../assets/vending/vending_ascii.txt?raw';
 import vendingText from '../assets/vending/vending_text.txt?raw';
-import vendingMachine from '../assets/vending/pictures/vending-white-max.png';
+import vendingMachine from '../assets/vending/pictures/vending-white-max-web.jpg';
+import vendingMachineWebp from '../assets/vending/pictures/vending-white-max-web.webp';
 import vendingInstallation from '../assets/vending/pictures/conflux_installation_Gaiadrr.jpg';
-import vendingVisitor from '../assets/vending/pictures/conflux_visitor_Gaiadrr.jpg';
-import vendingKeypad from '../assets/vending/pictures/conflux_keypad_Gaiadrr.jpg';
+import vendingVisitor from '../assets/vending/pictures/conflux_visitor_Gaiadrr-web.jpg';
+import vendingVisitorWebp from '../assets/vending/pictures/conflux_visitor_Gaiadrr-web.webp';
+import vendingKeypad from '../assets/vending/pictures/conflux_keypad_Gaiadrr-web.jpg';
+import vendingKeypadWebp from '../assets/vending/pictures/conflux_keypad_Gaiadrr-web.webp';
 import { VENDING_ALIGN_DEFAULT } from '../assets/vending/align';
+import { getViewportSize } from '../utils/viewport';
 
 const DISPLAY_TITLE = 'Vending Machine\nOrganoid';
 const VIMEO_VENDING_SRC = 'https://player.vimeo.com/video/1179367379?badge=0&autopause=0&player_id=0&app_id=58479';
@@ -23,8 +27,7 @@ const VENDING_CONTENT_INSETS = {
 
 const augmentVendingPhotoLayout = (layout: PhotorealisticLayout): PhotorealisticLayout => {
   if (typeof window === 'undefined' || !layout.rawBounds.hero) return layout;
-  const viewportWidth = window.visualViewport?.width ?? window.innerWidth;
-  const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+  const { width: viewportWidth, height: viewportHeight } = getViewportSize();
   const { cols } = getGridDimensions(viewportWidth, viewportHeight);
   const { charWidth, charHeight } = getCurrentCharMetrics();
   const rawBounds = { ...layout.rawBounds };
@@ -59,7 +62,7 @@ function VendingMachineOrganoidPage() {
       displayTitle={DISPLAY_TITLE}
       text={vendingText}
       asciiArt={vendingAscii.replace(/^\n+|\n+$/g, '')}
-      photo={{ src: vendingMachine, alt: "Vending Machine Organoid on a white background — based on a photograph by Gaia D'Arrigo", contentInsets: VENDING_CONTENT_INSETS }}
+      photo={{ src: vendingMachine, webpSrc: vendingMachineWebp, alt: "Vending Machine Organoid on a white background — based on a photograph by Gaia D'Arrigo", contentInsets: VENDING_CONTENT_INSETS }}
       align={VENDING_ALIGN_DEFAULT}
       photoAlignmentKey='vending-white-max'
       photoObjectFit='contain'
@@ -89,6 +92,7 @@ function VendingMachineOrganoidPage() {
         },
         {
           src: vendingVisitor,
+          webpSrc: vendingVisitorWebp,
           alt: "Visitor interacting with Vending Machine Organoid at Conflux — photo: Gaia D'Arrigo",
           position: 'below',
           widthReference: 'page',
@@ -100,6 +104,7 @@ function VendingMachineOrganoidPage() {
         },
         {
           src: vendingKeypad,
+          webpSrc: vendingKeypadWebp,
           alt: "Keypad interaction with Vending Machine Organoid at Conflux — photo: Gaia D'Arrigo",
           position: 'below', widthReference: 'page', widthScale: 0.76,
           heightRatio: 1.5, gap: 8, maxHeight: 84, objectFit: 'contain'

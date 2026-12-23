@@ -1,28 +1,24 @@
 import { useCallback, useRef } from 'react';
 import {
-  BLOB_CACHE_GRID_SIZE,
   BLOB_PADDING_MULTIPLIER,
   BLOB_RADIUS,
-  GRID_CELL_SIZE,
   IS_SAFARI,
   SAFARI_BLOB_PADDING_MULTIPLIER
 } from '../constants';
 import {
   BlobCachePlane,
   BlobGridCache,
-  SpatialGrid,
   Size,
   TextPositionCacheResult
 } from '../types';
 import { getGridDimensions } from '../utils';
 
 const createEmptyPlane = (): BlobCachePlane => ({
-  grid: [],
+  grid: new Uint8Array(0),
   startX: 0,
   startY: 0,
   width: 0,
-  height: 0,
-  cacheGridWidth: 0
+  height: 0
 });
 
 const createEmptyBlobCache = (): BlobGridCache => ({
@@ -37,17 +33,32 @@ type PlaneBuildConfig = {
   includeFixed: boolean;
   startY: number;
   height: number;
-  previousPlane: BlobCachePlane;
 };
 
-const buildPlane = ({
+// Half the width of a blob at each row above or below its character.
+const blobProfile = (radius: number) => {
+  const rows: Array<{ dy: number; reach: number }> = [];
+  for (let dy = -BLOB_RADIUS; dy <= BLOB_RADIUS; dy += 1) {
+    let reach = -1;
+    while ((reach + 1) * (reach + 1) + dy * dy * 1.5 < radius * radius) reach += 1;
+    if (reach >= 0) rows.push({ dy, reach });
+  }
+  return rows;
+};
+
+const LAYERS = [
+  { value: 2, profile: blobProfile(BLOB_RADIUS) },
+  // Drawn last: the interior of any blob covers the border of its neighbours.
+  { value: 1, profile: blobProfile(BLOB_RADIUS - 1.5) }
+];
+
+export const buildPlane = ({
   bounds,
   cache,
   cols,
   includeFixed,
   startY,
-  height,
-  previousPlane
+  height
 }: PlaneBuildConfig): BlobCachePlane => {
   if (height <= 0) {
     return createEmptyPlane();
@@ -55,167 +66,47 @@ const buildPlane = ({
 
   const paddingMultiplier = IS_SAFARI ? SAFARI_BLOB_PADDING_MULTIPLIER : BLOB_PADDING_MULTIPLIER;
   const padding = Math.max(1, Math.round(BLOB_RADIUS * paddingMultiplier));
-  const cacheStartX = -padding;
-  const cacheWidth = cols + padding * 2;
-  const gridWidth = Math.ceil(cacheWidth / BLOB_CACHE_GRID_SIZE);
-  const gridHeight = Math.ceil(height / BLOB_CACHE_GRID_SIZE);
-  const totalCells = gridWidth * gridHeight;
-  const nextGrid: (Uint8Array | null)[] = new Array(totalCells).fill(null);
-  const spatialGrid: SpatialGrid = {};
-  const activeCellIndices = new Set<number>();
-  const cellSize = GRID_CELL_SIZE * BLOB_RADIUS;
-  const minEffectiveX = cacheStartX - BLOB_RADIUS;
-  const maxEffectiveX = cacheStartX + cacheWidth + BLOB_RADIUS;
-  const minEffectiveY = startY - BLOB_RADIUS;
-  const maxEffectiveY = startY + height + BLOB_RADIUS;
+  const startX = -padding;
+  const width = cols + padding * 2;
+  const grid = new Uint8Array(width * height);
 
-  const previousGrid = previousPlane.grid;
+  for (const { value, profile } of LAYERS) {
+    // Blobs of characters this close together overlap on every row, so a run of
+    // text can be filled as one span per row.
+    const maxGap = Math.min(...profile.map(({ reach }) => reach)) * 2 + 1;
 
-  for (const textKey in cache) {
-    const textBounds = bounds[textKey];
-    if (!textBounds || textBounds.fixed !== includeFixed) {
-      continue;
-    }
-
-    if (textBounds.maxX < minEffectiveX || textBounds.minX > maxEffectiveX) {
-      continue;
-    }
-
-    if (textBounds.maxY < minEffectiveY || textBounds.minY > maxEffectiveY) {
-      continue;
-    }
-
-    const positions = cache[textKey];
-    for (let index = 0; index < positions.length; index += 1) {
-      const position = positions[index];
-      const effectiveY = position.y;
-
-      if (position.startX < minEffectiveX || position.startX > maxEffectiveX) {
+    for (const textKey in cache) {
+      if (bounds[textKey]?.fixed !== includeFixed) {
         continue;
       }
 
-      if (effectiveY < minEffectiveY || effectiveY > maxEffectiveY) {
-        continue;
-      }
-
-      const spatialX = Math.floor(position.startX / cellSize);
-      const spatialY = Math.floor(effectiveY / cellSize);
-      const spatialKey = `${spatialX},${spatialY}`;
-      if (!spatialGrid[spatialKey]) {
-        spatialGrid[spatialKey] = [];
-      }
-      spatialGrid[spatialKey].push({
-        textKey,
-        x: position.startX,
-        y: effectiveY,
-        fixed: includeFixed
-      });
-
-      const minGX = Math.max(0, Math.floor((position.startX - BLOB_RADIUS - cacheStartX) / BLOB_CACHE_GRID_SIZE));
-      const maxGX = Math.min(gridWidth - 1, Math.floor((position.startX + BLOB_RADIUS - cacheStartX) / BLOB_CACHE_GRID_SIZE));
-      const minGY = Math.max(0, Math.floor((effectiveY - BLOB_RADIUS - startY) / BLOB_CACHE_GRID_SIZE));
-      const maxGY = Math.min(gridHeight - 1, Math.floor((effectiveY + BLOB_RADIUS - startY) / BLOB_CACHE_GRID_SIZE));
-
-      for (let gridY = minGY; gridY <= maxGY; gridY += 1) {
-        const rowOffset = gridY * gridWidth;
-        for (let gridX = minGX; gridX <= maxGX; gridX += 1) {
-          activeCellIndices.add(rowOffset + gridX);
+      const positions = cache[textKey];
+      for (let index = 0; index < positions.length; index += 1) {
+        const { startX: firstX, y } = positions[index];
+        let lastX = firstX;
+        while (
+          index + 1 < positions.length
+          && positions[index + 1].y === y
+          && positions[index + 1].startX >= lastX
+          && positions[index + 1].startX - lastX <= maxGap
+        ) {
+          index += 1;
+          lastX = positions[index].startX;
         }
-      }
-    }
-  }
 
-  if (!activeCellIndices.size) {
-    return {
-      grid: nextGrid,
-      startX: cacheStartX,
-      startY,
-      width: cacheWidth,
-      height,
-      cacheGridWidth: gridWidth
-    };
-  }
-
-  for (const cellIndex of activeCellIndices) {
-    const cellY = Math.floor(cellIndex / gridWidth);
-    const cellX = cellIndex - cellY * gridWidth;
-    let cellArray = previousGrid[cellIndex];
-
-    if (!cellArray || cellArray.length !== BLOB_CACHE_GRID_SIZE * BLOB_CACHE_GRID_SIZE) {
-      cellArray = new Uint8Array(BLOB_CACHE_GRID_SIZE * BLOB_CACHE_GRID_SIZE);
-    } else {
-      cellArray.fill(0);
-    }
-
-    nextGrid[cellIndex] = cellArray;
-
-    const cellWorldX = cacheStartX + cellX * BLOB_CACHE_GRID_SIZE;
-    const cellWorldY = startY + cellY * BLOB_CACHE_GRID_SIZE;
-    const minSpatialX = Math.floor((cellWorldX - BLOB_RADIUS) / cellSize);
-    const maxSpatialX = Math.floor((cellWorldX + BLOB_CACHE_GRID_SIZE + BLOB_RADIUS) / cellSize);
-    const minSpatialY = Math.floor((cellWorldY - BLOB_RADIUS) / cellSize);
-    const maxSpatialY = Math.floor((cellWorldY + BLOB_CACHE_GRID_SIZE + BLOB_RADIUS) / cellSize);
-    const spatialCellsToCheck: string[] = [];
-
-    for (let spatialY = minSpatialY; spatialY <= maxSpatialY; spatialY += 1) {
-      for (let spatialX = minSpatialX; spatialX <= maxSpatialX; spatialX += 1) {
-        const spatialKey = `${spatialX},${spatialY}`;
-        if (spatialGrid[spatialKey]) {
-          spatialCellsToCheck.push(spatialKey);
-        }
-      }
-    }
-
-    if (!spatialCellsToCheck.length) {
-      continue;
-    }
-
-    for (let localY = 0; localY < BLOB_CACHE_GRID_SIZE; localY += 1) {
-      const rowOffset = localY * BLOB_CACHE_GRID_SIZE;
-      const worldY = cellWorldY + localY;
-
-      for (let localX = 0; localX < BLOB_CACHE_GRID_SIZE; localX += 1) {
-        const worldX = cellWorldX + localX;
-        const arrayIndex = rowOffset + localX;
-        let isInterior = false;
-        let isBorder = false;
-
-        for (let spatialIndex = 0; spatialIndex < spatialCellsToCheck.length; spatialIndex += 1) {
-          const positions = spatialGrid[spatialCellsToCheck[spatialIndex]];
-
-          for (let positionIndex = 0; positionIndex < positions.length; positionIndex += 1) {
-            const position = positions[positionIndex];
-            const dx = worldX - position.x;
-            const dy = worldY - position.y;
-            const distanceSquared = dx * dx + dy * dy * 1.5;
-
-            if (distanceSquared < (BLOB_RADIUS - 1.5) * (BLOB_RADIUS - 1.5)) {
-              isInterior = true;
-              break;
-            }
-            if (distanceSquared < BLOB_RADIUS * BLOB_RADIUS) {
-              isBorder = true;
-            }
-          }
-
-          if (isInterior) {
-            break;
+        for (const { dy, reach } of profile) {
+          const row = y + dy - startY;
+          const from = Math.max(0, firstX - reach - startX);
+          const to = Math.min(width, lastX + reach + 1 - startX);
+          if (row >= 0 && row < height && from < to) {
+            grid.fill(value, row * width + from, row * width + to);
           }
         }
-
-        cellArray[arrayIndex] = isInterior ? 1 : (isBorder ? 2 : 0);
       }
     }
   }
 
-  return {
-    grid: nextGrid,
-    startX: cacheStartX,
-    startY,
-    width: cacheWidth,
-    height,
-    cacheGridWidth: gridWidth
-  };
+  return { grid, startX, startY, width, height };
 };
 
 export const useBlobCache = (
@@ -223,18 +114,26 @@ export const useBlobCache = (
   size: Size
 ) => {
   const blobGridCache = useRef<BlobGridCache>(createEmptyBlobCache());
-  const spatialGridRef = useRef<SpatialGrid>({});
   const needsRebuildRef = useRef(true);
   const rebuildCacheTimeoutRef = useRef<number | null>(null);
+  const builtForRef = useRef<{ text: TextPositionCacheResult['cache']; cols: number; rows: number } | null>(null);
 
   const buildBlobCache = useCallback(() => {
     if (!size.width || !size.height) {
       blobGridCache.current = createEmptyBlobCache();
+      builtForRef.current = null;
       needsRebuildRef.current = false;
       return;
     }
 
     const { cols, rows } = getGridDimensions(size.width, size.height);
+    const builtFor = builtForRef.current;
+    if (builtFor && builtFor.text === textPositionCache.cache && builtFor.cols === cols && builtFor.rows === rows) {
+      needsRebuildRef.current = false;
+      return;
+    }
+    builtForRef.current = { text: textPositionCache.cache, cols, rows };
+
     const paddingMultiplier = IS_SAFARI ? SAFARI_BLOB_PADDING_MULTIPLIER : BLOB_PADDING_MULTIPLIER;
     const padding = Math.max(1, Math.round(BLOB_RADIUS * paddingMultiplier));
 
@@ -256,8 +155,7 @@ export const useBlobCache = (
       cols,
       includeFixed: true,
       startY: -padding,
-      height: rows + padding * 2,
-      previousPlane: blobGridCache.current.fixed
+      height: rows + padding * 2
     });
 
     const hasScrollContent = scrollMinY !== Number.POSITIVE_INFINITY && scrollMaxY !== Number.NEGATIVE_INFINITY;
@@ -269,8 +167,7 @@ export const useBlobCache = (
       cols,
       includeFixed: false,
       startY: scrollStartY,
-      height: scrollHeight,
-      previousPlane: blobGridCache.current.scroll
+      height: scrollHeight
     });
 
     blobGridCache.current = {
@@ -282,7 +179,6 @@ export const useBlobCache = (
 
   return {
     blobGridCache,
-    spatialGridRef,
     needsRebuildRef,
     rebuildCacheTimeoutRef,
     buildBlobCache

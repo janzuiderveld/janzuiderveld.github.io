@@ -1,7 +1,8 @@
 import ProjectPage from '../components/ProjectPage';
 import projectAscii from '../assets/coffee/coffee_ascii.txt?raw';
 import projectText from '../assets/coffee/coffee_text.txt?raw';
-import projectPhoto from '../assets/coffee/pictures/coffee_placeholder.png';
+import projectPhoto from '../assets/coffee/pictures/coffee_placeholder-web.png';
+import projectPhotoWebp from '../assets/coffee/pictures/coffee_placeholder-web.webp';
 import nieuweInstituutVideo from '../assets/coffee/pictures/Het Nieuwe Instituut (1).mov';
 import { COFFEE_ALIGN_DEFAULT } from '../assets/coffee/align';
 
@@ -13,7 +14,7 @@ function CoffeeMachinePage() {
       title='Coffee Machine'
       text={projectText}
       asciiArt={projectAscii}
-      photo={{ src: projectPhoto, alt: 'Coffee Machine placeholder' }}
+      photo={{ src: projectPhoto, webpSrc: projectPhotoWebp, alt: 'Coffee Machine placeholder' }}
       align={COFFEE_ALIGN_DEFAULT}
       photoVideos={[
         {

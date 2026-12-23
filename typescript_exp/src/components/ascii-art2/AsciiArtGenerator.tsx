@@ -12,7 +12,6 @@ import {
   updateCharMetricsForViewport,
   getCurrentCharMetrics
 } from './constants';
-import { createSinTable, createCosTable, createFastSin, createFastCos } from './utils';
 import { getTextItemKey } from './hooks/useTextPositioning/positioning';
 import { 
   useTextPositioning,
@@ -23,7 +22,8 @@ import {
   useContentHeight,
   useAnimation
 } from './hooks';
-import { calculateCharacter, CharacterPrecomputation } from './renderer';
+import { createFieldRenderer } from './fieldRenderer';
+import { getViewportSize } from '../../utils/viewport';
 import {
   hasHandledAutoWhiteInPage,
   markHandledAutoWhiteInPage,
@@ -112,17 +112,6 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
     pageUrl: initialPageUrl,
     needsWhiteIn: initialAutoWhiteInState.needsWhiteIn
   });
-
-  // Initialize trig tables once to avoid redundant allocations during rerenders
-  const { fastSin, fastCos } = useMemo(() => {
-    const sinTable = createSinTable();
-    const cosTable = createCosTable();
-
-    return {
-      fastSin: createFastSin(sinTable),
-      fastCos: createFastCos(cosTable)
-    };
-  }, []);
 
   // Link state management - Needs to be declared before useTextPositioning
   const [linkPositions, setLinkPositions] = useState<LinkPosition[]>([]);
@@ -702,38 +691,12 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
     startWhiteIn(whiteInRequest.position, { startProgress: whiteInRequest.startProgress });
   }, [startWhiteIn, whiteInRequest]);
 
-  // Character calculation function
-  const characterCalculator = useCallback((
-    x: number,
-    y: number,
-    cols: number,
-    rows: number,
-    aspect: number,
-    time: number,
-    scrollY: number,
-    precomputed: CharacterPrecomputation | null,
-    frameSeed: number,
-    frameNow: number
-  ) => {
-    return calculateCharacter(
-      x,
-      y,
-      cols,
-      rows,
-      aspect,
-      time,
-      textPositionCache,
-      blobGridCache.current,
-      cursorRef,
-      scrollY,
-      fastSin,
-      fastCos,
-      precomputed,
-      frameSeed,
-      frameNow,
-      suppressTextCharacters
-    );
-  }, [blobGridCache, cursorRef, fastCos, fastSin, suppressTextCharacters, textPositionCache]);
+  const drawField = useMemo(() => createFieldRenderer({
+    text: textPositionCache,
+    blobs: blobGridCache,
+    cursor: cursorRef,
+    suppressText: suppressTextCharacters
+  }), [blobGridCache, cursorRef, suppressTextCharacters, textPositionCache]);
 
   const shouldOverlayTextCharacters = useCallback(() => {
     const cursorState = cursorRef.current;
@@ -747,7 +710,7 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
   useAnimation(
     textRef,
     size,
-    characterCalculator,
+    drawField,
     scrollOffsetRef,
     textPositionCache,
     isScrolling,
@@ -762,9 +725,7 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
   // Resize handling
   useEffect(() => {
     const handleResize = () => {
-      // Use visualViewport if available, fallback to innerWidth/Height
-      const width = window.visualViewport?.width ?? window.innerWidth;
-      const height = window.visualViewport?.height ?? window.innerHeight;
+      const { width, height } = getViewportSize();
       updateCharMetricsForViewport(width, mobileScale);
       setSize(previous => resolveMeasuredSize(previous, width, height));
     };

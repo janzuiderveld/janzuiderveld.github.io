@@ -49,9 +49,18 @@ const getGraphemeSegmenter = (): SegmenterLike | null => {
   return graphemeSegmenter;
 };
 
+// Characters that always form a cell of their own: Latin text, dashes, curly
+// quotes, and the line, block and shape characters of the artworks. Text made
+// of these does not need the segmenter, which is slow to create and to run.
+const SINGLE_CELL_TEXT = /^[\t\n\x20-\u02ff\u2010-\u2027\u2500-\u25ff]*$/;
+
 export const segmentGraphemeCells = (input: string): GraphemeCell[] => {
   if (!input) {
     return [];
+  }
+
+  if (SINGLE_CELL_TEXT.test(input)) {
+    return Array.from({ length: input.length }, (_, start) => ({ cell: input[start], start, end: start + 1 }));
   }
 
   const segmenter = getGraphemeSegmenter();

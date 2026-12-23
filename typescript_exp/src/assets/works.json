@@ -12,7 +12,7 @@
     ],
     "description": "In Security Machine by Jan Zuiderveld, you sit in a luggage tray. A scanner interviews you and moves the belt as you open up or hold back.",
     "photo": {
-      "file": "security/pictures/security-bounded-space-white.png",
+      "file": "security/pictures/security-bounded-space-white-web.jpg",
       "label": "Edited photograph",
       "alt": "Security Machine with a blue tray on the conveyor and a loudspeaker above the curtains. White-background edit of a photograph from BOUNDED SPACE."
     },
@@ -57,7 +57,7 @@
     ],
     "description": "B10d13$3L-LLM by Gökay Atabek with Jan Zuiderveld and Ritsert Mans runs language models on homemade biodiesel, making the energy costs of AI visible.",
     "photo": {
-      "file": "biodiesellm/pictures/biodiesellm_ars2026_overview.jpg",
+      "file": "biodiesellm/pictures/biodiesellm_ars2026_overview-web.jpg",
       "alt": "B10d13$3L-LLM at Ars Electronica 2026",
       "credit": "Tom Mesic, Ars Electronica 2026 · CC BY-NC-ND 4.0"
     }
@@ -121,7 +121,7 @@
     "description": "In Coffee Machine (2023) by Jan Zuiderveld, visitors have to persuade a talking vending machine to serve them. The queue becomes an audience.",
     "video": "897392617",
     "photo": {
-      "file": "coffee/pictures/coffee_placeholder.png",
+      "file": "coffee/pictures/coffee_placeholder-web.png",
       "alt": "The vending machine in Coffee Machine"
     }
   },
@@ -140,7 +140,7 @@
     ],
     "description": "Visitors feed hand-drawn sketches into Jan Zuiderveld’s Copy Machine. A modified Xerox photocopier prints its own interpretation of each drawing.",
     "photo": {
-      "file": "copy/pictures/copy_placeholder.png",
+      "file": "copy/pictures/copy_placeholder-web.png",
       "alt": "A modified Xerox photocopier in Copy Machine"
     },
     "film": "copy/pictures/copy_machine_sequence_720p.mp4"
@@ -158,7 +158,7 @@
     "description": "In Jan Zuiderveld’s Microwave, visitors put objects inside a kitchen appliance that interviews them for a live AI-generated podcast about consumer culture.",
     "video": "897392617",
     "photo": {
-      "file": "microwave/pictures/microwave_placeholder.png",
+      "file": "microwave/pictures/microwave_placeholder-web.png",
       "alt": "The microwave oven that hosts a podcast"
     },
     "film": "microwave/pictures/microwave_sample.mp4"
@@ -176,7 +176,7 @@
     "description": "Jan Zuiderveld turns a Big Mouth Billy Bass into a performer. The animatronic fish improvises songs from visitors’ stories in This is not a fish.",
     "video": "1153081771",
     "photo": {
-      "file": "fish/pictures/fish_placeholder.png",
+      "file": "fish/pictures/fish_placeholder-web.png",
       "alt": "An animatronic singing fish mounted on a plaque"
     }
   },
@@ -198,7 +198,7 @@
     ],
     "award": "Honorary Mention, Interactive Art +, Prix Ars Electronica 2024",
     "photo": {
-      "file": "conversations/pictures/conversations_placeholder.png",
+      "file": "conversations/pictures/conversations_placeholder-web.png",
       "alt": "The three machines in Conversations Beyond the Ordinary"
     },
     "film": "conversations/pictures/iii_mini_docu_1080p_AdobeExpress_h264.mp4"
@@ -219,7 +219,7 @@
     ],
     "description": "Shedrick, a talking shed by Jan Zuiderveld at Waking Life 2024, asks visitors what they want before deciding whether to unlock the door.",
     "photo": {
-      "file": "shedrick/pictures/shedrick_placeholder.png",
+      "file": "shedrick/pictures/shedrick_placeholder-web.png",
       "alt": "Shedrick at Waking Life in Portugal"
     }
   }

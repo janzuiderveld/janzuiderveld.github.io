@@ -1,7 +1,8 @@
 import ProjectPage from '../components/ProjectPage';
 import projectAscii from '../assets/copy/copy_ascii.txt?raw';
 import projectText from '../assets/copy/copy_text.txt?raw';
-import projectPhoto from '../assets/copy/pictures/copy_placeholder.png';
+import projectPhoto from '../assets/copy/pictures/copy_placeholder-web.png';
+import projectPhotoWebp from '../assets/copy/pictures/copy_placeholder-web.webp';
 import projectVideo from '../assets/copy/pictures/copy_machine_sequence_720p.mp4';
 import instagramReelVideo from '../assets/copy/pictures/copy_machine_instagram_reel.mp4';
 import technicalPaperPdf from '../assets/copy/Algorithm_Technical_Paper.pdf';
@@ -16,7 +17,7 @@ function CopyMachinePage() {
       title='Copy Machine'
       text={COPY_PAGE_TEXT}
       asciiArt={projectAscii}
-      photo={{ src: projectPhoto, alt: 'Copy Machine placeholder' }}
+      photo={{ src: projectPhoto, webpSrc: projectPhotoWebp, alt: 'Copy Machine placeholder' }}
       align={COPY_ALIGN_DEFAULT}
       photoVideos={[
         {

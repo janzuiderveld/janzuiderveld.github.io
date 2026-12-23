@@ -21,7 +21,7 @@ describe('VendingMachineOrganoidPage', () => {
 
   it('uses the approved white-background machine with ASCII matching its cropped proportions', () => {
     const props = pageProps();
-    expect(props.photo.src).toContain('vending-white-max.png');
+    expect(props.photo.src).toContain('vending-white-max-web.jpg');
     expect(props.photo.filter).toBeUndefined();
     expect(props.photo.contentInsets).toEqual({
       left: 118 / 2304, right: 118 / 2304,
@@ -62,7 +62,7 @@ describe('VendingMachineOrganoidPage', () => {
       heightRatio: 2 / 3, position: 'below', objectFit: 'contain'
     });
     expect(props.photoImages[1]).toMatchObject({
-      src: expect.stringContaining('conflux_visitor_Gaiadrr.jpg'),
+      src: expect.stringContaining('conflux_visitor_Gaiadrr-web.jpg'),
       heightRatio: 1.5, position: 'below', objectFit: 'contain'
     });
   });
@@ -70,7 +70,7 @@ describe('VendingMachineOrganoidPage', () => {
   it('adds the approved keypad portrait without cropping or duplicating the existing monitor photo', () => {
     const photos = pageProps().photoImages.slice(2);
     expect(photos.map((p: {src: string}) => p.src)).toEqual([
-      expect.stringContaining('conflux_keypad_Gaiadrr.jpg')
+      expect.stringContaining('conflux_keypad_Gaiadrr-web.jpg')
     ]);
     for (const photo of photos) {
       expect(photo).toMatchObject({ heightRatio: 1.5, position: 'below', objectFit: 'contain' });

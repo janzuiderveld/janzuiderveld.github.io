@@ -2,7 +2,8 @@ import ProjectPage from '../components/ProjectPage';
 import { PhotorealisticLayout } from '../components/photorealistic/PhotorealisticLayer';
 import projectAscii from '../assets/microwave/microwave_ascii.txt?raw';
 import projectText from '../assets/microwave/microwave_text.txt?raw';
-import projectPhoto from '../assets/microwave/pictures/microwave_placeholder.png';
+import projectPhoto from '../assets/microwave/pictures/microwave_placeholder-web.png';
+import projectPhotoWebp from '../assets/microwave/pictures/microwave_placeholder-web.webp';
 import projectVideo from '../assets/microwave/pictures/microwave_sample.mp4';
 import { MICROWAVE_ALIGN_DEFAULT } from '../assets/microwave/align';
 
@@ -63,7 +64,7 @@ function MicrowavePage() {
       title='Microwave'
       text={projectText}
       asciiArt={projectAscii}
-      photo={{ src: projectPhoto, alt: 'Microwave placeholder' }}
+      photo={{ src: projectPhoto, webpSrc: projectPhotoWebp, alt: 'Microwave placeholder' }}
       align={MICROWAVE_ALIGN_DEFAULT}
       photoVideos={[
         {

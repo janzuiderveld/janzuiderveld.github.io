@@ -1,6 +1,5 @@
 import React from 'react';
 import { 
-  BLOB_CACHE_GRID_SIZE, 
   BORDER_FREQUENCY, 
   CHAR_HEIGHT, 
   HORIZONTAL_PADDING, 
@@ -156,19 +155,11 @@ const readBlobCell = (
     return 0;
   }
 
-  const gridX = (localX / BLOB_CACHE_GRID_SIZE) | 0;
-  const gridY = (localY / BLOB_CACHE_GRID_SIZE) | 0;
-  const cellIndex = gridY * plane.cacheGridWidth + gridX;
-  const cellGrid = cellIndex >= 0 && cellIndex < plane.grid.length ? plane.grid[cellIndex] : null;
-  if (!cellGrid) {
-    return 0;
-  }
-
-  const localCellX = localX % BLOB_CACHE_GRID_SIZE;
-  const localCellY = localY % BLOB_CACHE_GRID_SIZE;
-  return cellGrid[localCellY * BLOB_CACHE_GRID_SIZE + localCellX];
+  return plane.grid[localY * plane.width + localX];
 };
 
+// Defines the character of a single cell. The site draws whole frames with
+// fieldRenderer.ts, whose tests hold it to this function.
 export const calculateCharacter = (
   x: number,
   y: number,

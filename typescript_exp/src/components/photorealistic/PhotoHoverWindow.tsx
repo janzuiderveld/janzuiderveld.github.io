@@ -5,6 +5,7 @@ import {
   PhotorealisticLayout,
   resolvePhotoCropFrameStyle
 } from './PhotorealisticLayer';
+import PhotoImage from './PhotoImage';
 
 type PhotoHoverWindowProps = {
   item: PhotoLayerItem | null;
@@ -163,8 +164,9 @@ const PhotoHoverWindow: React.FC<PhotoHoverWindowProps> = ({
   const isFixed = item.fixed ?? bounds.fixed;
   const cropFrameStyle = resolvePhotoCropFrameStyle(item.contentInsets);
   const image = (
-    <img
+    <PhotoImage
       src={item.highSrc}
+      webpSrc={item.webpSrc}
       alt={item.alt}
       loading="eager"
       decoding="async"

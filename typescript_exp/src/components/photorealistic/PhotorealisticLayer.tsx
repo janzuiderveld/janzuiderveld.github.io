@@ -1,6 +1,7 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { getCurrentCharMetrics } from '../ascii-art2/constants';
 import { TextBounds } from '../ascii-art2/types';
+import PhotoImage from './PhotoImage';
 
 export type PhotoContentInsets = {
   top: number;
@@ -31,6 +32,7 @@ export type PhotoLayerItem =
     mediaType?: 'image';
     lowSrc: string;
     highSrc: string;
+    webpSrc?: string;
     hoverClipPath?: string;
   })
   | (PhotoLayerBase & {
@@ -326,8 +328,9 @@ const PhotorealisticLayer: React.FC<PhotorealisticLayerProps> = ({
       onLoad?: () => void
     ) => {
       const image = (
-        <img
+        <PhotoImage
           src={src}
+          webpSrc={src === item.highSrc ? item.webpSrc : undefined}
           alt={item.alt}
           style={style}
           loading="eager"

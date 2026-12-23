@@ -2,6 +2,8 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import HomePage from './HomePage';
+import { BLOB_PADDING } from '../components/ascii-art2/constants';
+import { buildPlane } from '../components/ascii-art2/hooks/useBlobCache';
 import type { AsciiLayoutInfo } from '../components/ascii-art2/types';
 
 const asciiArtGeneratorSpy = vi.fn();
@@ -107,6 +109,42 @@ describe('HomePage', () => {
         anchorTo: 'work-vending'
       })
     ]);
+  });
+
+  it('heads the works with a centred title in the style of the upcoming list', async () => {
+    render(<HomePage />);
+
+    await act(async () => {
+      vi.advanceTimersByTime(200);
+      await Promise.resolve();
+    });
+
+    const items = asciiArtGeneratorSpy.mock.calls.at(-1)?.[0].textContent as Array<Record<string, unknown>>;
+    const heading = items.findIndex(item => item.name === 'works-heading');
+    const firstWork = items.findIndex(item => item.name === 'work-guide');
+
+    expect(items[heading]).toMatchObject({ text: '==Works==', centered: true, x: 0, anchorTo: 'upcoming' });
+    expect(heading).toBe(firstWork - 1);
+    expect(items[heading].anchorPoint).toBe(items[firstWork].anchorPoint);
+    expect(items[heading].anchorOffsetY).toBe(Number(items[firstWork].anchorOffsetY) - 4);
+
+    // The bottom of a text's bounds lies BLOB_PADDING rows below its last line.
+    const headingRow = BLOB_PADDING + Number(items[heading].anchorOffsetY);
+    const cloud = (y: number) => [{ char: 'x', startX: 0, endX: 1, y }];
+    const bounds = { minX: 0, maxX: 0, minY: 0, maxY: 0, fixed: false };
+    const plane = buildPlane({
+      bounds: { upcoming: bounds, works: bounds },
+      cache: { upcoming: cloud(0), works: cloud(headingRow) } as never,
+      cols: 1,
+      includeFixed: false,
+      startY: 0,
+      height: headingRow
+    });
+    const openRows = Array.from({ length: plane.height }, (_, row) => (
+      plane.grid.subarray(row * plane.width, (row + 1) * plane.width).every(cell => cell === 0)
+    ));
+    // Exactly one row of ASCII always runs between the two clouds.
+    expect(openRows.filter(Boolean)).toHaveLength(1);
   });
 
   it('keeps the upcoming fallback content synchronized with the public event list', async () => {

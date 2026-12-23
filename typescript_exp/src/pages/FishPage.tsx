@@ -4,7 +4,8 @@ import { getGridDimensions } from '../components/ascii-art2/utils';
 import type { PhotorealisticLayout } from '../components/photorealistic/PhotorealisticLayer';
 import fishAscii from '../assets/fish/fish_ascii.txt?raw';
 import fishText from '../assets/fish/fish_text.txt?raw';
-import fishPhoto from '../assets/fish/pictures/fish_placeholder.png';
+import fishPhoto from '../assets/fish/pictures/fish_placeholder-web.png';
+import fishPhotoWebp from '../assets/fish/pictures/fish_placeholder-web.webp';
 import { FISH_ALIGN_DEFAULT } from '../assets/fish/align';
 
 const VIMEO_FISH_SRC = 'https://player.vimeo.com/video/1153081771?autoplay=1&muted=1&loop=1&autopause=0&playsinline=1&title=0&byline=0&portrait=0&controls=1';
@@ -68,6 +69,7 @@ function FishPage() {
       asciiArt={fishAscii}
       photo={{
         src: fishPhoto,
+        webpSrc: fishPhotoWebp,
         alt: 'This is not a fish placeholder',
         contentInsets: FISH_PHOTO_CONTENT_INSETS
       }}

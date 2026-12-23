@@ -34,6 +34,7 @@ type SupplementalMediaConfig = {
 
 type ProjectImageConfig = SupplementalMediaConfig & {
   src: string;
+  webpSrc?: string;
   alt: string;
   filter?: string;
   objectFit?: ObjectFitMode;
@@ -87,6 +88,7 @@ type ProjectPageProps = {
     | {
       kind?: 'image';
       src: string;
+      webpSrc?: string;
       alt: string;
       filter?: string;
       contentInsets?: PhotoContentInsets;
@@ -431,6 +433,7 @@ const ProjectPage = ({
             anchorName: resolvedPhotoAnchorName,
             lowSrc: photo.src,
             highSrc: photo.src,
+            webpSrc: photo.webpSrc,
             alt: photo.alt,
             filter: photo.filter,
             contentInsets: photo.contentInsets,
@@ -451,6 +454,7 @@ const ProjectPage = ({
       anchorName: entry.anchorName,
       lowSrc: entry.src,
       highSrc: entry.src,
+      webpSrc: entry.webpSrc,
       alt: entry.alt,
       filter: entry.filter,
       contentInsets: entry.contentInsets,

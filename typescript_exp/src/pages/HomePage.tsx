@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import AsciiArtGenerator from '../components/ascii-art2/AsciiArtGenerator';
-import { BLOB_PADDING, deriveScaleFactor, getCurrentCharMetrics } from '../components/ascii-art2/constants';
+import { BLOB_PADDING, BLOB_REACH_ROWS, deriveScaleFactor, getCurrentCharMetrics } from '../components/ascii-art2/constants';
 import type { AsciiLayoutInfo } from '../components/ascii-art2/types';
 import {
   areExhibitionsEqual,
@@ -98,6 +98,10 @@ const TITLE_TO_SUBTITLE_OFFSET_Y = -BLOB_PADDING + 0;
 // const TITLE_TO_SUBTITLE_OFFSET_Y = -BLOB_PADDING + 4;
 // const SUBTITLE_TO_UPCOMING_OFFSET_Y = -BLOB_PADDING + 6;
 const ABOUT_TO_UPCOMING_OFFSET_Y = 3;
+const WORKS_HEADING = '==Works==';
+// Leaves a single row of ASCII between the clouds around the upcoming list and the works.
+const UPCOMING_TO_WORKS_OFFSET_Y = BLOB_REACH_ROWS * 2 + 2 - BLOB_PADDING;
+const WORKS_HEADING_TO_FIRST_WORK_ROWS = 4;
 
 const getStableScatterOffset = (key: string) => {
   let hash = 0;
@@ -362,6 +366,8 @@ function HomePage({ compatibilityOverlayActive = false }: HomePageProps) {
           }),
           // Anchor "upcoming" below the center of the about box
           { name: "upcoming", text: upcomingText, x: 0, y: 0, centered: true, anchorTo: "about-burst-bottom", anchorPoint: 'center' as const, anchorOffsetY: ABOUT_TO_UPCOMING_OFFSET_Y, alignment: "center" as const, maxWidthPercent: 80 },
+          // As far above the first work as the upcoming heading is above its first entry
+          { name: "works-heading", text: WORKS_HEADING, x: 0, y: 0, centered: true, anchorTo: "upcoming", anchorPoint: 'bottomRight' as const, anchorOffsetY: UPCOMING_TO_WORKS_OFFSET_Y, alignment: "center" as const },
           // Add individual works anchored one after another, below the center of the previous one
           ...works.map((work, index) => {
             const anchorTo = index === 0 ? "upcoming" : works[index - 1].name;
@@ -374,7 +380,7 @@ function HomePage({ compatibilityOverlayActive = false }: HomePageProps) {
               y: 0,
               anchorTo: anchorTo,
               anchorPoint: isFirstWork ? 'bottomRight' as const : 'center' as const, // Anchor to bottom of upcoming text
-              anchorOffsetY: isFirstWork ? 0 : 15, // Larger gaps for Safari mobile rendering
+              anchorOffsetY: isFirstWork ? UPCOMING_TO_WORKS_OFFSET_Y + WORKS_HEADING_TO_FIRST_WORK_ROWS : 15, // Larger gaps for Safari mobile rendering
               alignment: "center" as const,
               isTitle: false,
               useSmallFont: true

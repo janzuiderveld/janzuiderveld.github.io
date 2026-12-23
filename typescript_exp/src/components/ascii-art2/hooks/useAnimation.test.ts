@@ -1,11 +1,14 @@
-import React, { useCallback, useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { act } from 'react';
 import ReactDOM from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { CharacterGrid } from '../characterGrid';
+import { CHAR_HEIGHT } from '../constants';
+import type { FieldRenderer } from '../fieldRenderer';
 import { LinkPosition, TextPositionCacheResult } from '../types';
 import {
+  renderFrameToPreElement,
   renderRowsToHtml,
-  renderRowsToPreElement,
   shouldCalculateExactFrameCell,
   useAnimation
 } from './useAnimation';
@@ -27,6 +30,22 @@ const makeTextPositionCache = (): TextPositionCacheResult => ({
   gridCols: 4,
   offsetY: 0
 });
+
+const renderRowsToPreElement = (element: HTMLPreElement, cells: string[][], rows: number, cols: number, styles: Map<number, string>, scrolledRow = 0) => {
+  const grid = new CharacterGrid(cols, rows);
+  cells.flat().forEach((char, index) => grid.set(index, char));
+  renderFrameToPreElement(element, grid, styles, scrolledRow);
+};
+
+const perCell = (
+  calculate: (x: number, y: number, cols: number, rows: number, aspect: number, time: number, scrollY: number) => string
+): FieldRenderer => ({ time, aspect, scrolledRow }, grid) => {
+  for (let index = 0; index < grid.codes.length; index++) {
+    const x = index % grid.cols;
+    const y = Math.floor(index / grid.cols);
+    grid.set(index, calculate(x, y, grid.cols, grid.rows, aspect, time, scrolledRow * CHAR_HEIGHT));
+  }
+};
 
 describe('renderRowsToHtml', () => {
   it('escapes generated ascii characters before writing frame HTML', () => {
@@ -62,16 +81,14 @@ describe('renderRowsToHtml', () => {
 
   it('preserves undefined generated cells as literal text when updating cached DOM', () => {
     const pre = document.createElement('pre');
-    const cache = { current: null };
 
-    renderRowsToPreElement(pre, [['A', 'B', 'C']], 1, 3, new Map(), cache);
+    renderRowsToPreElement(pre, [['A', 'B', 'C']], 1, 3, new Map());
     renderRowsToPreElement(
       pre,
       [['A', undefined as unknown as string, 'C']],
       1,
       3,
-      new Map(),
-      cache
+      new Map()
     );
 
     expect(pre.textContent).toBe('AundefinedC');
@@ -79,18 +96,17 @@ describe('renderRowsToHtml', () => {
 
   it('reuses the same DOM nodes between frames when the style map is unchanged', () => {
     const pre = document.createElement('pre');
-    const cache = { current: null };
     const styles = new Map<number, string>([
       [1, '<a href="#/" data-link-url="#/" class="ascii-link">$</a>']
     ]);
 
-    renderRowsToPreElement(pre, [['A', '&', 'C']], 1, 3, styles, cache);
+    renderRowsToPreElement(pre, [['A', '&', 'C']], 1, 3, styles);
     const firstChildNodes = [...pre.childNodes];
     const firstAnchor = pre.querySelector('a');
     expect(pre.textContent).toBe('A&C');
     expect(firstAnchor?.textContent).toBe('&');
 
-    renderRowsToPreElement(pre, [['D', '<', 'F']], 1, 3, styles, cache);
+    renderRowsToPreElement(pre, [['D', '<', 'F']], 1, 3, styles);
 
     expect([...pre.childNodes]).toEqual(firstChildNodes);
     expect(pre.querySelector('a')).toBe(firstAnchor);
@@ -100,16 +116,15 @@ describe('renderRowsToHtml', () => {
 
   it('rebuilds the frame DOM when styled positions change', () => {
     const pre = document.createElement('pre');
-    const cache = { current: null };
 
     renderRowsToPreElement(pre, [['A', 'B']], 1, 2, new Map([
       [0, '<span style="font-weight:bold">$</span>']
-    ]), cache);
+    ]));
     const firstChildNodes = [...pre.childNodes];
 
     renderRowsToPreElement(pre, [['A', 'B']], 1, 2, new Map([
       [1, '<span style="font-weight:bold">$</span>']
-    ]), cache);
+    ]));
 
     expect([...pre.childNodes]).not.toEqual(firstChildNodes);
     expect(pre.textContent).toBe('AB');
@@ -117,15 +132,14 @@ describe('renderRowsToHtml', () => {
 
   it('keeps the styled DOM through a transient empty style map', () => {
     const pre = document.createElement('pre');
-    const cache = { current: null };
 
     renderRowsToPreElement(pre, [['A', 'B', 'C']], 1, 3, new Map([
       [1, '<a href="#/about" data-link-url="#/about" class="ascii-link">$</a>']
-    ]), cache);
+    ]));
     const firstChildNodes = [...pre.childNodes];
     const firstAnchor = pre.querySelector('a');
 
-    renderRowsToPreElement(pre, [['D', 'B', 'F']], 1, 3, new Map(), cache);
+    renderRowsToPreElement(pre, [['D', 'B', 'F']], 1, 3, new Map());
 
     expect([...pre.childNodes]).toEqual(firstChildNodes);
     expect(pre.querySelector('a')).toBe(firstAnchor);
@@ -133,18 +147,16 @@ describe('renderRowsToHtml', () => {
     expect(firstAnchor?.textContent).toBe('B');
   });
 
-  it('keeps the styled DOM when a restarted writer has a fresh cache ref', () => {
+  it('keeps the styled DOM when a restarted writer starts without styles', () => {
     const pre = document.createElement('pre');
-    const firstCache = { current: null };
-    const restartedCache = { current: null };
 
     renderRowsToPreElement(pre, [['A', 'B', 'C']], 1, 3, new Map([
       [1, '<a href="#/about" data-link-url="#/about" class="ascii-link">$</a>']
-    ]), firstCache);
+    ]));
     const firstChildNodes = [...pre.childNodes];
     const firstAnchor = pre.querySelector('a');
 
-    renderRowsToPreElement(pre, [['D', 'B', 'F']], 1, 3, new Map(), restartedCache);
+    renderRowsToPreElement(pre, [['D', 'B', 'F']], 1, 3, new Map());
 
     expect([...pre.childNodes]).toEqual(firstChildNodes);
     expect(pre.querySelector('a')).toBe(firstAnchor);
@@ -154,28 +166,71 @@ describe('renderRowsToHtml', () => {
 
   it('drops stale styled DOM when a transient empty style map no longer matches the same text', () => {
     const pre = document.createElement('pre');
-    const cache = { current: null };
 
     renderRowsToPreElement(pre, [['A', 'B', 'C']], 1, 3, new Map([
       [1, '<a href="#/about" data-link-url="#/about" class="ascii-link">$</a>']
-    ]), cache);
+    ]));
 
-    renderRowsToPreElement(pre, [['D', 'E', 'F']], 1, 3, new Map(), cache);
+    renderRowsToPreElement(pre, [['D', 'E', 'F']], 1, 3, new Map());
 
     expect(pre.querySelector('a')).toBeNull();
     expect([...pre.childNodes]).toHaveLength(1);
     expect(pre.textContent).toBe('DEF');
   });
 
+  it('only replaces the rows whose styled cells moved', () => {
+    const pre = document.createElement('pre');
+    const link = '<a href="#/about">$</a>';
+    const rows = [['A', 'B'], ['C', 'D'], ['E', 'F']];
+
+    renderRowsToPreElement(pre, rows, 3, 2, new Map([[0, link]]));
+    const lastRow = pre.lastChild;
+    renderRowsToPreElement(pre, rows, 3, 2, new Map([[3, link]]));
+
+    expect(pre.innerHTML).toBe('AB\nC<a href="#/about">D</a>\nEF');
+    expect(pre.lastChild).toBe(lastRow);
+  });
+
+  it('moves styled rows along with scrolled text in both directions', () => {
+    const pre = document.createElement('pre');
+    const link = '<a href="#/about">$</a>';
+    const bold = '<b>$</b>';
+    const lines = ['ab', 'cd', 'ef', 'gh', 'ij', 'kl', 'mn'].map(line => [...line]);
+    // Links on document rows 2 and 5, and one fixed bold cell on screen row 0.
+    const render = (top: number) => renderRowsToPreElement(pre, lines.slice(top, top + 4), 4, 2, new Map(
+      [[1, bold], ...[2, 5].map((row): [number, string] => [(row - top) * 2, link]).filter(([key]) => key > 1 && key < 8)] as Array<[number, string]>
+    ), top);
+
+    render(0);
+    const link2 = pre.querySelector('a');
+    render(1);
+    expect(pre.innerHTML).toBe('c<b>d</b>\n<a href="#/about">e</a>f\ngh\nij');
+    expect(pre.querySelector('a')).toBe(link2);
+    render(3);
+    expect(pre.innerHTML).toBe('g<b>h</b>\nij\n<a href="#/about">k</a>l\nmn');
+    render(0);
+    expect(pre.innerHTML).toBe('a<b>b</b>\ncd\n<a href="#/about">e</a>f\ngh');
+  });
+
+  it('puts its nodes back after something else empties the element', () => {
+    const pre = document.createElement('pre');
+    const styles = new Map([[1, '<b>$</b>']]);
+
+    renderRowsToPreElement(pre, [['A', 'B'], ['C', 'D']], 2, 2, styles);
+    pre.innerHTML = '';
+    renderRowsToPreElement(pre, [['A', 'B'], ['C', 'D']], 2, 2, styles);
+
+    expect(pre.innerHTML).toBe('A<b>B</b>\nCD');
+  });
+
   it('does not keep stale styled nodes after a grid size change', () => {
     const pre = document.createElement('pre');
-    const cache = { current: null };
 
     renderRowsToPreElement(pre, [['A', 'B']], 1, 2, new Map([
       [1, '<a href="#/about" data-link-url="#/about" class="ascii-link">$</a>']
-    ]), cache);
+    ]));
 
-    renderRowsToPreElement(pre, [['C', 'D', 'E']], 1, 3, new Map(), cache);
+    renderRowsToPreElement(pre, [['C', 'D', 'E']], 1, 3, new Map());
 
     expect(pre.querySelector('a')).toBeNull();
     expect([...pre.childNodes]).toHaveLength(1);
@@ -261,15 +316,15 @@ describe('useAnimation lifecycle', () => {
       gridCols: 0,
       offsetY: 0
     });
-    const calculateCharacter = useCallback((x: number, y: number, _cols: number, _rows: number, _aspect: number, time: number) => {
+    const drawField = useMemo(() => perCell((x: number, y: number, _cols: number, _rows: number, _aspect: number, time: number) => {
       if (x === 0 && y === 0) onFrame?.(time);
       return marker;
-    }, [marker, onFrame]);
+    }), [marker, onFrame]);
 
     useAnimation(
       preRef,
       { width: 78, height: 26 },
-      calculateCharacter,
+      drawField,
       scrollOffsetRef,
       textPositionCacheRef.current,
       isScrolling,
@@ -294,7 +349,7 @@ describe('useAnimation lifecycle', () => {
       gridCols: 0,
       offsetY: 0
     });
-    const calculateCharacter = useCallback((
+    const drawField = useMemo(() => perCell((
       _x: number,
       _y: number,
       _cols: number,
@@ -306,12 +361,12 @@ describe('useAnimation lifecycle', () => {
       onScrollRead(scrollY);
       scrollOffsetRef.current = 120;
       return 'S';
-    }, [onScrollRead]);
+    }), [onScrollRead]);
 
     useAnimation(
       preRef,
       { width: 78, height: 26 },
-      calculateCharacter,
+      drawField,
       scrollOffsetRef,
       textPositionCacheRef.current,
       isScrolling,
@@ -353,9 +408,9 @@ describe('useAnimation lifecycle', () => {
       gridCols: 10,
       offsetY: 0
     });
-    const calculateCharacter = useCallback((x: number) => (
+    const drawField = useMemo(() => perCell((x: number) => (
       ['A', 'B', 'O', 'U', 'T'][x] ?? 'x'
-    ), []);
+    )), []);
 
     useEffect(() => {
       linkPositionsRef.current = [
@@ -366,7 +421,7 @@ describe('useAnimation lifecycle', () => {
     useAnimation(
       preRef,
       { width: 78, height: 26 },
-      calculateCharacter,
+      drawField,
       scrollOffsetRef,
       textPositionCacheRef.current,
       isScrolling,
@@ -411,12 +466,12 @@ describe('useAnimation lifecycle', () => {
       gridCols: 5,
       offsetY: 0
     });
-    const calculateCharacter = useCallback(() => 'x', []);
+    const drawField = useMemo(() => perCell(() => 'x'), []);
 
     useAnimation(
       preRef,
       { width: 78, height: 26 },
-      calculateCharacter,
+      drawField,
       scrollOffsetRef,
       textPositionCacheRef.current,
       isScrolling,

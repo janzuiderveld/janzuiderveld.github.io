@@ -13,6 +13,7 @@ import PhotoHoverWindow, { getPhotoHoverRadiusPx } from './PhotoHoverWindow';
 import InteractiveEmbedFrame from './InteractiveEmbedFrame';
 import { resolvePhotoItemAtPoint as resolvePhotoItemAtPointer } from './photoHitTest';
 import { supportsHoverInteractions } from '../../utils/browserCapabilities';
+import { getViewportSize } from '../../utils/viewport';
 
 type PhotoState = 'ascii' | 'entering' | 'photo' | 'exiting';
 type PhotoTransform = {
@@ -478,10 +479,7 @@ const PhotoModeScene = ({
       return photoTransform;
     }
 
-    const viewport = {
-      width: window.visualViewport?.width ?? window.innerWidth,
-      height: window.visualViewport?.height ?? window.innerHeight
-    };
+    const viewport = getViewportSize();
     const override = photoModeTransformResolver({
       defaultTransform: photoTransform,
       item: targetItem,

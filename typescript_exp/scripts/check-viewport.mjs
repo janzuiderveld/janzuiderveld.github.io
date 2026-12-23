@@ -68,6 +68,42 @@ for (const engine of engines) {
     }
     assert.deepEqual(errors, []);
     await context.close();
+    // Pinch zoom and Safari's page zoom must not uncover a bar below the last row.
+    for (const zoom of { chrome: ['pinch'], webkit: [0.75, 0.9, 1.15], firefox: [] }[engine]) {
+      const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+      const scale = zoom === 'pinch' ? 1 : zoom;
+      // Page zoom: a window of size / zoom CSS pixels whose lengths are scaled before layout.
+      await page.addInitScript(([width, height, zoom]) => {
+        sessionStorage.setItem('homeIntroRippleSeen', 'true');
+        if (zoom === 1) return;
+        const define = (target, key, value) => Object.defineProperty(target, key, { get: () => value });
+        for (const [target, prefix] of [[window, 'inner'], [visualViewport, '']]) {
+          define(target, prefix ? 'innerWidth' : 'width', width);
+          define(target, prefix ? 'innerHeight' : 'height', height);
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+          document.documentElement.style.zoom = zoom;
+          document.head.append(Object.assign(document.createElement('style'),
+            { textContent: `div[style*="100vh"] { height: ${height}px !important; }` }));
+        });
+      }, [1280 / scale, 800 / scale, scale]);
+      await page.goto(`${base}/#/coffee`, { waitUntil: 'load' });
+      await page.waitForTimeout(2400);
+      if (zoom === 'pinch') {
+        await (await page.context().newCDPSession(page)).send('Input.synthesizePinchGesture',
+          { x: 100, y: 200, scaleFactor: 1.2, gestureSourceType: 'mouse' });
+        await page.waitForTimeout(700);
+      }
+      const { bar, scale: pinched } = await page.evaluate(() => {
+        const text = document.createRange();
+        text.selectNodeContents(document.querySelector('pre'));
+        return { scale: visualViewport.scale, bar: Math.round(document.querySelector('pre').parentElement.getBoundingClientRect().bottom - text.getBoundingClientRect().bottom) };
+      });
+      if (zoom === 'pinch') assert.ok(pinched > 1.1, `${engine}: the pinch gesture did not zoom`);
+      assert.ok(bar <= 1, `${engine} ${zoom}: ${bar}px bar below the last row`);
+      console.log(JSON.stringify({ name: `${engine}-zoom-${zoom}`, bar: Math.max(0, bar) }));
+      await page.close();
+    }
   } finally { await browser.close(); }
 }
 await fs.writeFile(`${output}/results.json`, JSON.stringify(results, null, 2));

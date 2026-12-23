@@ -6,6 +6,7 @@ import AsciiArtGenerator from '../components/ascii-art2/AsciiArtGenerator';
 import { TextContentItem } from '../components/ascii-art2/types';
 import { updateCharMetricsForViewport } from '../components/ascii-art2/constants';
 import { loadCsv } from '../utils/csv';
+import { getViewportSize } from '../utils/viewport';
 import {
   FALLBACK_PRESENTATIONS,
   Presentation,
@@ -42,17 +43,6 @@ const linkLabels = {
   'https://arxiv.org/abs/2601.20546': 'Beyond Divergent Creativity',
   'https://arxiv.org/pdf/2206.01661': 'Style-Content Disentanglement in Language-Image Pretraining',
   'https://arxiv.org/pdf/2111.08462': 'Towards Lightweight Controllable Audio Synthesis'
-};
-
-const getViewportSize = () => {
-  if (typeof window === 'undefined') {
-    return { width: 1200, height: 900 };
-  }
-
-  const width = window.visualViewport?.width ?? window.innerWidth;
-  const height = window.visualViewport?.height ?? window.innerHeight;
-
-  return { width, height };
 };
 
 function AboutPage() {

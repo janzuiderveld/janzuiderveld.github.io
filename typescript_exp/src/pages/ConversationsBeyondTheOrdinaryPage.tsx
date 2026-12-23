@@ -2,7 +2,8 @@ import ProjectPage from '../components/ProjectPage';
 import type { PhotorealisticLayout } from '../components/photorealistic/PhotorealisticLayer';
 import projectAscii from '../assets/conversations/conversations_ascii.txt?raw';
 import projectText from '../assets/conversations/conversations_text.txt?raw';
-import projectPhoto from '../assets/conversations/pictures/conversations_placeholder.png';
+import projectPhoto from '../assets/conversations/pictures/conversations_placeholder-web.png';
+import projectPhotoWebp from '../assets/conversations/pictures/conversations_placeholder-web.webp';
 import projectVideo from '../assets/conversations/pictures/iii_mini_docu_1080p_AdobeExpress_h264.mp4';
 import { CONVERSATIONS_ALIGN_DEFAULT } from '../assets/conversations/align';
 
@@ -44,7 +45,7 @@ function ConversationsBeyondTheOrdinaryPage() {
       title='Conversations Beyond the Ordinary'
       text={projectText}
       asciiArt={projectAscii}
-      photo={{ src: projectPhoto, alt: 'Conversations Beyond the Ordinary placeholder' }}
+      photo={{ src: projectPhoto, webpSrc: projectPhotoWebp, alt: 'Conversations Beyond the Ordinary placeholder' }}
       align={CONVERSATIONS_ALIGN_DEFAULT}
       photoVideos={[
         {

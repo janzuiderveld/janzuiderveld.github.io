@@ -1,32 +1,14 @@
 import { useEffect, useRef } from 'react';
 import {
   FRAME_DURATION,
-  BASE_CHUNK_SIZE,
   CHAR_HEIGHT,
   IS_SAFARI
 } from '../constants';
+import { CharacterGrid } from '../characterGrid';
+import type { FieldRenderer } from '../fieldRenderer';
 import { LinkPosition, Size, TextPositionCacheResult } from '../types';
 import { getGridDimensions } from '../utils';
-import { clearCharacterCache, CharacterPrecomputation } from '../renderer';
-
-type CharacterCalculator = (
-  x: number,
-  y: number,
-  cols: number,
-  rows: number,
-  aspect: number,
-  time: number,
-  scrollY: number,
-  precomputed: CharacterPrecomputation | null,
-  frameSeed: number,
-  frameNow: number
-) => string;
-
-type VisibleTextCell = {
-  x: number;
-  y: number;
-  char: string;
-};
+import { getRowsToFill, measureRowHeight } from '../../../utils/viewport';
 
 const HTML_ESCAPE_PATTERN = /[&<>]/g;
 const HTML_ESCAPE_MAP: Record<string, string> = {
@@ -56,52 +38,34 @@ const stringifyFrameCells = (row: unknown[], start: number = 0, end: number = ro
   return value;
 };
 
-type FrameDomTextSegment = {
-  type: 'text';
-  node: Text;
-  row: number;
+// A run of background characters, or one linked, bold or italic character.
+type FrameDomSegment = {
+  node: Node; // child of the <pre>
+  text: Text; // holds the characters: `node` itself or its only child
+  styled: boolean;
   start: number;
   end: number;
-  suffix: string;
+  value: string;
 };
 
-type FrameDomStyledSegment = {
-  type: 'styled';
-  node: Node;
-  row: number;
-  col: number;
-};
+type StyledCell = { col: number; template: string };
 
-type FrameDomFullTextSegment = {
-  type: 'fullText';
-  node: Text;
-};
-
-type FrameDomSegment = FrameDomTextSegment | FrameDomStyledSegment | FrameDomFullTextSegment;
-
-export type FrameDomCache = {
-  signature: string;
-  rows: number;
-  cols: number;
-  hasStyles: boolean;
+type FrameDomRow = {
+  styles: StyledCell[];
   segments: FrameDomSegment[];
 };
 
-export type FrameDomCacheRef = {
-  current: FrameDomCache | null;
+type FrameDom = {
+  rows: number;
+  cols: number;
+  scrolledRow: number;
+  styleMap: Map<number, string>;
+  domRows: FrameDomRow[];
 };
 
-const frameDomElementCache = new WeakMap<HTMLPreElement, FrameDomCache>();
+const frameDomByElement = new WeakMap<HTMLPreElement, FrameDom>();
 const frameWriterTokenByElement = new WeakMap<HTMLPreElement, number>();
 let nextFrameWriterToken = 0;
-
-const rowsToPlainText = (rowBuffers: string[][], rows: number) => {
-  const lines = new Array(rows);
-  for (let y = 0; y < rows; y++) {
-    lines[y] = stringifyFrameCells(rowBuffers[y]);
-  }
-  return lines.join('\n');
-};
 
 const getVisibleTextCell = (
   textPositionCache: TextPositionCacheResult,
@@ -181,215 +145,308 @@ export const renderRowsToHtml = (
   return lines.join('\n');
 };
 
-const getFrameDomSignature = (
-  rows: number,
-  cols: number,
-  styleMap: Map<number, string>
-) => {
-  if (styleMap.size === 0) {
-    return `${rows}x${cols}|text`;
-  }
+const NO_STYLES: StyledCell[] = [];
 
-  return `${rows}x${cols}|${Array.from(styleMap.entries())
-    .sort(([left], [right]) => left - right)
-    .map(([key, template]) => `${key}:${template}`)
-    .join('|')}`;
-};
-
-const createStyledNode = (template: string, char: string): Node => {
-  const wrapper = document.createElement('template');
-  wrapper.innerHTML = template.replace('$', '');
-  const node = wrapper.content.firstChild;
-
-  if (!node) {
-    return document.createTextNode(char);
-  }
-
-  node.textContent = char;
-  return node;
-};
-
-const updateFrameDomSegments = (
-  rowBuffers: string[][],
-  rows: number,
-  cache: FrameDomCache
-) => {
-  for (const segment of cache.segments) {
-    if (segment.type === 'fullText') {
-      segment.node.nodeValue = rowsToPlainText(rowBuffers, rows);
-      continue;
+const groupStylesByRow = (styleMap: Map<number, string>, rows: number, cols: number) => {
+  const byRow: StyledCell[][] = new Array(rows).fill(NO_STYLES);
+  styleMap.forEach((template, key) => {
+    const row = Math.floor(key / cols);
+    if (row < 0 || row >= rows) {
+      return;
     }
-
-    if (segment.type === 'text') {
-      segment.node.nodeValue = `${stringifyFrameCells(
-        rowBuffers[segment.row],
-        segment.start,
-        segment.end
-      )}${segment.suffix}`;
-      continue;
+    if (byRow[row] === NO_STYLES) {
+      byRow[row] = [];
     }
-
-    segment.node.textContent = stringifyFrameCell(rowBuffers[segment.row][segment.col]);
-  }
+    byRow[row].push({ col: key % cols, template });
+  });
+  byRow.forEach(styles => styles.sort((left, right) => left.col - right.col));
+  return byRow;
 };
 
-const isFrameDomCacheAttached = (
-  element: HTMLPreElement,
-  cache: FrameDomCache
-) => (
-  cache.segments.every(segment => segment.node.parentNode === element)
+const hasSameStyles = (left: StyledCell[], right: StyledCell[]) => (
+  left.length === right.length &&
+  left.every(({ col, template }, index) => col === right[index].col && template === right[index].template)
 );
 
-const attachFrameDomCache = (
-  element: HTMLPreElement,
-  cache: FrameDomCache
-) => {
-  const fragment = document.createDocumentFragment();
-  for (const segment of cache.segments) {
-    fragment.appendChild(segment.node);
+const styledNodes = new Map<string, Node | null>();
+
+const createStyledNode = (template: string, text: Text): Node => {
+  let node = styledNodes.get(template);
+  if (node === undefined) {
+    const wrapper = document.createElement('template');
+    wrapper.innerHTML = template.replace('$', '');
+    node = wrapper.content.firstChild;
+    styledNodes.set(template, node);
   }
+
+  if (!node) {
+    return text;
+  }
+
+  const styled = document.importNode(node, true);
+  styled.appendChild(text);
+  return styled;
+};
+
+// Every row but the last ends with a line break in its final run of characters.
+const readSegment = (
+  grid: CharacterGrid,
+  row: number,
+  { styled, start, end }: Pick<FrameDomSegment, 'styled' | 'start' | 'end'>
+) => (
+  grid.text(row, start, end) + (!styled && end === grid.cols && row < grid.rows - 1 ? '\n' : '')
+);
+
+const createDomRow = (grid: CharacterGrid, row: number, styles: StyledCell[]): FrameDomRow => {
+  const segments: FrameDomSegment[] = [];
+  const addSegment = (start: number, end: number, template?: string) => {
+    const styled = template !== undefined;
+    const value = readSegment(grid, row, { styled, start, end });
+    const text = document.createTextNode(value);
+    segments.push({ node: styled ? createStyledNode(template, text) : text, text, styled, start, end, value });
+  };
+
+  let cursor = 0;
+  for (const { col, template } of styles) {
+    if (col > cursor) {
+      addSegment(cursor, col);
+    }
+    addSegment(col, col + 1, template);
+    cursor = col + 1;
+  }
+  addSegment(cursor, grid.cols);
+
+  return { styles, segments };
+};
+
+const appendDomRow = (parent: Node, domRow: FrameDomRow) => {
+  for (const segment of domRow.segments) {
+    parent.appendChild(segment.node);
+  }
+};
+
+const attachFrameDom = (element: HTMLPreElement, frameDom: FrameDom) => {
+  const fragment = document.createDocumentFragment();
+  frameDom.domRows.forEach(domRow => appendDomRow(fragment, domRow));
   element.replaceChildren(fragment);
 };
 
-const styledFallbackStillMatchesFrame = (
-  rowBuffers: string[][],
-  cache: FrameDomCache
-) => (
-  cache.segments.every(segment => (
-    segment.type !== 'styled' ||
-    stringifyFrameCell(rowBuffers[segment.row]?.[segment.col]) === segment.node.textContent
+// Only touches nodes whose characters changed. Returns false when something
+// outside this module took a node out of the <pre>.
+const updateDomRow = (element: HTMLPreElement, grid: CharacterGrid, domRow: FrameDomRow, row: number) => {
+  let attached = true;
+  for (const segment of domRow.segments) {
+    const value = readSegment(grid, row, segment);
+    if (value !== segment.value) {
+      segment.value = value;
+      segment.text.data = value;
+      attached = attached && segment.node.parentNode === element;
+    }
+  }
+  return attached;
+};
+
+// Scrolled text keeps its nodes: the rows that left on one side of the screen
+// move to the other side, and everything in between stays in place.
+const scrollFrameDom = (element: HTMLPreElement, frameDom: FrameDom, scrolledRow: number) => {
+  const shift = scrolledRow - frameDom.scrolledRow;
+  frameDom.scrolledRow = scrolledRow;
+  if (Math.abs(shift) >= frameDom.rows) {
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+  const split = shift > 0 ? shift : frameDom.rows + shift;
+  const top = frameDom.domRows.slice(0, split);
+  const bottom = frameDom.domRows.slice(split);
+  (shift > 0 ? top : bottom).forEach(domRow => appendDomRow(fragment, domRow));
+  element.insertBefore(fragment, shift > 0 ? null : element.firstChild);
+  frameDom.domRows = [...bottom, ...top];
+};
+
+// Replaces the rows whose links or bold cells moved and leaves the others alone.
+const restyleFrameDom = (element: HTMLPreElement, grid: CharacterGrid, frameDom: FrameDom, styleMap: Map<number, string>) => {
+  const stylesByRow = groupStylesByRow(styleMap, grid.rows, grid.cols);
+  frameDom.styleMap = styleMap;
+  frameDom.domRows = frameDom.domRows.map((current, row) => {
+    if (hasSameStyles(current.styles, stylesByRow[row])) {
+      return current;
+    }
+
+    const next = createDomRow(grid, row, stylesByRow[row]);
+    const first = current.segments[0].node;
+    if (first.parentNode === element) {
+      const fragment = document.createDocumentFragment();
+      appendDomRow(fragment, next);
+      element.insertBefore(fragment, first);
+      current.segments.forEach(({ node }) => node.parentNode?.removeChild(node));
+    }
+    return next;
+  });
+};
+
+// Low zoom levels can report an empty style map for a moment. The styled nodes
+// stay as long as the text they wrap is still in the same cells.
+const keepsStyledCells = (grid: CharacterGrid, frameDom: FrameDom) => (
+  frameDom.domRows.every(({ segments }, row) => (
+    segments.every(segment => !segment.styled || readSegment(grid, row, segment) === segment.value)
   ))
 );
 
-const buildFrameDomCache = (
+export const renderFrameToPreElement = (
   element: HTMLPreElement,
-  rowBuffers: string[][],
-  rows: number,
-  cols: number,
+  grid: CharacterGrid,
   styleMap: Map<number, string>,
-  signature: string
-): FrameDomCache => {
-  const fragment = document.createDocumentFragment();
-  const segments: FrameDomSegment[] = [];
+  scrolledRow: number = 0
+) => {
+  const { rows, cols } = grid;
+  const current = frameDomByElement.get(element);
 
-  if (styleMap.size === 0) {
-    const node = document.createTextNode(rowsToPlainText(rowBuffers, rows));
-    fragment.appendChild(node);
-    segments.push({ type: 'fullText', node });
-    element.replaceChildren(fragment);
-    return { signature, rows, cols, hasStyles: false, segments };
+  if (!current || current.rows !== rows || current.cols !== cols) {
+    const domRows = groupStylesByRow(styleMap, rows, cols).map((styles, row) => createDomRow(grid, row, styles));
+    const frameDom: FrameDom = { rows, cols, scrolledRow, styleMap, domRows };
+    attachFrameDom(element, frameDom);
+    frameDomByElement.set(element, frameDom);
+    return;
   }
 
-  const stylesByRow = new Map<number, Array<{ col: number; template: string }>>();
-  Array.from(styleMap.entries())
-    .sort(([left], [right]) => left - right)
-    .forEach(([key, template]) => {
-      const row = Math.floor(key / cols);
-      const col = key % cols;
-      if (row < 0 || row >= rows || col < 0 || col >= cols) {
-        return;
-      }
-
-      const rowStyles = stylesByRow.get(row) ?? [];
-      rowStyles.push({ col, template });
-      stylesByRow.set(row, rowStyles);
-    });
-
-  const appendTextSegment = (row: number, start: number, end: number, suffix: string) => {
-    if (start === end && !suffix) {
-      return;
+  if (current.styleMap !== styleMap && !(styleMap.size === 0 && keepsStyledCells(grid, current))) {
+    if (current.styleMap.size && styleMap.size) {
+      scrollFrameDom(element, current, scrolledRow);
     }
-
-    const node = document.createTextNode(`${stringifyFrameCells(rowBuffers[row], start, end)}${suffix}`);
-    fragment.appendChild(node);
-    segments.push({
-      type: 'text',
-      node,
-      row,
-      start,
-      end,
-      suffix
-    });
-  };
-
-  for (let row = 0; row < rows; row++) {
-    const rowStyles = stylesByRow.get(row) ?? [];
-    let cursor = 0;
-
-    for (const { col, template } of rowStyles) {
-      appendTextSegment(row, cursor, col, '');
-
-      const node = createStyledNode(template, stringifyFrameCell(rowBuffers[row][col]));
-      fragment.appendChild(node);
-      segments.push({
-        type: 'styled',
-        node,
-        row,
-        col
-      });
-
-      cursor = col + 1;
-    }
-
-    appendTextSegment(row, cursor, cols, row === rows - 1 ? '' : '\n');
+    restyleFrameDom(element, grid, current, styleMap);
   }
+  current.scrolledRow = scrolledRow;
 
-  element.replaceChildren(fragment);
-  return { signature, rows, cols, hasStyles: true, segments };
+  let attached = element.firstChild === (current.domRows[0]?.segments[0].node ?? null);
+  current.domRows.forEach((domRow, row) => {
+    attached = updateDomRow(element, grid, domRow, row) && attached;
+  });
+  if (!attached) {
+    attachFrameDom(element, current);
+  }
 };
 
-export const renderRowsToPreElement = (
-  element: HTMLPreElement,
-  rowBuffers: string[][],
-  rows: number,
-  cols: number,
-  styleMap: Map<number, string>,
-  cacheRef: FrameDomCacheRef
-) => {
-  const signature = getFrameDomSignature(rows, cols, styleMap);
-  const elementCache = frameDomElementCache.get(element) ?? null;
-  const current = cacheRef.current ?? elementCache;
-  const styledFallback = styleMap.size === 0 &&
-    elementCache?.hasStyles &&
-    elementCache.rows === rows &&
-    elementCache.cols === cols
-      ? elementCache
-      : styleMap.size === 0 &&
-        current?.hasStyles &&
-        current.rows === rows &&
-        current.cols === cols
-          ? current
-          : null;
+const BOLD_ITALIC = '<span style="font-weight:bold; font-style:italic; text-shadow: 0px 0px 1px #000;">$</span>';
+const BOLD = '<span style="font-weight:bold; text-shadow: 0px 0px 1px #000;">$</span>';
+const ITALIC = '<span style="font-style:italic;">$</span>';
+const NATIVE_LINK = '<span class="ascii-link native-link-letter">$</span>';
+const linkTemplate = (url: string) => (
+  `<a href="${url}" style="color:rgb(63, 52, 219); text-decoration: underline; cursor: pointer;" data-link-url="${url}" class="ascii-link" target="_blank" onclick="window.open('${url}', '_blank')">$</a>`
+);
 
-  if (styledFallback && styledFallbackStillMatchesFrame(rowBuffers, styledFallback)) {
-    updateFrameDomSegments(rowBuffers, rows, styledFallback);
-    if (!isFrameDomCacheAttached(element, styledFallback)) {
-      attachFrameDomCache(element, styledFallback);
+type TextLayer = {
+  scrolledRow: number;
+  styleMap: Map<number, string>;
+  characters: Array<{ index: number; char: string }>;
+  exact: Uint8Array | null;
+};
+
+// The index range of the positions that fall on rows `first` to `last`.
+const findRows = (positions: Array<{ y: number }>, first: number, last: number): [number, number] => {
+  // Positions are pushed in y-order during text positioning; fall back if unsorted
+  if (positions[0].y > positions[positions.length - 1].y) {
+    return [0, positions.length];
+  }
+
+  const findFirst = (isPast: (y: number) => boolean, from: number) => {
+    let low = from;
+    let high = positions.length;
+    while (low < high) {
+      const mid = (low + high) >> 1;
+      if (isPast(positions[mid].y)) {
+        high = mid;
+      } else {
+        low = mid + 1;
+      }
     }
-    cacheRef.current = styledFallback;
-    frameDomElementCache.set(element, styledFallback);
-    return;
+    return low;
+  };
+
+  const start = findFirst(y => y >= first, 0);
+  return [start, findFirst(y => y > last, start)];
+};
+
+// Everything about the text that depends only on the scrolled row.
+const buildTextLayer = (
+  text: TextPositionCacheResult,
+  { rows, cols }: CharacterGrid,
+  scrolledRow: number,
+  nativeLinkTargets: boolean
+): TextLayer => {
+  const styleMap = new Map<number, string>();
+  const characters: TextLayer['characters'] = [];
+
+  for (const link of text.links) {
+    const y = text.bounds[link.textKey]?.fixed ? link.y : link.y - scrolledRow;
+    if (y < 0 || y >= rows) {
+      continue;
+    }
+    const template = nativeLinkTargets ? NATIVE_LINK : linkTemplate(link.url);
+    for (let x = Math.max(0, link.startX); x <= link.endX && x < cols; x++) {
+      styleMap.set(y * cols + x, template);
+    }
   }
 
-  if (!current || current.signature !== signature) {
-    const nextCache = buildFrameDomCache(element, rowBuffers, rows, cols, styleMap, signature);
-    cacheRef.current = nextCache;
-    frameDomElementCache.set(element, nextCache);
-    return;
+  for (const textKey in text.cache) {
+    const positions = text.cache[textKey];
+    if (!positions.length) {
+      continue;
+    }
+
+    const rowOffset = text.bounds[textKey]?.fixed ? 0 : scrolledRow;
+    const [start, end] = findRows(positions, rowOffset, rowOffset + rows - 1);
+    for (let i = start; i < end; i++) {
+      const { startX: x, y: textRow, char } = positions[i];
+      const y = textRow - rowOffset;
+      if (y < 0 || y >= rows || x < 0 || x >= cols || !char || char === ' ') {
+        continue;
+      }
+
+      const index = y * cols + x;
+      characters.push({ index, char });
+      if (styleMap.has(index)) {
+        continue;
+      }
+
+      const cell = x < text.gridCols && textRow >= text.offsetY
+        ? text.grid[(textRow - text.offsetY) * text.gridCols + x]
+        : null;
+      if (cell?.isBold) {
+        styleMap.set(index, cell.isItalic ? BOLD_ITALIC : BOLD);
+      } else if (cell?.isItalic) {
+        styleMap.set(index, ITALIC);
+      }
+    }
   }
 
-  updateFrameDomSegments(rowBuffers, rows, current);
-  if (!isFrameDomCacheAttached(element, current)) {
-    attachFrameDomCache(element, current);
+  return { scrolledRow, styleMap, characters, exact: null };
+};
+
+const getExactCells = (layer: TextLayer, text: TextPositionCacheResult, { rows, cols }: CharacterGrid) => {
+  if (!layer.exact) {
+    layer.exact = new Uint8Array(rows * cols);
+    for (let index = 0; index < layer.exact.length; index++) {
+      const x = index % cols;
+      const y = (index - x) / cols;
+      layer.exact[index] = shouldCalculateExactFrameCell(text, layer.styleMap, cols, x, y, layer.scrolledRow) ? 1 : 0;
+    }
   }
-  cacheRef.current = current;
-  frameDomElementCache.set(element, current);
+  return layer.exact;
+};
+
+// Fast flings draw only every second or third background column.
+const getColumnStride = (isScrolling: boolean, velocity: number) => {
+  if (!isScrolling || velocity <= 5) return 1;
+  if (velocity > 40) return 3;
+  if (velocity > 20 || IS_SAFARI) return 2;
+  return 1;
 };
 
 export const useAnimation = (
   textRef: React.RefObject<HTMLPreElement>,
   size: Size,
-  calculateCharacter: CharacterCalculator,
+  drawField: FieldRenderer,
   scrollOffsetRef: React.MutableRefObject<number>,
   textPositionCache: TextPositionCacheResult,
   isScrolling: React.MutableRefObject<boolean>,
@@ -401,10 +458,6 @@ export const useAnimation = (
   nativeLinkTargets = false
 ) => {
   const nextFrameTimeRef = useRef<number>(0);
-  const precomputedRef = useRef<CharacterPrecomputation | null>(null);
-  const lastActiveRowsRef = useRef<{ start: number; end: number }>({ start: 0, end: 0 });
-  const lastActiveColsRef = useRef<{ start: number; end: number }>({ start: 0, end: 0 });
-  const frameDomCacheRef = useRef<FrameDomCache | null>(null);
 
   useEffect(() => {
     const element = textRef.current;
@@ -461,83 +514,12 @@ export const useAnimation = (
       const extraRows = Math.max(1, Math.ceil((size.height * 0.035) / charHeightPx));
       rows += extraRows;
     }
+    rows = getRowsToFill(rows, size.height, measureRowHeight(element));
 
     const aspectRatio = size.width / size.height;
 
-    const rowBuffers: string[][] = new Array(rows)
-      .fill(null)
-      .map(() => new Array(cols).fill(' '));
-
-    const styleMap: Map<number, string> = new Map();
-
-    const ensurePrecomputed = (): CharacterPrecomputation => {
-      const aspect = aspectRatio;
-      const current = precomputedRef.current;
-      if (current && current.cols === cols && current.rows === rows && current.aspect === aspect) {
-        return current;
-      }
-
-      const safeCols = Math.max(cols, 1);
-      const safeRows = Math.max(rows, 1);
-      const sizeVal = Math.max(1, Math.min(safeCols, safeRows));
-      const aspectWave = aspect * 0.2;
-
-      const normX = new Float32Array(safeCols);
-      const normY = new Float32Array(safeRows);
-      const posX = new Float32Array(safeCols);
-      const posY = new Float32Array(safeRows);
-      const posXScaled = new Float32Array(safeCols);
-      const posYScaled = new Float32Array(safeRows);
-      const posXWave2 = new Float32Array(safeCols);
-      const posXSquared = new Float32Array(safeCols);
-      const posYSquared = new Float32Array(safeRows);
-
-      const normXScale = 2 / safeCols;
-      const normYScale = 2 / safeRows;
-      const posXScale = (4 / sizeVal) * aspectWave;
-      const posYScale = 5 / sizeVal;
-      const posXOffset = cols / 6.25;
-      const posYOffset = rows / 4;
-
-      for (let x = 0; x < safeCols; x++) {
-        const normalizedX = x * normXScale - 1;
-        const basePosX = (x - posXOffset) * posXScale;
-        normX[x] = normalizedX;
-        posX[x] = basePosX;
-        posXScaled[x] = basePosX * 1.5;
-        posXWave2[x] = basePosX * 0.8;
-        posXSquared[x] = basePosX * basePosX;
-      }
-
-      for (let y = 0; y < safeRows; y++) {
-        const normalizedY = y * normYScale - 1;
-        const basePosY = (y - posYOffset) * posYScale;
-        normY[y] = normalizedY;
-        posY[y] = basePosY;
-        posYScaled[y] = basePosY * 1.5;
-        posYSquared[y] = basePosY * basePosY;
-      }
-
-      const precomputed: CharacterPrecomputation = {
-        cols,
-        rows,
-        aspect,
-        normX,
-        normY,
-        posX,
-        posY,
-        sizeVal,
-        aspectWave,
-        posXScaled,
-        posYScaled,
-        posXWave2,
-        posXSquared,
-        posYSquared
-      };
-
-      precomputedRef.current = precomputed;
-      return precomputed;
-    };
+    const grid = new CharacterGrid(cols, rows);
+    let textLayer: TextLayer | null = null;
 
     let animationFrameId = 0;
     let animationActive = true;
@@ -570,293 +552,29 @@ export const useAnimation = (
         nextFrameTimeRef.current = timestamp - nextFrameTimeRef.current > FRAME_DURATION
           ? timestamp + FRAME_DURATION
           : nextFrameTimeRef.current + FRAME_DURATION;
-        clearCharacterCache();
 
-        let skipFactor = 1;
-        let chunkSizeFactor = 1;
-        const velocity = Math.abs(scrollVelocity.current);
-        if (isScrolling.current && velocity > 5) {
-          if (velocity > 40) {
-            skipFactor = 3;
-            chunkSizeFactor = 3;
-          } else if (velocity > 20) {
-            skipFactor = 2;
-            chunkSizeFactor = 2;
-          } else if (IS_SAFARI) {
-            skipFactor = 2;
-            chunkSizeFactor = 1.5;
-          }
+        // One snapshot places the text, its styles and the field in this frame.
+        const scrolledRow = Math.floor(scrollOffsetRef.current / CHAR_HEIGHT);
+        if (textLayer?.scrolledRow !== scrolledRow) {
+          textLayer = buildTextLayer(textPositionCache, grid, scrolledRow, nativeLinkTargets);
         }
 
-        const adjustedChunkSize = Math.ceil(BASE_CHUNK_SIZE * chunkSizeFactor);
-
-        styleMap.clear();
-
-        const scrollOffsetSnapshot = scrollOffsetRef.current;
-        const scrolledY = Math.floor(scrollOffsetSnapshot / CHAR_HEIGHT);
-
-        let activeRowStart = 0;
-        let activeRowEnd = rows;
-        const activeColStart = 0;
-        const activeColEnd = cols;
-        let boundsMinY = Number.POSITIVE_INFINITY;
-        let boundsMaxY = Number.NEGATIVE_INFINITY;
-        const offsetY = textPositionCache.offsetY;
-
-        // Helper to slice sorted position arrays to only the visible Y-range
-        const findVisibleSlice = (
-          positions: Array<{ y: number }>,
-          isFixed: boolean
-        ): [number, number] => {
-          if (!positions.length) {
-            return [0, 0];
-          }
-
-          // Positions are pushed in y-order during text positioning; fall back if unsorted
-          const maybeUnsorted = positions.length > 1 && positions[0].y > positions[positions.length - 1].y;
-          if (maybeUnsorted) {
-            return [0, positions.length];
-          }
-
-          const visibleStart = (isFixed ? 0 : scrolledY) + activeRowStart;
-          const visibleEnd = (isFixed ? 0 : scrolledY) + activeRowEnd - 1;
-
-          let low = 0;
-          let high = positions.length;
-          while (low < high) {
-            const mid = (low + high) >> 1;
-            if (positions[mid].y < visibleStart) {
-              low = mid + 1;
-            } else {
-              high = mid;
-            }
-          }
-          const startIndex = low;
-
-          low = startIndex;
-          high = positions.length;
-          while (low < high) {
-            const mid = (low + high) >> 1;
-            if (positions[mid].y <= visibleEnd) {
-              low = mid + 1;
-            } else {
-              high = mid;
-            }
-          }
-          return [startIndex, low];
-        };
-
-        for (const key in textPositionCache.bounds) {
-          const bounds = textPositionCache.bounds[key];
-          if (!bounds) continue;
-
-          const localMinY = bounds.minY - offsetY;
-          const localMaxY = bounds.maxY - offsetY;
-
-          if (bounds.fixed) {
-            boundsMinY = Math.min(boundsMinY, localMinY);
-            boundsMaxY = Math.max(boundsMaxY, localMaxY);
-          } else {
-            boundsMinY = Math.min(boundsMinY, localMinY - scrolledY);
-            boundsMaxY = Math.max(boundsMaxY, localMaxY - scrolledY);
-          }
-        }
-
-        const verticalPadding = IS_SAFARI ? 48 : 32;
-
-        if (boundsMinY !== Number.POSITIVE_INFINITY && boundsMaxY !== Number.NEGATIVE_INFINITY) {
-          activeRowStart = Math.max(0, Math.floor(boundsMinY) - verticalPadding);
-          activeRowEnd = Math.min(rows, Math.ceil(boundsMaxY) + verticalPadding);
-        }
-
-        if (activeRowStart >= activeRowEnd) {
-          activeRowStart = 0;
-          activeRowEnd = rows;
-        }
-
-        // If content is shorter than the viewport, render the full height to avoid bottom gaps
-        if (activeRowEnd - activeRowStart < rows) {
-          activeRowStart = 0;
-          activeRowEnd = rows;
-        }
-
-        const activeRowCount = Math.max(1, activeRowEnd - activeRowStart);
-        const numChunks = Math.ceil(activeRowCount / BASE_CHUNK_SIZE);
-        const activeRowsChanged = activeRowStart !== lastActiveRowsRef.current.start || activeRowEnd !== lastActiveRowsRef.current.end;
-        const activeColsChanged = activeColStart !== lastActiveColsRef.current.start || activeColEnd !== lastActiveColsRef.current.end;
-        const needsFullRowReset = activeRowsChanged || activeColsChanged;
-
-        if (needsFullRowReset) {
-          const prevRows = lastActiveRowsRef.current;
-          // Clear rows that are leaving the active window
-          for (let y = Math.max(0, prevRows.start); y < Math.min(rows, prevRows.end); y++) {
-            if (y < activeRowStart || y >= activeRowEnd) {
-              rowBuffers[y].fill(' ');
-            }
-          }
-          // Clear the current active window (only the active columns unless the width changed)
-          for (let y = activeRowStart; y < activeRowEnd; y++) {
-            rowBuffers[y].fill(' ');
-          }
-          lastActiveRowsRef.current = { start: activeRowStart, end: activeRowEnd };
-          lastActiveColsRef.current = { start: activeColStart, end: activeColEnd };
-        } else {
-          for (let y = activeRowStart; y < activeRowEnd; y++) {
-            rowBuffers[y].fill(' ', activeColStart, activeColEnd);
-          }
-        }
-
-        const precomputed = ensurePrecomputed();
-        const frameSeed = timestamp | 0;
-        const frameNow = Date.now();
-        const visibleTextCells: VisibleTextCell[] = [];
-
-        for (const link of textPositionCache.links) {
-          const isFixed = textPositionCache.bounds[link.textKey]?.fixed || false;
-          const linkY = isFixed ? link.y : link.y - scrolledY;
-          if (linkY < 0 || linkY >= rows) {
-            continue;
-          }
-
-          for (let x = link.startX; x <= link.endX; x++) {
-            if (x < 0 || x >= cols || x < activeColStart || x >= activeColEnd) {
-              continue;
-            }
-            const mapKey = linkY * cols + x;
-            styleMap.set(
-              mapKey,
-              nativeLinkTargets ? '<span class="ascii-link native-link-letter">$</span>' :
-              `<a href="${link.url}" style="color:rgb(63, 52, 219); text-decoration: underline; cursor: pointer;" data-link-url="${link.url}" class="ascii-link" target="_blank" onclick="window.open('${link.url}', '_blank')">$</a>`
-            );
-          }
-        }
-
-        for (const textKey in textPositionCache.cache) {
-          const positions = textPositionCache.cache[textKey];
-          if (!positions.length) {
-            continue;
-          }
-
-          const isFixed = textPositionCache.bounds[textKey]?.fixed || false;
-          const [startIndex, endIndex] = findVisibleSlice(positions, isFixed);
-          if (startIndex === endIndex) {
-            continue;
-          }
-
-          for (let i = startIndex; i < endIndex; i++) {
-            const pos = positions[i];
-            const x = pos.startX;
-            const y = isFixed ? pos.y : pos.y - scrolledY;
-
-            if (y < activeRowStart || y >= activeRowEnd || x < 0 || x >= cols || x < activeColStart || x >= activeColEnd) {
-              continue;
-            }
-
-            const mapKey = y * cols + x;
-            if (!pos.char || pos.char === ' ') {
-              continue;
-            }
-
-            visibleTextCells.push({ x, y, char: pos.char });
-
-            if (styleMap.has(mapKey)) {
-              continue;
-            }
-
-            const originalY = pos.y;
-            const arrayIndex = (originalY - textPositionCache.offsetY) * textPositionCache.gridCols + x;
-            const cell =
-              x >= 0 &&
-              x < textPositionCache.gridCols &&
-              originalY >= textPositionCache.offsetY &&
-              arrayIndex >= 0 &&
-              arrayIndex < textPositionCache.grid.length
-                ? textPositionCache.grid[arrayIndex]
-                : null;
-
-            if (!cell) {
-              continue;
-            }
-
-            if (cell.isBold && cell.isItalic) {
-              styleMap.set(mapKey, '<span style="font-weight:bold; font-style:italic; text-shadow: 0px 0px 1px #000;">$</span>');
-            } else if (cell.isBold) {
-              styleMap.set(mapKey, '<span style="font-weight:bold; text-shadow: 0px 0px 1px #000;">$</span>');
-            } else if (cell.isItalic) {
-              styleMap.set(mapKey, '<span style="font-style:italic;">$</span>');
-            }
-          }
-        }
-
-        for (let chunk = 0; chunk < numChunks; chunk++) {
-          const chunkRowStart = activeRowStart + chunk * BASE_CHUNK_SIZE;
-          if (chunkRowStart >= activeRowEnd) {
-            break;
-          }
-          const chunkRowEnd = Math.min(chunkRowStart + adjustedChunkSize, activeRowEnd);
-
-          for (let y = chunkRowStart; y < chunkRowEnd; y++) {
-            for (let x = activeColStart; x < activeColEnd; x += skipFactor) {
-              const sourceRequiresExact = shouldCalculateExactFrameCell(
-                textPositionCache,
-                styleMap,
-                cols,
-                x,
-                y,
-                scrolledY
-              );
-              const char = calculateCharacter(
-                x,
-                y,
-                cols,
-                rows,
-                aspectRatio,
-                timestamp,
-                scrollOffsetSnapshot,
-                precomputed,
-                frameSeed,
-                frameNow
-              );
-              rowBuffers[y][x] = char;
-
-              for (let i = 1; i < skipFactor && x + i < cols; i++) {
-                const targetX = x + i;
-                if (shouldCalculateExactFrameCell(
-                  textPositionCache,
-                  styleMap,
-                  cols,
-                  targetX,
-                  y,
-                  scrolledY,
-                  sourceRequiresExact
-                )) {
-                  rowBuffers[y][targetX] = calculateCharacter(
-                    targetX,
-                    y,
-                    cols,
-                    rows,
-                    aspectRatio,
-                    timestamp,
-                    scrollOffsetSnapshot,
-                    precomputed,
-                    frameSeed,
-                    frameNow
-                  );
-                } else {
-                  rowBuffers[y][targetX] = char;
-                }
-              }
-            }
-          }
-        }
+        const stride = getColumnStride(isScrolling.current, Math.abs(scrollVelocity.current));
+        drawField({
+          time: timestamp,
+          now: Date.now(),
+          aspect: aspectRatio,
+          scrolledRow,
+          repeat: stride > 1 ? { stride, exact: getExactCells(textLayer, textPositionCache, grid) } : null
+        }, grid);
 
         if (shouldOverlayTextCharacters()) {
-          for (const cell of visibleTextCells) {
-            rowBuffers[cell.y][cell.x] = cell.char;
+          for (const { index, char } of textLayer.characters) {
+            grid.set(index, char);
           }
         }
 
-        renderRowsToPreElement(element, rowBuffers, rows, cols, styleMap, frameDomCacheRef);
+        renderFrameToPreElement(element, grid, textLayer.styleMap, scrolledRow);
       }
 
       scheduleNextFrame();
@@ -870,7 +588,6 @@ export const useAnimation = (
       if (frameWriterTokenByElement.get(element) === writerToken) {
         frameWriterTokenByElement.delete(element);
       }
-      frameDomCacheRef.current = null;
       nextFrameTimeRef.current = 0;
       element.removeEventListener('click', handleLinkClick);
       document.head.removeChild(style);
@@ -879,7 +596,7 @@ export const useAnimation = (
     textRef,
     size.width,
     size.height,
-    calculateCharacter,
+    drawField,
     scrollOffsetRef,
     isScrolling,
     scrollVelocity,

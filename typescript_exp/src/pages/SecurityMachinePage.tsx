@@ -3,7 +3,8 @@ import { SECURITY_ALIGN_DEFAULT, SECURITY_HOVER_CLIP } from '../assets/security/
 import scanner from '../assets/security/security_ascii_desktop.txt?raw';
 import compactScanner from '../assets/security/security_ascii.txt?raw';
 import description from '../assets/security/security_text.txt?raw';
-import scannerPhoto from '../assets/security/pictures/security-bounded-space-white.png';
+import scannerPhoto from '../assets/security/pictures/security-bounded-space-white-web.jpg';
+import scannerPhotoWebp from '../assets/security/pictures/security-bounded-space-white-web.webp';
 
 export default function SecurityMachinePage() {
   return (
@@ -18,6 +19,7 @@ export default function SecurityMachinePage() {
       heroAnchorOffsetY={-10}
       photo={{
         src: scannerPhoto,
+        webpSrc: scannerPhotoWebp,
         alt: 'Security Machine with a blue tray on the conveyor and a loudspeaker above the curtains. White-background edit of a photograph from BOUNDED SPACE.',
         // The cutout's white varies from 253 to 255. Blend it into the page.
         filter: 'brightness(1.01)',

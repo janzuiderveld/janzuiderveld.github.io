@@ -1,3 +1,5 @@
+import { getViewportSize } from '../../utils/viewport';
+
 // Character sets and rendering constants
 export const selectedCharacterSet = "$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/|()1{}[]?-_+~i!lI;:,^`'. ";
 export const characterSetLength = selectedCharacterSet.length;
@@ -9,7 +11,7 @@ const WIDTH_TO_HEIGHT_RATIO = 0.6; // Estimated monospace width/height ratio
 
 export const deriveScaleFactor = (viewportWidth?: number, mobileScale = MOBILE_SCALE_FACTOR) => {
   const width = viewportWidth ?? (typeof window !== 'undefined'
-    ? (window.visualViewport?.width ?? window.innerWidth)
+    ? getViewportSize().width
     : undefined);
 
   if (width && width < MOBILE_BREAKPOINT_PX) {
@@ -57,8 +59,7 @@ export const HORIZONTAL_PADDING = 0;  // No whitespace borders
 // Blob rendering
 export const BLOB_RADIUS = 10;  // Size of blob effect
 export const BLOB_PADDING = 15; // Padding around blobs
-export const GRID_CELL_SIZE = 4; // Cell size for spatial partitioning
-export const BLOB_CACHE_GRID_SIZE = 4; // Size of cells in the blob cache grid
+export const BLOB_REACH_ROWS = Math.ceil(BLOB_RADIUS / Math.sqrt(1.5)) - 1; // Rows a blob covers above and below its text
 export const BLOB_CACHE_HEIGHT_MULTIPLIER = 2.8; // Number of viewport heights cached vertically
 export const SAFARI_BLOB_CACHE_HEIGHT_MULTIPLIER = 1.8; // Slightly shallower cache for Safari performance
 export const BLOB_PADDING_MULTIPLIER = 2.6; // Radius-based padding multiplier
@@ -79,4 +80,3 @@ export const DEBUG_LINK_OVERLAYS = false; // Set to true to visualize link overl
 
 // Performance constants
 export const MOUSE_MOVE_THROTTLE = 16; // ~60fps
-export const BASE_CHUNK_SIZE = 15;

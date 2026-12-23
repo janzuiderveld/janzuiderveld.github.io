@@ -1,11 +1,15 @@
 import { useLocation } from 'react-router-dom';
-import hoverPhoto from '../assets/biodiesellm/pictures/biodiesellm_hover_white.png';
+import hoverPhoto from '../assets/biodiesellm/pictures/biodiesellm_hover_white-web.jpg';
+import hoverPhotoWebp from '../assets/biodiesellm/pictures/biodiesellm_hover_white-web.webp';
 import ProjectPage from '../components/ProjectPage';
 import projectAscii from '../assets/biodiesellm/biodiesellm_ascii.txt?raw';
 import projectText from '../assets/biodiesellm/biodiesellm_text.txt?raw';
-import projectPhoto from '../assets/biodiesellm/pictures/biodiesellm_ars2026_overview.jpg';
-import performancePhoto from '../assets/biodiesellm/pictures/biodiesellm_ars2026_performance.jpg';
-import detailPhoto from '../assets/biodiesellm/pictures/biodiesellm_ars2026_detail.jpg';
+import projectPhoto from '../assets/biodiesellm/pictures/biodiesellm_ars2026_overview-web.jpg';
+import projectPhotoWebp from '../assets/biodiesellm/pictures/biodiesellm_ars2026_overview-web.webp';
+import performancePhoto from '../assets/biodiesellm/pictures/biodiesellm_ars2026_performance-web.jpg';
+import performancePhotoWebp from '../assets/biodiesellm/pictures/biodiesellm_ars2026_performance-web.webp';
+import detailPhoto from '../assets/biodiesellm/pictures/biodiesellm_ars2026_detail-web.jpg';
+import detailPhotoWebp from '../assets/biodiesellm/pictures/biodiesellm_ars2026_detail-web.webp';
 import { BIODIESELLM_ALIGN_DEFAULT } from '../assets/biodiesellm/align';
 
 function BiodieseLLMPage() {
@@ -20,6 +24,7 @@ function BiodieseLLMPage() {
       asciiArt={projectAscii.replace(/^\n+|\n+$/g, '')}
       photo={{
         src: documentaryMode ? projectPhoto : hoverPhoto,
+        webpSrc: documentaryMode ? projectPhotoWebp : hoverPhotoWebp,
         contentInsets: documentaryMode ? undefined : { left: 1 / 6, right: 0.1510416667, top: 0.01953125, bottom: 0.0048828125 },
         alt: documentaryMode
           ? 'B10d13$3L-LLM by Gökay Atabek at Ars Electronica 2026: installation overview. Photo: Tom Mesic.'
@@ -34,6 +39,7 @@ function BiodieseLLMPage() {
       photoImages={[
         {
           src: performancePhoto,
+          webpSrc: performancePhotoWebp,
           alt: 'B10d13$3L-LLM by Gökay Atabek at Ars Electronica 2026: performance beside the diesel engine. Photo: Tom Mesic.',
           position: 'above',
           widthReference: 'page',
@@ -44,6 +50,7 @@ function BiodieseLLMPage() {
         },
         {
           src: detailPhoto,
+          webpSrc: detailPhotoWebp,
           alt: 'B10d13$3L-LLM by Gökay Atabek at Ars Electronica 2026: controls and printed output. Photo: Tom Mesic.',
           position: 'below',
           widthReference: 'page',
