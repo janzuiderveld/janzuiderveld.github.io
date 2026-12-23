@@ -28,7 +28,7 @@ It begins to form an image of you. You begin to feel seen.
 
 ## Edited photograph
 
-[Security Machine with a blue tray on the conveyor and a loudspeaker above the curtains. White-background edit of a photograph from BOUNDED SPACE.](<https://warana.xyz/assets/security-bounded-space-white-LjNAL3MW.png>)
+[Security Machine with a blue tray on the conveyor and a loudspeaker above the curtains. White-background edit of a photograph from BOUNDED SPACE.](<https://warana.xyz/assets/security-bounded-space-white-web-DaN1upfU.jpg>)
 
 ## Related reading
 

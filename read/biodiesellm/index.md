@@ -30,7 +30,7 @@ Photos: [Tom Mesic](<https://photos.ars.electronica.art/picture.php?/15662>), Ar
 
 ## Photograph
 
-[B10d13$3L-LLM at Ars Electronica 2026](<https://warana.xyz/assets/biodiesellm_ars2026_overview-Dcee7D4W.jpg>) · Tom Mesic, Ars Electronica 2026 · CC BY-NC-ND 4.0
+[B10d13$3L-LLM at Ars Electronica 2026](<https://warana.xyz/assets/biodiesellm_ars2026_overview-web-Cr8FwrAf.jpg>) · Tom Mesic, Ars Electronica 2026 · CC BY-NC-ND 4.0
 
 ## Essays
 

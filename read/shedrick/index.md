@@ -24,7 +24,7 @@ Until visitors opened up and vocalized what it is they really wanted (something 
 
 ## Photograph
 
-[Shedrick at Waking Life in Portugal](<https://warana.xyz/assets/shedrick_placeholder-ChRpYPLi.png>)
+[Shedrick at Waking Life in Portugal](<https://warana.xyz/assets/shedrick_placeholder-web-BqL8vEu-.png>)
 
 ## Essays
 

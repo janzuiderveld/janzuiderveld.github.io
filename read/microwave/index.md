@@ -26,7 +26,7 @@ The choice of a microwave amplifies these dynamics: an appliance synonymous with
 
 ## Photograph
 
-[The microwave oven that hosts a podcast](<https://warana.xyz/assets/microwave_placeholder-CLRDf1gf.png>)
+[The microwave oven that hosts a podcast](<https://warana.xyz/assets/microwave_placeholder-web-BB5SIept.png>)
 
 ## In the break room
 

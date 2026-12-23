@@ -30,7 +30,7 @@ By repurposing the photocopier, Copy Machine grounds contemporary debates about 
 
 ## Photograph
 
-[A modified Xerox photocopier in Copy Machine](<https://warana.xyz/assets/copy_placeholder-B2pZ11Co.png>)
+[A modified Xerox photocopier in Copy Machine](<https://warana.xyz/assets/copy_placeholder-web-BckZb28C.png>)
 
 ## In the break room
 

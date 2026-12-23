@@ -23,7 +23,7 @@ By mirroring the behavior of social media performers, or perhaps revealing how s
 
 ## Photograph
 
-[An animatronic singing fish mounted on a plaque](<https://warana.xyz/assets/fish_placeholder-BH16s3os.png>)
+[An animatronic singing fish mounted on a plaque](<https://warana.xyz/assets/fish_placeholder-web-8DqgvgZ2.png>)
 
 ## Essays
 

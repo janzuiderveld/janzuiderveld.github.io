@@ -27,7 +27,7 @@ These objects function together to create a feedback loop where outputs become i
 
 ## Photograph
 
-[The three machines in Conversations Beyond the Ordinary](<https://warana.xyz/assets/conversations_placeholder-CMj-l9f0.png>)
+[The three machines in Conversations Beyond the Ordinary](<https://warana.xyz/assets/conversations_placeholder-web-CWWMWGy7.png>)
 
 ## In the break room
 

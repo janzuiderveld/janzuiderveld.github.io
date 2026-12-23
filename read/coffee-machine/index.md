@@ -37,7 +37,7 @@ It's a coffee machine. You thanked it. You meant it.
 
 ## Photograph
 
-[The vending machine in Coffee Machine](<https://warana.xyz/assets/coffee_placeholder-B-UuMHHi.png>)
+[The vending machine in Coffee Machine](<https://warana.xyz/assets/coffee_placeholder-web-Banh0hUo.png>)
 
 ## In the break room
 
