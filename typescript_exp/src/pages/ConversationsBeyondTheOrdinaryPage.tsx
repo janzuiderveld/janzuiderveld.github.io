@@ -4,7 +4,7 @@ import projectAscii from '../assets/conversations/conversations_ascii.txt?raw';
 import projectText from '../assets/conversations/conversations_text.txt?raw';
 import projectPhoto from '../assets/conversations/pictures/conversations_placeholder-web.png';
 import projectPhotoWebp from '../assets/conversations/pictures/conversations_placeholder-web.webp';
-import projectVideo from '../assets/conversations/pictures/iii_mini_docu_1080p_AdobeExpress_h264.mp4';
+import projectVideo from '../assets/conversations/pictures/iii_mini_docu-web.mp4';
 import { CONVERSATIONS_ALIGN_DEFAULT } from '../assets/conversations/align';
 
 const CONVERSATIONS_VIDEO_ANCHOR_NAME = 'hero-video-0';

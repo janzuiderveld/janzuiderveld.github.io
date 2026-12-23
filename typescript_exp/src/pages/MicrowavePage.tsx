@@ -4,7 +4,7 @@ import projectAscii from '../assets/microwave/microwave_ascii.txt?raw';
 import projectText from '../assets/microwave/microwave_text.txt?raw';
 import projectPhoto from '../assets/microwave/pictures/microwave_placeholder-web.png';
 import projectPhotoWebp from '../assets/microwave/pictures/microwave_placeholder-web.webp';
-import projectVideo from '../assets/microwave/pictures/microwave_sample.mp4';
+import projectVideo from '../assets/microwave/pictures/microwave_sample-web.mp4';
 import { MICROWAVE_ALIGN_DEFAULT } from '../assets/microwave/align';
 
 const MICROWAVE_VIDEO_ANCHOR_NAME = 'hero-video-0';

@@ -11,6 +11,7 @@
     "sync:presentations": "node scripts/sync-upcoming-presentations.mjs",
     "preview": "vite preview",
     "profile:animation": "node scripts/profile-animation.mjs",
+    "videos:compress": "node scripts/compress-videos.mjs",
     "photos:resize": "node scripts/resize-photos.mjs",
     "profile:frames": "node scripts/profile-frame-cost.mjs",
     "profile:browsers": "node scripts/profile-browsers.mjs",

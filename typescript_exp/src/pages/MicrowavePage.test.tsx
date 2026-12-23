@@ -43,7 +43,7 @@ describe('MicrowavePage', () => {
       expect.objectContaining({
         kind: 'file',
         position: 'above',
-        videoSrc: expect.stringContaining('microwave_sample.mp4'),
+        videoSrc: expect.stringContaining('microwave_sample-web.mp4'),
         autoplay: true
       })
     ]);

@@ -40,7 +40,7 @@ describe('ConversationsBeyondTheOrdinaryPage', () => {
         kind: 'file',
         position: 'above',
         widthReference: 'page',
-        videoSrc: expect.stringContaining('iii_mini_docu_1080p_AdobeExpress_h264.mp4'),
+        videoSrc: expect.stringContaining('iii_mini_docu-web.mp4'),
         autoplay: true,
         controls: true,
         playsInline: true

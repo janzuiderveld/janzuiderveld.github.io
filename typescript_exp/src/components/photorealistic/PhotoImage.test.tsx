@@ -42,6 +42,14 @@ describe('PhotoImage', () => {
     expect(image).not.toHaveAttribute('src');
   });
 
+  it('asks for photos ahead of the videos on the same page', () => {
+    const warnings = vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(<><PhotoImage src="/copy.png" webpSrc="/copy.webp" alt="Both" /><PhotoImage src="/camera.png" alt="Plain" /></>);
+    expect(screen.getByAltText('Both')).toHaveAttribute('fetchpriority', 'high');
+    expect(screen.getByAltText('Plain')).toHaveAttribute('fetchpriority', 'high');
+    expect(warnings).not.toHaveBeenCalled();
+  });
+
   it('renders a plain image when there is only one file', () => {
     const { container } = render(<PhotoImage src="/camera.png" alt="Camera" />);
     expect(container.firstElementChild?.tagName).toBe('IMG');

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { StrictMode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getCurrentCharMetrics } from '../ascii-art2/constants';
 import PhotoModeScene from './PhotoModeScene';
@@ -103,6 +104,7 @@ describe('PhotoModeScene resize centering', () => {
 
   let playSpy: ReturnType<typeof vi.spyOn>;
   let pauseSpy: ReturnType<typeof vi.spyOn>;
+  let loadSpy: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
     vi.useFakeTimers();
@@ -111,6 +113,7 @@ describe('PhotoModeScene resize centering', () => {
     photoHoverSpy.mockReset();
     playSpy = vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() => Promise.resolve());
     pauseSpy = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
+    loadSpy = vi.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(() => {});
     setViewportSize(1280, 720);
     window.location.hash = '#/fish?photo=1';
   });
@@ -119,6 +122,7 @@ describe('PhotoModeScene resize centering', () => {
     cleanup();
     playSpy.mockRestore();
     pauseSpy.mockRestore();
+    loadSpy.mockRestore();
     vi.useRealTimers();
     window.location.hash = '#/';
     vi.unstubAllGlobals();
@@ -350,6 +354,39 @@ describe('PhotoModeScene resize centering', () => {
     const video = document.querySelector('video') as HTMLVideoElement | null;
     expect(video).not.toBeNull();
     expect(playSpy).toHaveBeenCalled();
+  });
+
+  it('stops downloading a file video when it leaves the page', async () => {
+    const scene = (videoSrc: string) => (
+      <PhotoModeScene
+        textContent={[]}
+        photoItems={[{
+          id: 'copy-video', anchorName: 'hero', mediaType: 'video', kind: 'file', videoSrc, alt: 'Copy Machine video'
+        }]}
+        asciiClickTargets={['hero']}
+      />
+    );
+    const { rerender, unmount } = render(<StrictMode>{scene('/copy.mp4')}</StrictMode>);
+    await act(async () => {
+      (window as typeof window & {
+        __projectPhotoMode?: { enter: () => boolean };
+      }).__projectPhotoMode?.enter();
+      vi.runOnlyPendingTimers();
+    });
+
+    const video = document.querySelector('video') as HTMLVideoElement;
+    expect(video).toHaveAttribute('src', '/copy.mp4');
+    // A new item object, as every page render makes, must not restart the video.
+    loadSpy.mockClear();
+    rerender(<StrictMode>{scene('/copy.mp4')}</StrictMode>);
+    expect(document.querySelector('video')).toBe(video);
+    expect(video).toHaveAttribute('src', '/copy.mp4');
+    expect(loadSpy).not.toHaveBeenCalled();
+
+    // Without a source and a load() call Firefox keeps fetching a removed video.
+    unmount();
+    expect(video).not.toHaveAttribute('src');
+    expect(loadSpy).toHaveBeenCalledTimes(1);
   });
 
   it('can keep a requested image visible behind the ascii layout for export rendering', async () => {

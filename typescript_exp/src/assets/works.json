@@ -161,7 +161,7 @@
       "file": "microwave/pictures/microwave_placeholder-web.png",
       "alt": "The microwave oven that hosts a podcast"
     },
-    "film": "microwave/pictures/microwave_sample.mp4"
+    "film": "microwave/pictures/microwave_sample-web.mp4"
   },
   "this-is-not-a-fish": {
     "summary": "A plastic fish on the wall sings a song about something you’ve just told it. The tune is for you. The performance is for everybody else.",
@@ -201,7 +201,7 @@
       "file": "conversations/pictures/conversations_placeholder-web.png",
       "alt": "The three machines in Conversations Beyond the Ordinary"
     },
-    "film": "conversations/pictures/iii_mini_docu_1080p_AdobeExpress_h264.mp4"
+    "film": "conversations/pictures/iii_mini_docu-web.mp4"
   },
   "shedrick": {
     "summary": "You ring the doorbell. The shed wakes up and asks what you want. It would help to think of something a shed can give you without having to leave the premises.",

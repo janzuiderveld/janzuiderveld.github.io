@@ -154,6 +154,25 @@ const PhotoVideoFrame = ({ item, style, isVisible, onForwardWheel }: PhotoVideoF
     };
   }, [onForwardWheel]);
 
+  // Removing a <video> does not end its download: Firefox kept fetching a large
+  // file on the pages after it, ahead of their photos. Dropping the source does.
+  const videoSrc = item.kind === 'file' ? item.videoSrc : null;
+  useEffect(() => {
+    const node = videoRef.current;
+    if (!node || !videoSrc) {
+      return;
+    }
+    // React sets the source once, so restore it if this effect runs again.
+    if (node.getAttribute('src') !== videoSrc) {
+      node.setAttribute('src', videoSrc);
+    }
+    return () => {
+      node.pause();
+      node.removeAttribute('src');
+      node.load();
+    };
+  }, [videoSrc]);
+
   useEffect(() => {
     const node = videoRef.current;
     if (!node || item.kind !== 'file') {

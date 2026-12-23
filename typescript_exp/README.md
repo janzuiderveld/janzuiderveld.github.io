@@ -21,6 +21,7 @@ Design tests before changes. Run `npm test` and `npm run build`. On Node 25, sup
 | `npm run profile:frames` | Frame rate and milliseconds per frame for script, layout, paint and raster at 6× CPU slowdown. `PROFILE_URL`, `PROFILE_THROTTLE` and `PROFILE_ONLY` select the build and scenarios. |
 | `npm run profile:browsers` | Drawn frames per second and processor time per frame, painting included, in Chromium, WebKit and Firefox: the build on 8001 against the one on 8000. `PROFILE_ENGINES`, `PROFILE_ONLY`, `PROFILE_URLS` and `PROFILE_SECONDS` narrow or redirect it. |
 | `npm run photos:resize -- [name]` | Not a check: makes the published `-web` WebP and PNG/JPEG versions of the project photos from the originals beside them. Needs macOS `sips` and `cwebp`. |
+| `npm run videos:compress -- [name]` | Not a check: makes the published `-web` MP4 versions of the large project videos from the originals beside them. Needs `ffmpeg`. |
 
 Browser results are written under ignored `tmp/browser-performance/`. `CHECK_URL`, `CHECK_LABEL` and `CHECK_ENGINES` configure `check:browsers`; its resume cache is tied to the build manifest. Keep the before build in `tmp/performance-before/` and serve it with `npm run preview -- --outDir tmp/performance-before --port 8001 --strictPort`. The older `profile:animation` CPU profiler remains useful; its page rAF count is not the renderer's actual redraw rate. The `safari:webkit` legacy innerHTML probe misses cached text-node updates.
 
