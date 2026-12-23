@@ -21,9 +21,12 @@ for (const name of engines) {
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
+    const photoFiles = [];
+    page.on('request', request => { if (/coffee_placeholder/.test(request.url())) photoFiles.push(request.url()); });
     const tap = (x, y) => name === 'firefox' ? page.mouse.click(x, y) : page.touchscreen.tap(x, y);
     await page.goto(`${base}/#/coffee`, { waitUntil: 'load' });
     await page.waitForTimeout(2400);
+    assert.ok(photoFiles.length && photoFiles.every(url => url.endsWith('.webp')), `${name}: only the WebP photo may load, not its fallback too: ${photoFiles}`);
     let bounds = await page.locator('[data-photo-image]').first().boundingBox();
     // Leave space above the artwork and a fractional scroll remainder.
     const deltaY = (bounds.y - 280) / 0.7 + 3.7;

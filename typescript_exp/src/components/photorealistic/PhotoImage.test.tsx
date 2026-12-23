@@ -1,8 +1,13 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import PhotoImage from './PhotoImage';
 
 describe('PhotoImage', () => {
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
   it('offers WebP first and keeps the fallback for browsers without it', () => {
     render(<PhotoImage src="/coffee.png" webpSrc="/coffee.webp" alt="Coffee" style={{ opacity: 1 }} />);
     const image = screen.getByAltText('Coffee');
@@ -13,6 +18,28 @@ describe('PhotoImage', () => {
     expect(source).toHaveAttribute('srcset', '/coffee.webp');
     expect(image).toHaveAttribute('src', '/coffee.png');
     expect(image).not.toHaveAttribute('webpsrc');
+  });
+
+  it('names the fallback only once the WebP source is in place, or Safari downloads both', () => {
+    const parents: Array<string | undefined> = [];
+    const setAttribute = Element.prototype.setAttribute;
+    vi.spyOn(Element.prototype, 'setAttribute').mockImplementation(function (this: Element, name, value) {
+      if (this.tagName === 'IMG' && name === 'src') parents.push(this.parentElement?.tagName);
+      setAttribute.call(this, name, value);
+    });
+
+    const { rerender } = render(<PhotoImage src="/coffee.png" webpSrc="/coffee.webp" alt="Coffee" />);
+    rerender(<PhotoImage src="/copy.png" webpSrc="/copy.webp" alt="Copy" />);
+
+    expect(parents).toEqual(['PICTURE', 'PICTURE']);
+    expect(screen.getByAltText('Copy')).toHaveAttribute('src', '/copy.png');
+  });
+
+  it('drops the fallback on leaving, or Firefox downloads it while cleaning up', () => {
+    const { unmount } = render(<PhotoImage src="/coffee.png" webpSrc="/coffee.webp" alt="Coffee" />);
+    const image = screen.getByAltText('Coffee');
+    unmount();
+    expect(image).not.toHaveAttribute('src');
   });
 
   it('renders a plain image when there is only one file', () => {
