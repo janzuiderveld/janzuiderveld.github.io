@@ -17,7 +17,7 @@ const peekWidth = async page => {
 };
 
 async function openHero(page, mobileWebKit = false) {
-  await page.goto(`${base}/#/coffee`, { waitUntil: 'load' });
+  await page.goto(`${base}/coffee`, { waitUntil: 'load' });
   await page.waitForTimeout(2400);
   // ASCII hit overlays are culled while offscreen. The aligned photo wrapper
   // provides geometry before scrolling the hero into view.

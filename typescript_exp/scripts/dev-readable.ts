@@ -1,7 +1,7 @@
 import type { Plugin } from 'vite'
 import { readFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 
 const mime: Record<string, string> = {
   html: 'text/html', md: 'text/markdown', txt: 'text/plain',
@@ -39,6 +39,14 @@ export function devReadable(): Plugin {
       }
       let pending: Promise<Edition> | undefined
       load = () => pending ??= generate()
+      const sitePages = JSON.parse(readFileSync(join(root, 'src/assets/site-pages.json'), 'utf8'))
+      const animated = new Set([...sitePages.pages, ...Object.keys(sitePages.aliases)])
+      server.middlewares.use((req, _res, next) => {
+        // Every page of the animated site is the same document in development.
+        const {path, query} = pathAndQuery(req.url)
+        if (path !== '/' && animated.has(path.replace(/\/$/, ''))) req.url = '/' + query
+        next()
+      })
       server.watcher.on('all', (_, path) => {
         if (/\.(txt|json|csv|mjs|html|pdf)$/.test(path)) pending = undefined
       })

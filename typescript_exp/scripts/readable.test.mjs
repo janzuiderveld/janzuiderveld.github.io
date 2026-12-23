@@ -341,7 +341,7 @@ test('the studio address is below the introduction and Security Machine is linke
   assert.ok(files.get('read/about/index.md').includes('[studio@warana.xyz](<mailto:studio@warana.xyz>)'));
   const security=pages.find(p=>p.slug==='security-machine');
   assert.equal(security?.indexable, true);
-  assert.equal(security.visual,'https://warana.xyz/#/security');
+  assert.equal(security.visual,'https://warana.xyz/security');
   const home = new JSDOM(files.get('index.html')).window.document;
   const links = [...home.querySelectorAll('#site-text-index ol a')].map(a => a.getAttribute('href'));
   assert.deepEqual(links.slice(0, 3), ['/read/personal-audio-guide/', '/read/security-machine/', '/read/biodiesellm/']);
@@ -351,12 +351,12 @@ test('the studio address is below the introduction and Security Machine is linke
   const graph=JSON.parse(page.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
   assert.ok(graph.some(x=>x['@type']==='VisualArtwork'&&x.name==='Security Machine'));
   assert.ok(graph.some(x=>x['@type']==='ExhibitionEvent'&&x.name.startsWith('Pre-sense')));
-  assert.ok(page.querySelector('a[href="/#/security"]'));
+  assert.ok(page.querySelector('a[href="/security"]'));
   assert.ok(files.get('read/security-machine/index.md').includes('The belt inches back.'));
   assert.equal(page.querySelector('h1').textContent,'Security Machine');
   assert.match(page.querySelector('figure img').alt,/Security Machine.*tray.*BOUNDED SPACE/);
   assert.match(page.querySelector('figure img').src,/security-bounded-space-white/);
-  assert.ok(page.querySelector('a[href="/#/security?photo=1"]'));
+  assert.ok(page.querySelector('a[href="/security?photo=1"]'));
   assert.ok(page.querySelector('a[href="https://www.boundedspace.cn/exhibitions/45?lang=en"]'));
   assert.ok(page.querySelector('a[href="/read/essays/the-intimacy-of-surveillance/"]'));
   assert.match(page.querySelector('main').textContent,/You give very little away\. The belt inches back\./);
@@ -366,4 +366,35 @@ test('the studio address is below the introduction and Security Machine is linke
     assert.ok(files.get(name).includes('/read/security-machine/'),name);
   }
   assert.ok(![...files.values()].some(content=>content.includes('#/commissions')));
+});
+
+test('every address of the animated site has a file that describes that page', async () => {
+  const home = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const { files, pages } = await renderEdition({home,robots:'',media: name => '/assets/' + encodeURIComponent(name)});
+  const {pages: addresses, aliases} = JSON.parse(await readFile(new URL('../src/assets/site-pages.json', import.meta.url), 'utf8'));
+  assert.ok(addresses.length > 15);
+  for (const [address, path] of [...addresses.slice(1).map(p => [p, p]), ...Object.entries(aliases)]) {
+    const html = files.get(address.slice(1) + '.html');
+    assert.ok(html, address);
+    assert.equal(files.get(address.slice(1) + '/index.html'), html);
+    const doc = new JSDOM(html).window.document;
+    const text = pages.find(p => p.visual === 'https://warana.xyz' + path);
+    const head = selector => doc.querySelectorAll(selector);
+    assert.equal(doc.title, new JSDOM(home).window.document.title);
+    assert.ok(doc.querySelector('script[src="/src/main.tsx"]'), address + ' starts the site');
+    assert.equal(head('link[rel="canonical"]').length, 1);
+    assert.equal(doc.querySelector('link[rel="canonical"]').href, 'https://warana.xyz' + path);
+    assert.equal(doc.querySelector('[property="og:url"]').content, 'https://warana.xyz' + path);
+    assert.ok(doc.querySelector('[property="og:title"]').content.startsWith(text.title));
+    assert.equal(head('meta[name="description"]').length, 1);
+    assert.equal(doc.querySelector('meta[name="description"]').content, text.description);
+    assert.equal(Boolean(doc.querySelector('meta[name="robots"]')), !text.indexable);
+    assert.equal(doc.querySelector('#site-text-index h1').textContent, text.title);
+    assert.ok(doc.querySelector(`#site-text-index a[href="${new URL(text.url).pathname}"]`));
+    assert.doesNotMatch(html, /WARANA_/);
+  }
+  assert.ok(new JSDOM(files.get('coffee.html')).window.document.querySelector('[property="og:image"]'));
+  // Search engines keep finding the text pages, as before.
+  assert.doesNotMatch(files.get('sitemap.xml'), /warana\.xyz\/coffee</);
+  for (const [name, content] of files) assert.doesNotMatch(content, /(?:warana\.xyz|")\/#(?:\/|guide|coffee)/, name + ' still links to an old address');
 });

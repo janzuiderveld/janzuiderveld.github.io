@@ -1,6 +1,4 @@
 import calloutText from '../assets/audio-guide/public-callout.txt?raw';
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
 import ProjectPage from '../components/ProjectPage';
 import audioGuideText from '../assets/audio-guide/audio_guide_text.txt?raw';
 import audioGuideAscii from '../assets/audio-guide/audio_guide_ascii.txt?raw';
@@ -25,32 +23,6 @@ const SALES_REPRESENTATIVE_CALLOUT = calloutText.trimEnd();
 const VIMEO_AUDIO_GUIDE_SRC = 'https://player.vimeo.com/video/1171945928?app_id=122963&autoplay=1&muted=0&loop=1&autopause=0&playsinline=1&title=0&byline=0&portrait=0&controls=1';
 
 function PersonalAudioGuidePage() {
-  const location = useLocation();
-
-  useEffect(() => {
-    if (typeof window === 'undefined') {
-      return;
-    }
-
-    const hash = window.location.hash || '';
-    const shouldNormalizeHash = (
-      hash === '#/guide'
-      || hash.startsWith('#/guide?')
-      || hash === '#/audio-guide'
-      || hash.startsWith('#/audio-guide?')
-      || hash === '#/personal-audio-guide'
-      || hash.startsWith('#/personal-audio-guide?')
-    );
-
-    if (!shouldNormalizeHash) {
-      return;
-    }
-
-    const nextHash = `#guide${location.search || ''}`;
-    const nextUrl = `${window.location.pathname}${window.location.search}${nextHash}`;
-    window.history.replaceState(window.history.state, '', nextUrl);
-  }, [location.search]);
-
   return (
     <ProjectPage
       title='Personal Audio Guide'
@@ -58,7 +30,6 @@ function PersonalAudioGuidePage() {
       titleFontName='ascii'
       titleCalloutText={SALES_REPRESENTATIVE_CALLOUT}
       titleCalloutOffsetY={-12}
-      hashPathOverride='guide'
       text={audioGuideText}
       asciiArt={audioGuideAscii}
       photo={{ src: audioGuidePhoto, webpSrc: audioGuidePhotoWebp, alt: 'Personal Audio Guide sign', subject: AUDIO_GUIDE_SUBJECT }}

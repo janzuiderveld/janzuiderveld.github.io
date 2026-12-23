@@ -11,10 +11,10 @@ let scrolling: ReturnType<typeof useScrolling>;
 let node: HTMLDivElement;
 let photo = false;
 
-function Harness({ max = 10000 }: { max?: number }) {
+function Harness({ max = 10000, min }: { max?: number; min?: number }) {
   const container = useRef<HTMLDivElement>(null);
   // Intentionally unstable, as in callers: rerenders must not restart gestures.
-  scrolling = useScrolling(max, container, () => {});
+  scrolling = useScrolling(max, container, () => {}, undefined, min);
   return <><div ref={container} data-testid="scroll" />{photo && <PhotorealisticLayer
     items={[]} layout={{ rawBounds: {}, paddedBounds: {} }} scrollOffset={scrolling.scrollOffset}
     isVisible showHighRes={false} isInteractive
@@ -79,6 +79,22 @@ describe.each(['ascii', 'photo'])('%s touch scrolling', mode => {
     advance(3000);
     expect(scrolling.isScrolling.current).toBe(false);
     expect(frames.size).toBe(0);
+  });
+
+  it('scrolls above the first row only while there is room, and comes back when it closes', () => {
+    const { rerender } = render(<Harness min={-120} />);
+    node = document.querySelector(photo ? '[data-photo-input-shield]' : '[data-testid="scroll"]')!;
+    touch('touchstart', 300, 0);
+    touch('touchmove', 500, 50);
+    expect(scrolling.scrollOffsetRef.current).toBe(-120);
+    touch('touchend', 500, 55);
+    advance(500);
+    expect(scrolling.isScrolling.current).toBe(false);
+    rerender(<Harness />);
+    expect(scrolling.scrollOffsetRef.current).toBe(0);
+    touch('touchstart', 300, 1000);
+    touch('touchmove', 500, 1050);
+    expect(scrolling.scrollOffsetRef.current).toBe(0);
   });
 
   it('uses recent release speed even after a long hold or drag', () => {

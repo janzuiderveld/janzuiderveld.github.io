@@ -16,18 +16,19 @@ export const useScrolling = (
   maxScroll: number,
   containerRef: React.RefObject<HTMLDivElement>,
   updateLinkOverlays: () => void,
-  cursorRef?: React.MutableRefObject<CursorState>
+  cursorRef?: React.MutableRefObject<CursorState>,
+  minScroll = 0
 ) => {
   const [scrollOffset, setScrollOffset] = useState(0);
   const scrollOffsetRef = useRef(0);
   const isScrolling = useRef(false);
   // The renderer uses pixels per nominal 16 ms frame for its quality thresholds.
   const scrollVelocity = useRef(0);
-  const latest = useRef({ maxScroll, updateLinkOverlays, cursorRef });
-  latest.current = { maxScroll, updateLinkOverlays, cursorRef };
+  const latest = useRef({ minScroll, maxScroll, updateLinkOverlays, cursorRef });
+  latest.current = { minScroll, maxScroll, updateLinkOverlays, cursorRef };
 
   const commitScrollOffset = useCallback((offset: number) => {
-    const next = Math.max(0, Math.min(latest.current.maxScroll, offset));
+    const next = Math.max(latest.current.minScroll, Math.min(latest.current.maxScroll, offset));
     scrollOffsetRef.current = next;
     setScrollOffset(previous => Math.abs(previous - next) > 0.1 ? next : previous);
     return next;
@@ -82,7 +83,7 @@ export const useScrolling = (
       velocity *= decay;
       scrollVelocity.current = velocity * 16;
       const offset = commitScrollOffset(scrollOffsetRef.current + distance);
-      if (Math.abs(velocity) < STOP_SPEED || offset === 0 || offset === latest.current.maxScroll) {
+      if (Math.abs(velocity) < STOP_SPEED || offset === latest.current.minScroll || offset === latest.current.maxScroll) {
         finish();
         return;
       }
@@ -185,6 +186,6 @@ export const useScrolling = (
     };
   }, [commitScrollOffset, containerRef]);
 
-  useEffect(() => { commitScrollOffset(scrollOffsetRef.current); }, [maxScroll, commitScrollOffset]);
+  useEffect(() => { commitScrollOffset(scrollOffsetRef.current); }, [minScroll, maxScroll, commitScrollOffset]);
   return { scrollOffset, setScrollOffset, scrollOffsetRef, isScrolling, scrollVelocity };
 };

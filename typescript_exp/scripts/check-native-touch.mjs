@@ -7,7 +7,7 @@ try {
     await context.addInitScript(() => {
       sessionStorage.setItem('homeIntroRippleSeen', 'true');
       sessionStorage.setItem('sessionInitialized', 'true');
-      window.__touchTestOffset = () => location.hash.includes('photo=1')
+      window.__touchTestOffset = () => location.search.includes('photo=1')
         ? new DOMMatrix(getComputedStyle(document.querySelector('[data-photorealistic-layer] > div')).transform).m42
         : -Number(document.querySelector('[data-link-overlay]')?.getAttribute('data-scroll-y') || 0)
           * parseFloat(document.querySelector('pre')?.style.fontSize || '9');
@@ -21,7 +21,7 @@ try {
     const cdp = await context.newCDPSession(page);
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpuRate });
     for (const route of ['/', '/coffee?photo=1']) {
-      await page.goto(`http://localhost:8000/#${route}`, { waitUntil: 'load' });
+      await page.goto(`http://localhost:8000${route}`, { waitUntil: 'load' });
       await page.waitForTimeout(2800);
       const photo = route.includes('photo=1');
       const position = () => page.evaluate(() => window.__touchTestOffset());

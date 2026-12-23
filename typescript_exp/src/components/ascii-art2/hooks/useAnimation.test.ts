@@ -62,12 +62,12 @@ describe('renderRowsToHtml', () => {
       ['&', '<', '>']
     ];
     const styles = new Map<number, string>([
-      [0, '<a href="#/" data-link-url="#/">$</a>'],
+      [0, '<a href="/" data-link-url="/">$</a>'],
       [1, '<span style="font-weight:bold">$</span>']
     ]);
 
     expect(renderRowsToHtml(rows, 1, 3, styles)).toBe(
-      '<a href="#/" data-link-url="#/">&amp;</a><span style="font-weight:bold">&lt;</span>&gt;'
+      '<a href="/" data-link-url="/">&amp;</a><span style="font-weight:bold">&lt;</span>&gt;'
     );
   });
 
@@ -97,7 +97,7 @@ describe('renderRowsToHtml', () => {
   it('reuses the same DOM nodes between frames when the style map is unchanged', () => {
     const pre = document.createElement('pre');
     const styles = new Map<number, string>([
-      [1, '<a href="#/" data-link-url="#/" class="ascii-link">$</a>']
+      [1, '<a href="/" data-link-url="/" class="ascii-link">$</a>']
     ]);
 
     renderRowsToPreElement(pre, [['A', '&', 'C']], 1, 3, styles);
@@ -134,7 +134,7 @@ describe('renderRowsToHtml', () => {
     const pre = document.createElement('pre');
 
     renderRowsToPreElement(pre, [['A', 'B', 'C']], 1, 3, new Map([
-      [1, '<a href="#/about" data-link-url="#/about" class="ascii-link">$</a>']
+      [1, '<a href="/about" data-link-url="/about" class="ascii-link">$</a>']
     ]));
     const firstChildNodes = [...pre.childNodes];
     const firstAnchor = pre.querySelector('a');
@@ -151,7 +151,7 @@ describe('renderRowsToHtml', () => {
     const pre = document.createElement('pre');
 
     renderRowsToPreElement(pre, [['A', 'B', 'C']], 1, 3, new Map([
-      [1, '<a href="#/about" data-link-url="#/about" class="ascii-link">$</a>']
+      [1, '<a href="/about" data-link-url="/about" class="ascii-link">$</a>']
     ]));
     const firstChildNodes = [...pre.childNodes];
     const firstAnchor = pre.querySelector('a');
@@ -168,7 +168,7 @@ describe('renderRowsToHtml', () => {
     const pre = document.createElement('pre');
 
     renderRowsToPreElement(pre, [['A', 'B', 'C']], 1, 3, new Map([
-      [1, '<a href="#/about" data-link-url="#/about" class="ascii-link">$</a>']
+      [1, '<a href="/about" data-link-url="/about" class="ascii-link">$</a>']
     ]));
 
     renderRowsToPreElement(pre, [['D', 'E', 'F']], 1, 3, new Map());
@@ -180,20 +180,20 @@ describe('renderRowsToHtml', () => {
 
   it('only replaces the rows whose styled cells moved', () => {
     const pre = document.createElement('pre');
-    const link = '<a href="#/about">$</a>';
+    const link = '<a href="/about">$</a>';
     const rows = [['A', 'B'], ['C', 'D'], ['E', 'F']];
 
     renderRowsToPreElement(pre, rows, 3, 2, new Map([[0, link]]));
     const lastRow = pre.lastChild;
     renderRowsToPreElement(pre, rows, 3, 2, new Map([[3, link]]));
 
-    expect(pre.innerHTML).toBe('AB\nC<a href="#/about">D</a>\nEF');
+    expect(pre.innerHTML).toBe('AB\nC<a href="/about">D</a>\nEF');
     expect(pre.lastChild).toBe(lastRow);
   });
 
   it('moves styled rows along with scrolled text in both directions', () => {
     const pre = document.createElement('pre');
-    const link = '<a href="#/about">$</a>';
+    const link = '<a href="/about">$</a>';
     const bold = '<b>$</b>';
     const lines = ['ab', 'cd', 'ef', 'gh', 'ij', 'kl', 'mn'].map(line => [...line]);
     // Links on document rows 2 and 5, and one fixed bold cell on screen row 0.
@@ -204,12 +204,12 @@ describe('renderRowsToHtml', () => {
     render(0);
     const link2 = pre.querySelector('a');
     render(1);
-    expect(pre.innerHTML).toBe('c<b>d</b>\n<a href="#/about">e</a>f\ngh\nij');
+    expect(pre.innerHTML).toBe('c<b>d</b>\n<a href="/about">e</a>f\ngh\nij');
     expect(pre.querySelector('a')).toBe(link2);
     render(3);
-    expect(pre.innerHTML).toBe('g<b>h</b>\nij\n<a href="#/about">k</a>l\nmn');
+    expect(pre.innerHTML).toBe('g<b>h</b>\nij\n<a href="/about">k</a>l\nmn');
     render(0);
-    expect(pre.innerHTML).toBe('a<b>b</b>\ncd\n<a href="#/about">e</a>f\ngh');
+    expect(pre.innerHTML).toBe('a<b>b</b>\ncd\n<a href="/about">e</a>f\ngh');
   });
 
   it('puts its nodes back after something else empties the element', () => {
@@ -227,7 +227,7 @@ describe('renderRowsToHtml', () => {
     const pre = document.createElement('pre');
 
     renderRowsToPreElement(pre, [['A', 'B']], 1, 2, new Map([
-      [1, '<a href="#/about" data-link-url="#/about" class="ascii-link">$</a>']
+      [1, '<a href="/about" data-link-url="/about" class="ascii-link">$</a>']
     ]));
 
     renderRowsToPreElement(pre, [['C', 'D', 'E']], 1, 3, new Map());
@@ -253,7 +253,7 @@ describe('shouldCalculateExactFrameCell', () => {
   it('recalculates styled cells even when the text grid is empty', () => {
     expect(shouldCalculateExactFrameCell(
       { ...makeTextPositionCache(), grid: new Array(8).fill(null) },
-      new Map([[2, '<a href="#/">$</a>']]),
+      new Map([[2, '<a href="/">$</a>']]),
       4,
       2,
       0,
@@ -383,7 +383,7 @@ describe('useAnimation lifecycle', () => {
     const isScrolling = useRef(false);
     const scrollVelocity = useRef(0);
     const linkPositionsRef = useRef<LinkPosition[]>([
-      { textKey: 'about', url: '#/about', startX: 0, endX: 4, y: 0 }
+      { textKey: 'about', url: '/about', startX: 0, endX: 4, y: 0 }
     ]);
     const textPositionCacheRef = useRef<TextPositionCacheResult>({
       cache: {},
@@ -403,7 +403,7 @@ describe('useAnimation lifecycle', () => {
         about: { minX: 0, maxX: 4, minY: 0, maxY: 0, fixed: true }
       },
       links: [
-        { textKey: 'about', url: '#/about', startX: 0, endX: 4, y: 0 }
+        { textKey: 'about', url: '/about', startX: 0, endX: 4, y: 0 }
       ],
       gridCols: 10,
       offsetY: 0
@@ -414,7 +414,7 @@ describe('useAnimation lifecycle', () => {
 
     useEffect(() => {
       linkPositionsRef.current = [
-        { textKey: 'about', url: '#/about', startX: 5, endX: 9, y: 0 }
+        { textKey: 'about', url: '/about', startX: 5, endX: 9, y: 0 }
       ];
     }, []);
 
@@ -438,7 +438,7 @@ describe('useAnimation lifecycle', () => {
     const isScrolling = useRef(false);
     const scrollVelocity = useRef(0);
     const linkPositionsRef = useRef<LinkPosition[]>([
-      { textKey: 'about', url: '#/about', startX: 0, endX: 4, y: 0 }
+      { textKey: 'about', url: '/about', startX: 0, endX: 4, y: 0 }
     ]);
     const textPositionCacheRef = useRef<TextPositionCacheResult>({
       cache: {
@@ -461,7 +461,7 @@ describe('useAnimation lifecycle', () => {
         about: { minX: 0, maxX: 4, minY: 0, maxY: 0, fixed: true }
       },
       links: [
-        { textKey: 'about', url: '#/about', startX: 0, endX: 4, y: 0 }
+        { textKey: 'about', url: '/about', startX: 0, endX: 4, y: 0 }
       ],
       gridCols: 5,
       offsetY: 0

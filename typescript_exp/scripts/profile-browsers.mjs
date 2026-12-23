@@ -61,7 +61,7 @@ for (const engine of engines) {
       const context = await browser.newContext({ viewport: { width: view.width, height: view.height }, deviceScaleFactor: view.scale });
       const page = await context.newPage();
       await page.addInitScript(() => sessionStorage.setItem('homeIntroRippleSeen', 'true'));
-      await page.goto(`${url}/#${route}`, { waitUntil: 'load' });
+      await page.goto(`${url}${route}`, { waitUntil: 'load' });
       await page.waitForFunction(() => document.querySelector('pre')?.textContent.trim().length > 200);
       await page.waitForTimeout(1800);
       const result = {};

@@ -5,7 +5,7 @@ const buildId = Date.now().toString(36);
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  // React routes use hashes. The HTTP paths are real static files on Pages.
+  // Every address is a real static file on Pages, written by build-readable.mjs.
   appType: 'mpa',
   plugins: [react(), devReadable(), {
     name: 'site-version',

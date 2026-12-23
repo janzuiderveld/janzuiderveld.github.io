@@ -28,7 +28,7 @@ describe('Security Machine', () => {
     expect(block('hero')?.anchorOffsetY).toBe(-10);
     expect(block('text')?.text).toContain('Its X-ray equipment has been removed.');
     expect(block('text')?.text).toContain('It begins to form an image of you. You begin to feel seen.');
-    expect(block('photo-link')?.text).toBe('[[VISUALS]](#/security?photo=1)');
+    expect(block('photo-link')?.text).toBe('[[VISUALS]](/security?photo=1)');
     expect(props.autoEnterPhoto).toBe(path.endsWith('?photo=1'));
     expect(props.initialScrollTargetId).toBe('hero');
     expect(props.centerOnEnter).toBe('always');

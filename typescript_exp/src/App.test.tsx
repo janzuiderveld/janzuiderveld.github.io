@@ -1,7 +1,8 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import App from './App';
+import sitePages from './assets/site-pages.json';
 
 const VENDING_DEMO_EMBED_SRC = 'https://player.vimeo.com/video/1179367379?badge=0&autopause=0&player_id=0&app_id=58479';
 
@@ -104,6 +105,14 @@ describe('App routes', () => {
     view.unmount();
     render(<MemoryRouter initialEntries={['/biodiesellm?photo=1']}><App /></MemoryRouter>);
     expect(await screen.findByText('BiodieseLLM Page')).toBeInTheDocument();
+  });
+  it.each(sitePages.pages.filter(path => path !== '/construction'))('has a page of its own at %s, and names it for sharing', async path => {
+    document.head.innerHTML = '<link rel="canonical" href="https://warana.xyz/">';
+    const view = render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
+    await waitFor(() => expect(view.container).not.toBeEmptyDOMElement());
+    expect(screen.queryByText('Construction Page')).toBeNull();
+    expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute('href', `https://warana.xyz${path}`);
+    view.unmount();
   });
   it('keeps the previous Commissions draft out of this site', async () => {
     render(<MemoryRouter initialEntries={['/commissions']}><App /></MemoryRouter>);

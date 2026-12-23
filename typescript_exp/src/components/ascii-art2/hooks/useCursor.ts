@@ -3,6 +3,7 @@ import { CHAR_WIDTH, CHAR_HEIGHT, SAFARI_CURSOR_Y_OFFSET, MOUSE_MOVE_THROTTLE } 
 import { CursorState, Size, ClickRipple, WhiteoutState, WhiteInState, WhiteOverlayState } from '../types';
 import { getGridDimensions } from '../utils';
 import { markHandledAutoWhiteInPage } from '../autoWhiteIn';
+import { openLink } from '../../../utils/siteAddresses';
 
 export const useCursor = (
   textRef: React.RefObject<HTMLPreElement>,
@@ -702,7 +703,7 @@ export const useCursor = (
         }
 
         setTimeout(() => {
-          window.location.href = targetUrl;
+          openLink(targetUrl);
         }, 100); // Small delay to ensure the whiteout is fully visible
       } else {
         whiteoutAnimationRef.current = requestAnimationFrame(updateWhiteout);

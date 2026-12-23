@@ -14,26 +14,18 @@ const rectBottom = (rect) => rect.top + rect.height;
 const backgroundWhiteThreshold = 245;
 const backgroundSaturationThreshold = 18;
 const backgroundAlphaThreshold = 8;
-const hostedPdfOrigin = 'https://warana.xyz/';
+const hostedPdfOrigin = 'https://warana.xyz';
 
-const normalizeProjectPdfHashRoute = (value) => {
-  if (value.startsWith('#')) {
-    return value;
-  }
-  if (value.startsWith('/')) {
-    return `#${value}`;
-  }
-  return `#/${value}`;
-};
+// Takes 'coffee', '/coffee' and the old '#/coffee' alike.
+export const normalizeProjectPdfRoute = (value) => `/${value.replace(/^#?\/?/, '')}`;
 
 export const buildProjectPdfHostedPageUrl = (routeInput, origin = hostedPdfOrigin) => {
-  const hashRoute = normalizeProjectPdfHashRoute(routeInput);
-  const [hashPath, rawQuery = ''] = hashRoute.split('?');
+  const [path, rawQuery = ''] = normalizeProjectPdfRoute(routeInput).split('?');
   const params = new URLSearchParams(rawQuery);
   params.delete('pdf');
   params.delete('pdfbg');
   const query = params.toString();
-  return `${origin}${hashPath}${query ? `?${query}` : ''}`;
+  return `${origin}${path}${query ? `?${query}` : ''}`;
 };
 
 export const computeProjectPdfCanvasDimensions = ({

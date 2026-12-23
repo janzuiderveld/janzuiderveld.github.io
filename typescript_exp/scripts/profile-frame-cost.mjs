@@ -64,7 +64,7 @@ try {
     });
     const page = await context.newPage();
     const cdp = await context.newCDPSession(page);
-    await page.goto(`${base}/#${route}`, { waitUntil: 'load' });
+    await page.goto(`${base}${route}`, { waitUntil: 'load' });
     await page.waitForTimeout(2300);
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: throttle });
     await page.waitForTimeout(200);

@@ -32,13 +32,13 @@ import {
 const ABOUT_MOBILE_SCALE = 12;
 const studioEnquiries = studioContact.caption + '\n[[' + studioContact.contact + '](mailto:' + studioContact.contact + ')]';
 const linkLabels = {
-  '#/': 'Back to warana.xyz',
+  '/': 'Back to warana.xyz',
   'mailto:jan@warana.xyz': 'Jan Zuiderveld · jan@warana.xyz',
   ['mailto:' + studioContact.contact]: studioContact.caption + ' · ' + studioContact.contact,
   [artistProfiles.cv]: 'Jan Zuiderveld · CV (PDF)',
   [artistProfiles.scholar]: 'Google Scholar',
   'https://www.instagram.com/warana.xyz/': 'warana.xyz on Instagram',
-  '#/presentations': 'All presentations',
+  '/presentations': 'All presentations',
   '/docs/Jan_Thesis_MMu.pdf': 'Unraveling Artificial Creativity',
   'https://arxiv.org/abs/2601.20546': 'Beyond Divergent Creativity',
   'https://arxiv.org/pdf/2206.01661': 'Style-Content Disentanglement in Language-Image Pretraining',
@@ -232,7 +232,7 @@ function AboutPage() {
       '==SELECTED PUBLICATIONS=='
     ].join('\n');
 
-    const presentationsBlobText = [presentationsDrip, presentationsTableText, '[[ALL PRESENTATIONS]](#/presentations)'].join('\n\n');
+    const presentationsBlobText = [presentationsDrip, presentationsTableText, '[[ALL PRESENTATIONS]](/presentations)'].join('\n\n');
     const awardsBlobText = [awardsDrip, awardsTableText].join('\n');
     const publicationsBlobText = [publicationsDrip, publicationsTableText].join('\n');
 
@@ -250,7 +250,7 @@ function AboutPage() {
     const exhibitionsXPercent = bioXOffsetPercent;
 
     const textItems: TextContentItem[] = [
-      { name: 'back', text: '[[<<<]](#/)', x: 2, y: 4, fixed: isWideAspect },
+      { name: 'back', text: '[[<<<]](/)', x: 2, y: 4, fixed: isWideAspect },
       { name: 'title', text: 'ABOUT', x: 0, y: titleY, centered: true, fontName: 'ascii' },
       {
         name: 'subtitle',

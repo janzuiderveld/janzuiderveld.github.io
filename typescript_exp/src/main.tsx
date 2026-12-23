@@ -2,9 +2,10 @@
 import 'core-js/actual/promise/all-settled';
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { HashRouter } from 'react-router-dom'
+import { BrowserRouter } from 'react-router-dom'
 import App from './App.tsx'
 import './index.css'
+import { installAddressForwarding } from './utils/siteAddresses';
 import { installSiteUpdateCheck } from './utils/siteUpdates';
 
 const SESSION_INIT_KEY = 'sessionInitialized';
@@ -23,13 +24,13 @@ const ensureSessionWhiteIn = () => {
 };
 
 ensureSessionWhiteIn();
+installAddressForwarding();
 if (import.meta.env.PROD) installSiteUpdateCheck(__SITE_BUILD_ID__);
 
-// Normal app initialization - removing the redirect code
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <HashRouter>
+    <BrowserRouter>
       <App />
-    </HashRouter>
+    </BrowserRouter>
   </React.StrictMode>,
 )

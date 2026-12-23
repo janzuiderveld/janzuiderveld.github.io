@@ -3,8 +3,9 @@ import type { TextBounds } from '../ascii-art2/types';
 import { resolvePhotoCropFrameStyle, type PhotoContentInsets } from './PhotorealisticLayer';
 
 // Films and extra photos share the left and right edge of the object in the main
-// picture. The main pictures are cut-outs with wide empty margins, so the edges
-// of the file or its frame would look misaligned.
+// picture, or of the text on a page whose object is narrower than its text. The
+// main pictures are cut-outs with wide empty margins, so the edges of the file or
+// its frame would look misaligned.
 
 export type PictureSubject = {
   // Width and height of the file, then the edges of the object as fractions of it.
@@ -88,13 +89,16 @@ export const resolveVisibleBounds = ({
 
 // Places the media above and below the picture, in order, away from it. Every
 // item starts on a whole row, so its gap can be up to one row larger than asked.
-export const stackAroundPicture = ({ media, picture, fixed, metrics }: {
+export const stackAroundPicture = ({ media, picture, text, fixed, metrics }: {
   media: SupplementalMedia[];
   picture: Edges;
+  text?: TextBounds;
   fixed: boolean;
   metrics: CharMetrics;
 }) => {
-  const width = picture.right - picture.left;
+  const textIsWider = text !== undefined && text.maxX + 1 - text.minX > picture.right - picture.left;
+  const { left, right } = textIsWider ? { left: text.minX, right: text.maxX + 1 } : picture;
+  const width = right - left;
   let top = picture.top;
   let bottom = picture.bottom;
   const bounds: Record<string, TextBounds> = {};
@@ -103,7 +107,7 @@ export const stackAroundPicture = ({ media, picture, fixed, metrics }: {
     const minY = position === 'above' ? Math.floor(top - gap - height) : Math.ceil(bottom + gap);
     if (position === 'above') top = minY;
     else bottom = minY + height;
-    bounds[anchorName] = { minX: picture.left, maxX: picture.right - 1, minY, maxY: minY + height - 1, fixed };
+    bounds[anchorName] = { minX: left, maxX: right - 1, minY, maxY: minY + height - 1, fixed };
   }
   return bounds;
 };

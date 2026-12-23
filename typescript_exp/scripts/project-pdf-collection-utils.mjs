@@ -7,7 +7,7 @@ export const DEFAULT_PROJECT_PDF_COLLECTION = [
   { title: 'Life on _', route: 'camera', fileStem: 'life-on' },
   { title: 'This is not a fish', route: 'fish', fileStem: 'this-is-not-a-fish' },
   { title: 'Vending Machine Organoid', route: 'vending', fileStem: 'vending-machine-organoid' },
-  { title: 'Personal Audio Guide', route: '#guide', fileStem: 'personal-audio-guide' }
+  { title: 'Personal Audio Guide', route: 'guide', fileStem: 'personal-audio-guide' }
 ];
 
 export const buildProjectPdfCollectionOutputPath = (outputPath = '') =>

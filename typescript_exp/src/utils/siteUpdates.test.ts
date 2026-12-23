@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { checkForSiteUpdate, loadCurrentPage } from './siteUpdates';
 
 const replace = vi.fn();
-const location = { href: 'https://warana.xyz/?keep=1#/coffee?photo=1', replace };
+const location = { href: 'https://warana.xyz/coffee?photo=1&keep=1', replace };
 beforeEach(() => { sessionStorage.clear(); replace.mockClear(); });
 afterEach(() => vi.unstubAllGlobals());
 const manifest = (id: unknown) => vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
@@ -33,7 +33,8 @@ describe('site build refresh', () => {
     manifest('new-build');
     await checkForSiteUpdate('old-build', location);
     const url = new URL(replace.mock.calls[0][0]);
-    expect(url.hash).toBe('#/coffee?photo=1');
+    expect(url.pathname).toBe('/coffee');
+    expect(url.searchParams.get('photo')).toBe('1');
     expect(url.searchParams.get('keep')).toBe('1');
     expect(url.searchParams.get('v')).toBe('new-build');
     expect(fetch).toHaveBeenCalledWith(expect.stringMatching(/^\/site-version.json\?/), { cache: 'no-store' });

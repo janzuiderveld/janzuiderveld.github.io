@@ -4,17 +4,19 @@ React/TypeScript artwork website. Source is in `src/`; Vite builds `dist/`. The 
 
 ## Development and verification
 
-Use Node 22.13+ in the 22.x series or Node 24 for local tests. Run `npm ci`, then `npm run dev` (port 3000). Routes use hashes, for example `/#/coffee` and `/#/coffee?photo=1`. Use the project-root `.venv` for any Python work.
+Use Node 22.13+ in the 22.x series or Node 24 for local tests. Run `npm ci`, then `npm run dev` (port 3000). Pages have normal addresses, for example `/coffee` and `/coffee?photo=1`; old `/#/coffee` links forward to them. Use the project-root `.venv` for any Python work.
 
 Design tests before changes. Run `npm test` and `npm run build`. On Node 25, supply an explicit local-storage file as described in AGENTS.md. For production browser checks, run `npm run preview -- --port 8000 --strictPort` and install the test engines once with `npx playwright install chromium firefox webkit`.
 
 | Command | What it verifies |
 | --- | --- |
 | `npm run check:browsers` | Chromium, Firefox, WebKit; 1280×720 and 390×844; home, coffee ASCII/photo, camera photo; actual ASCII redraw cadence, gestures, warnings, errors and media/link geometry. |
+| `npm run check:addresses` | Every page answers at its own address with its own share preview; old `#` links, page links, Back, reload, photo mode and new tabs work in three browser engines. `PREVIEW_URL` selects the preview or live site. |
+| `npm run check:alignment` | Films and extra photos share the edges of the object in the main picture, or of the text where that is wider, read from screenshots at four widths in three browser engines. |
 | `npm run check:viewport` | Chrome, Firefox and WebKit; landscape/portrait rotation, desktop width, animated characters at both side edges, no blank bar below the last row under pinch zoom or Safari page zoom, and the viewport opt-in required on notched iPhones. `PREVIEW_URL` selects the preview or live site. Headless engines do not reproduce physical iOS safe-area letterboxing. |
 | `npm run check:touch` | System Chrome's trusted touch input, normal and 4× CPU slowdown; fling, touch-to-stop, video controls and photo exit. |
 | `npm run check:peek` | Finger tracking, release/cancel/multi-touch cleanup, tap photo entry and desktop mouse peek. Uses trusted touch in Chrome and synthetic touch in Firefox/WebKit; `PREVIEW_URL` selects a local or deployed build. Captures are in `tmp/browser-verification/picture-peek/`. |
-| `npm run check:updates` | Stale entry recovery, hash/query preservation, reload-loop guard, unavailable-manifest fallback and recovery from removed lazy chunks in all three engines. |
+| `npm run check:updates` | Stale entry recovery, address/query preservation, reload-loop guard, unavailable-manifest fallback and recovery from removed lazy chunks in all three engines. |
 | `npm run check:older-browsers` | Four routes with Object.fromEntries, Array.flatMap, Promise.allSettled and ResizeObserver absent. This is a synthetic API check, not physical legacy-device certification. |
 | `npm run check:visuals` | Frozen, pixel-for-pixel before/after captures of seven routes at desktop, phone and tall widths. Requires an original production preview on port 8001 and the current one on 8000. |
 | `npm run check:frames` | Every frame of ten scripted visits (fades, mouse, clicks, wheel, flings, links) in all three engines: characters, styling and link overlays must equal the reference build on 8001. A virtual clock gives both builds the same time and input. `PARITY_ENGINES`, `PARITY_ONLY`, `PARITY_BEFORE` and `PARITY_AFTER` narrow or redirect it. |

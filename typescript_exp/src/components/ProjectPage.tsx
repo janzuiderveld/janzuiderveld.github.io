@@ -79,7 +79,6 @@ type ProjectPageProps = {
   titleCalloutText?: string;
   titleCalloutOffsetY?: number;
   bodyAnchorOffsetY?: number;
-  hashPathOverride?: string;
   text: string;
   asciiArt: string;
   compactAsciiArt?: string;
@@ -141,14 +140,13 @@ const ProjectPage = ({
   titleCalloutText,
   titleCalloutOffsetY = 2,
   bodyAnchorOffsetY,
-  hashPathOverride,
   text,
   asciiArt,
   compactAsciiArt = asciiArt,
   photo,
   align,
   photoObjectFit = 'cover',
-  backHref = '#/',
+  backHref = '/',
   photoImages,
   photoVideos,
   inlinePhotoLinkLabel,
@@ -191,23 +189,11 @@ const ProjectPage = ({
   const resolvedPhotoAnchorName = photoAnchorName ?? (showHero ? heroName : 'text');
   const mainPhotoItemId = `${title}-main`;
   const resolvedInitialScrollTargetId = photoInitialScrollTargetId ?? resolvedPhotoAnchorName;
-  const resolvedHashPath = useMemo(() => {
-    if (!hashPathOverride) {
-      return location.pathname || '/';
-    }
-
-    if (hashPathOverride.startsWith('#')) {
-      return hashPathOverride.slice(1);
-    }
-
-    return hashPathOverride;
-  }, [hashPathOverride, location.pathname]);
   const photoHref = useMemo(() => {
     const params = new URLSearchParams(location.search);
     params.set('photo', '1');
-    const search = params.toString();
-    return `#${resolvedHashPath}${search ? `?${search}` : ''}`;
-  }, [location.search, resolvedHashPath]);
+    return `${location.pathname}?${params}`;
+  }, [location.pathname, location.search]);
   const autoEnterPhoto = useMemo(() => {
     const params = new URLSearchParams(location.search);
     const value = (params.get('photo') ?? '').toLowerCase();
@@ -525,7 +511,7 @@ const ProjectPage = ({
       const media = supplementalEntries.map(({ anchorName, position = 'above', heightRatio, gap = DEFAULT_MEDIA_GAP }) => (
         { anchorName, position, heightRatio, gap }
       ));
-      const bounds = stackAroundPicture({ media, picture, fixed: hero.fixed, metrics });
+      const bounds = stackAroundPicture({ media, picture, text: layout.rawBounds.text, fixed: hero.fixed, metrics });
       return {
         rawBounds: { ...layout.rawBounds, ...bounds },
         paddedBounds: { ...layout.paddedBounds, ...bounds }

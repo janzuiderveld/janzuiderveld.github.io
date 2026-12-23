@@ -340,6 +340,8 @@ const PhotoModeScene = ({
   const [initialScrollOffset, setInitialScrollOffset] = useState<number | undefined>(undefined);
   const [scrollToOffset, setScrollToOffset] = useState<number | null>(null);
   const [initialScrollReady, setInitialScrollReady] = useState(!centerOnLoad);
+  const [roomAboveOpen, setRoomAboveOpen] = useState(centerOnLoad);
+  const [exitScrollOffset, setExitScrollOffset] = useState(0);
   const [viewportRevision, setViewportRevision] = useState(0);
   const [photoState, setPhotoState] = useState<PhotoState>('ascii');
   const [photoLayout, setPhotoLayout] = useState<PhotorealisticLayout>({
@@ -391,39 +393,29 @@ const PhotoModeScene = ({
   const initialScrollLockRef = useRef(false);
   const photoParamActiveRef = useRef(false);
 
-  const getPhotoHashParam = useCallback(() => {
+  const getPhotoParam = useCallback(() => {
     if (typeof window === 'undefined') {
       return null;
     }
-    const hash = window.location.hash || '#/';
-    const [, query = ''] = hash.split('?');
-    const params = new URLSearchParams(query);
-    return params.get('photo');
+    return new URLSearchParams(window.location.search).get('photo');
   }, []);
 
-  const hasPhotoHashParam = useCallback(() => {
-    const value = (getPhotoHashParam() ?? '').toLowerCase();
+  const hasPhotoParam = useCallback(() => {
+    const value = (getPhotoParam() ?? '').toLowerCase();
     return value === '1' || value === 'true' || value === 'yes' || value === 'on';
-  }, [getPhotoHashParam]);
+  }, [getPhotoParam]);
 
-  const stripPhotoHashParam = useCallback(() => {
+  const stripPhotoParam = useCallback(() => {
     if (typeof window === 'undefined') {
       return;
     }
-    const hash = window.location.hash || '#/';
-    const [path, query = ''] = hash.split('?');
-    const params = new URLSearchParams(query);
+    const params = new URLSearchParams(window.location.search);
     if (!params.has('photo')) {
       return;
     }
     params.delete('photo');
     const nextQuery = params.toString();
-    const nextHash = nextQuery ? `${path}?${nextQuery}` : path;
-    if (nextHash === window.location.hash) {
-      return;
-    }
-    window.history.replaceState(window.history.state, '', nextHash);
-    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    window.history.replaceState(window.history.state, '', `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ''}`);
   }, []);
   const asciiContainerRef = useRef<HTMLDivElement | null>(null);
 
@@ -473,8 +465,8 @@ const PhotoModeScene = ({
     if (resolvedAlignmentTargetId) {
       return normalizeAlignmentKey(resolvedAlignmentTargetId);
     }
-    if (typeof window !== 'undefined' && window.location.hash) {
-      return normalizeAlignmentKey(window.location.hash);
+    if (typeof window !== 'undefined') {
+      return normalizeAlignmentKey(window.location.pathname);
     }
     return null;
   }, [alignmentKey, resolvedAlignmentTargetId]);
@@ -621,6 +613,13 @@ const PhotoModeScene = ({
     hoverItemsRef.current = hoverPreviewItems;
   }, [hoverPreviewItems]);
 
+  // Media as wide as the text can be too tall for the space above the picture.
+  // The photo view then scrolls that much further up; the ASCII page does not.
+  const rowsAbove = useMemo(() => {
+    const top = Math.min(...photoItems.map(({ anchorName }) => mergedPhotoLayout.rawBounds[anchorName]?.minY ?? Infinity));
+    return Math.max(0, Math.ceil(Math.max(0, initialScrollPaddingRows) - top));
+  }, [initialScrollPaddingRows, mergedPhotoLayout.rawBounds, photoItems]);
+
   const computeTargetScrollOffset = useCallback(() => {
     if (!initialScrollTargetId) {
       return null;
@@ -632,10 +631,10 @@ const PhotoModeScene = ({
     }
     const safePaddingRows = Number.isFinite(initialScrollPaddingRows) ? Math.max(0, initialScrollPaddingRows) : 0;
     const desiredScrollRows = initialScrollAlignment === 'start'
-      ? Math.max(0, bounds.minY - safePaddingRows)
-      : Math.max(0, ((bounds.minY + bounds.maxY) / 2) - (window.innerHeight / charHeight) / 2);
+      ? Math.max(-rowsAbove, bounds.minY - safePaddingRows)
+      : Math.max(-rowsAbove, ((bounds.minY + bounds.maxY) / 2) - (window.innerHeight / charHeight) / 2);
     return desiredScrollRows * charHeight;
-  }, [initialScrollAlignment, initialScrollPaddingRows, initialScrollTargetId, mergedPhotoLayout.rawBounds]);
+  }, [initialScrollAlignment, initialScrollPaddingRows, initialScrollTargetId, mergedPhotoLayout.rawBounds, rowsAbove]);
 
   const maybeCenterScroll = useCallback((force: boolean) => {
     if (!initialScrollTargetId) {
@@ -870,7 +869,8 @@ const PhotoModeScene = ({
     if (!photoModeEnabled || photoStateRef.current !== 'ascii' || enterFrameRef.current !== null) {
       return;
     }
-    photoParamActiveRef.current = hasPhotoHashParam();
+    photoParamActiveRef.current = hasPhotoParam();
+    setRoomAboveOpen(true);
     const startFade = () => {
       enterFrameRef.current = null;
       if (photoStateRef.current !== 'ascii') return;
@@ -891,7 +891,7 @@ const PhotoModeScene = ({
         enterFrameRef.current = requestAnimationFrame(startFade);
       });
     } else startFade();
-  }, [centerOnEnter, completePhotoEnter, hasPhotoHashParam, maybeCenterScroll, photoModeEnabled]);
+  }, [centerOnEnter, completePhotoEnter, hasPhotoParam, maybeCenterScroll, photoModeEnabled]);
 
   const handleAsciiClickStart = useCallback(() => {
     beginPhotoEnter();
@@ -1104,6 +1104,11 @@ const PhotoModeScene = ({
     }
     photoStateRef.current = 'exiting';
     setPhotoState('exiting');
+    // The ASCII page returns to its first row while the photos fade out in place.
+    const exitOffset = hoverScrollOffsetRef.current;
+    setExitScrollOffset(exitOffset);
+    setRoomAboveOpen(false);
+    if (exitOffset < 0) setScrollToOffset(null);
     if (exitTimeoutRef.current) {
       clearTimeout(exitTimeoutRef.current);
     }
@@ -1139,14 +1144,14 @@ const PhotoModeScene = ({
     exitPhotoMode(origin);
     if (photoParamActiveRef.current) {
       photoParamActiveRef.current = false;
-      stripPhotoHashParam();
+      stripPhotoParam();
       return;
     }
     if (shouldPopHistory) {
       exitRequestedRef.current = true;
       window.history.back();
     }
-  }, [exitPhotoMode, stripPhotoHashParam]);
+  }, [exitPhotoMode, stripPhotoParam]);
 
   useEffect(() => {
     if (!hoverPreviewEnabled || photoState !== 'ascii' || alignmentMode) {
@@ -1331,6 +1336,7 @@ const PhotoModeScene = ({
       }
       if (photoState !== 'ascii') {
         setPhotoState('ascii');
+        setRoomAboveOpen(false);
         setShowHighRes(false);
         setPhotoOpacityTransition(undefined);
         setPhotoOpacity(0);
@@ -1358,7 +1364,9 @@ const PhotoModeScene = ({
 
   const alignmentPhotoActive = photoModeEnabled && photoState === 'ascii' && alignmentMode;
   // Both layers must use the same character rows while they overlap.
-  const photoScrollOffset = photoState === 'photo' ? scrollOffset : asciiScrollOffset;
+  const photoScrollOffset = photoState === 'photo'
+    ? scrollOffset
+    : photoState === 'exiting' && exitScrollOffset < 0 ? exitScrollOffset : asciiScrollOffset;
   const exportPhotoLayerVisible = photoModeEnabled
     && photoState === 'ascii'
     && alwaysVisiblePhotoItems.length > 0;
@@ -1622,6 +1630,8 @@ const PhotoModeScene = ({
         <AsciiArtGenerator
           textContent={renderedTextContent}
           maxScrollHeight={effectiveMaxScrollHeight}
+          roomAbove={rowsAbove * CHAR_HEIGHT}
+          roomAboveOpen={roomAboveOpen}
           initialScrollOffset={initialScrollOffset}
           scrollToOffset={scrollToOffset}
           onScrollOffsetChange={setScrollOffset}

@@ -1,6 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, type MouseEvent } from 'react';
 import { CHAR_HEIGHT, CHAR_WIDTH } from './constants';
 import type { LinkPosition, TextPositionCacheResult } from './types';
+import { isSitePage, openLink } from '../../utils/siteAddresses';
 
 interface Props {
   links: LinkPosition[];
@@ -12,6 +13,13 @@ interface Props {
   max: number;
   go: (offset: number) => void;
 }
+
+// Leave new tabs, downloads and other sites to the browser.
+const openInPlace = (event: MouseEvent<HTMLAnchorElement>, url: string) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !isSitePage(url)) return;
+  event.preventDefault();
+  openLink(url);
+};
 
 // The animated grid paints the letters. Keep real anchors outside the frame
 // writer so a full word has one stable focus target as the background moves.
@@ -59,6 +67,7 @@ export default function NativeLinkTargets({ links, bounds, labels, width, height
       return <a key={url + '-' + index} href={url} data-link-overlay="true" data-href={url}
         aria-label={labels[url] || url} aria-hidden={!first || undefined}
         tabIndex={first ? 0 : -1} style={style} onFocus={reveal}
+        onClick={event => openInPlace(event, url)}
         rel="noreferrer noopener" target={url.startsWith('https:') ? '_blank' : undefined} />;
     })}
   </nav>;

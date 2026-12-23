@@ -10,43 +10,43 @@ const sampleMs = 4000;
 const scenarios = [
   {
     name: 'home-desktop-idle',
-    url: `${baseUrl}/#/`,
+    url: `${baseUrl}/`,
     viewport: { width: 1280, height: 720 },
     mode: 'idle'
   },
   {
     name: 'home-desktop-scroll',
-    url: `${baseUrl}/#/`,
+    url: `${baseUrl}/`,
     viewport: { width: 1280, height: 720 },
     mode: 'scroll'
   },
   {
     name: 'coffee-desktop-idle',
-    url: `${baseUrl}/#/coffee`,
+    url: `${baseUrl}/coffee`,
     viewport: { width: 1280, height: 720 },
     mode: 'idle'
   },
   {
     name: 'coffee-desktop-scroll',
-    url: `${baseUrl}/#/coffee`,
+    url: `${baseUrl}/coffee`,
     viewport: { width: 1280, height: 720 },
     mode: 'scroll'
   },
   {
     name: 'camera-desktop-idle',
-    url: `${baseUrl}/#/camera`,
+    url: `${baseUrl}/camera`,
     viewport: { width: 1280, height: 720 },
     mode: 'idle'
   },
   {
     name: 'camera-desktop-scroll',
-    url: `${baseUrl}/#/camera`,
+    url: `${baseUrl}/camera`,
     viewport: { width: 1280, height: 720 },
     mode: 'scroll'
   },
   {
     name: 'home-tall-idle',
-    url: `${baseUrl}/#/`,
+    url: `${baseUrl}/`,
     viewport: { width: 900, height: 1600 },
     mode: 'idle'
   }

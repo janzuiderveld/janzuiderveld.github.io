@@ -112,6 +112,10 @@ export const useLinks = (
         e.preventDefault();
         e.stopPropagation();
         e.stopImmediatePropagation();
+        if (e.metaKey || e.ctrlKey || e.shiftKey) {
+          window.open(proximityMatch.link.url, '_blank', 'noopener');
+          return;
+        }
         startWhiteout(proximityMatch.normalized, proximityMatch.link.url);
         return;
       }

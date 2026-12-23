@@ -8,42 +8,42 @@ const outputRoot = path.resolve('tmp', 'animation-profiles');
 const scenarios = [
   {
     name: 'home-idle-desktop',
-    url: 'http://localhost:3000/#/',
+    url: 'http://localhost:3000/',
     viewport: { width: 1280, height: 720 },
     cpuRate: 4,
     mode: 'idle'
   },
   {
     name: 'home-scroll-desktop',
-    url: 'http://localhost:3000/#/',
+    url: 'http://localhost:3000/',
     viewport: { width: 1280, height: 720 },
     cpuRate: 4,
     mode: 'scroll'
   },
   {
     name: 'coffee-idle-desktop',
-    url: 'http://localhost:3000/#/coffee',
+    url: 'http://localhost:3000/coffee',
     viewport: { width: 1280, height: 720 },
     cpuRate: 4,
     mode: 'idle'
   },
   {
     name: 'coffee-scroll-desktop',
-    url: 'http://localhost:3000/#/coffee',
+    url: 'http://localhost:3000/coffee',
     viewport: { width: 1280, height: 720 },
     cpuRate: 4,
     mode: 'scroll'
   },
   {
     name: 'camera-idle-desktop',
-    url: 'http://localhost:3000/#/camera',
+    url: 'http://localhost:3000/camera',
     viewport: { width: 1280, height: 720 },
     cpuRate: 4,
     mode: 'idle'
   },
   {
     name: 'camera-scroll-desktop',
-    url: 'http://localhost:3000/#/camera',
+    url: 'http://localhost:3000/camera',
     viewport: { width: 1280, height: 720 },
     cpuRate: 4,
     mode: 'scroll'

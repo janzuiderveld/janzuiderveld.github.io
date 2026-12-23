@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import puppeteer from 'puppeteer-core';
 import {
+  normalizeProjectPdfRoute,
   buildProjectPdfHostedPageUrl,
   computeProjectPdfAlphaMaskBounds,
   computeProjectPdfCanvasDimensions,
@@ -49,7 +50,7 @@ const maxTextBlobPhotoPadding = 72;
 const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
 const usage = () => {
-  console.error('Usage: npm run render:project-pdf -- <slug-or-hash-route> [--out <output.pdf>]');
+  console.error('Usage: npm run render:project-pdf -- <slug-or-route> [--out <output.pdf>]');
   process.exit(1);
 };
 
@@ -90,23 +91,10 @@ const parseArgs = () => {
   return { routeInput, outputPath };
 };
 
-const normalizeHashRoute = (value) => {
-  if (value.startsWith('#')) {
-    return value;
-  }
-  if (value.startsWith('/')) {
-    return `#${value}`;
-  }
-  return `#/${value}`;
-};
-
 const buildExportUrl = (routeInput) => {
-  const hashRoute = normalizeHashRoute(routeInput);
-  const [hashPath, rawQuery = ''] = hashRoute.split('?');
-  const params = new URLSearchParams(rawQuery);
-  params.set('pdf', '1');
-  const query = params.toString();
-  return `${baseUrl}${hashPath}${query ? `?${query}` : ''}`;
+  const url = new URL(normalizeProjectPdfRoute(routeInput), baseUrl);
+  url.searchParams.set('pdf', '1');
+  return url.href;
 };
 
 const toAbsoluteAssetUrl = (source) => new URL(source, baseUrl).toString();

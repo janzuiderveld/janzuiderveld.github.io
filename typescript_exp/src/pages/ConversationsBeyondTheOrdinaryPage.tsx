@@ -63,6 +63,7 @@ function ConversationsBeyondTheOrdinaryPage() {
       ]}
       photoLayoutAugmenter={augmentConversationsPhotoLayout}
       photoInitialScrollTargetId={CONVERSATIONS_PHOTO_ENTRY_ANCHOR_NAME}
+      photoInitialScrollPaddingRows={5}
       photoCenterOnEnter
     />
   );

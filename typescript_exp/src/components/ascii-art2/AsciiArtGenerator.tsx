@@ -23,6 +23,7 @@ import {
   useAnimation
 } from './hooks';
 import { createFieldRenderer } from './fieldRenderer';
+import { openLink } from '../../utils/siteAddresses';
 import { getViewportSize } from '../../utils/viewport';
 import {
   hasHandledAutoWhiteInPage,
@@ -72,6 +73,8 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
   mobileScale,
   nativeLinkLabels,
   maxScrollHeight,
+  roomAbove = 0,
+  roomAboveOpen = false,
   onScrollOffsetChange,
   onLayoutChange,
   onAsciiClickStart,
@@ -198,12 +201,6 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
   const { cursor, cursorRef, startWhiteout, startWhiteIn } = useCursor(textRef, size);
   const isWhiteoutActive = Boolean(cursor.whiteout?.active);
   const isWhiteInActive = Boolean(cursor.whiteIn?.active);
-  const normalizeHashPath = useCallback((value: string) => {
-    const trimmed = value.startsWith('#') ? value.slice(1) : value;
-    const [path] = trimmed.split('?');
-    const normalized = path || '/';
-    return normalized.startsWith('/') ? normalized : `/${normalized}`;
-  }, []);
   const isPhotoParam = useCallback((value: string | null) => {
     if (!value) return false;
     const normalized = value.toLowerCase();
@@ -213,17 +210,12 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
     if (typeof window === 'undefined') {
       return false;
     }
-    if (!url.startsWith('#')) {
-      return false;
-    }
-    const [path, query = ''] = url.slice(1).split('?');
-    const params = new URLSearchParams(query);
-    if (!isPhotoParam(params.get('photo'))) {
-      return false;
-    }
-    const currentPath = normalizeHashPath(window.location.hash || '#/');
-    const targetPath = normalizeHashPath(path ? `#${path}` : '#/');
-    if (currentPath !== targetPath) {
+    const target = new URL(url, window.location.href);
+    if (
+      target.origin !== window.location.origin
+      || target.pathname !== window.location.pathname
+      || !isPhotoParam(target.searchParams.get('photo'))
+    ) {
       return false;
     }
     const api = (window as typeof window & {
@@ -239,10 +231,7 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
     if (!startEnter || api?.canEnter === false) {
       return false;
     }
-    if (window.location.hash !== url) {
-      window.history.replaceState(window.history.state, '', url);
-      window.dispatchEvent(new HashChangeEvent('hashchange'));
-    }
+    window.history.replaceState(window.history.state, '', url);
     const started = startEnter();
     if (started === false) {
       return false;
@@ -254,7 +243,7 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
       });
     }
     return true;
-  }, [isPhotoParam, normalizeHashPath, startWhiteout]);
+  }, [isPhotoParam, startWhiteout]);
   const handleLinkClick = useCallback((position: { x: number; y: number }, url: string) => {
     if (handlePhotoLink(position, url)) {
       return;
@@ -271,7 +260,7 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
       }
 
       setTimeout(() => {
-        window.location.href = url;
+        openLink(url);
       }, 50);
       return;
     }
@@ -352,7 +341,7 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
   } = useScrolling(maxScroll, containerRef, () => {
     // Ensure link overlays update after each scroll chunk
     scheduleOverlayUpdate();
-  }, cursorRef); // Pass cursorRef to useScrolling
+  }, cursorRef, roomAboveOpen ? -roomAbove : 0); // Pass cursorRef to useScrolling
 
   useEffect(() => {
     if (initialScrollOffset == null || Number.isNaN(initialScrollOffset)) {
@@ -360,7 +349,7 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
       return;
     }
 
-    const clampedOffset = Math.max(0, Math.min(maxScroll, initialScrollOffset));
+    const clampedOffset = Math.max(-roomAbove, Math.min(maxScroll, initialScrollOffset));
     const canApply = appliedInitialScrollRef.current === null
       || Math.abs(scrollOffset - appliedInitialScrollRef.current) < 0.1;
 
@@ -381,6 +370,7 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
     initialScrollOffset,
     isScrolling,
     maxScroll,
+    roomAbove,
     scrollOffset,
     scrollVelocity,
     scrollingOffsetRef,
@@ -393,7 +383,7 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
       return;
     }
 
-    const clampedOffset = Math.max(0, Math.min(maxScroll, scrollToOffset));
+    const clampedOffset = Math.max(-roomAbove, Math.min(maxScroll, scrollToOffset));
     if (appliedScrollToRef.current !== null && Math.abs(appliedScrollToRef.current - clampedOffset) < 0.5) {
       return;
     }
@@ -411,6 +401,7 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
     scrollToOffset,
     isScrolling,
     maxScroll,
+    roomAbove,
     scrollOffset,
     scrollVelocity,
     scrollingOffsetRef,

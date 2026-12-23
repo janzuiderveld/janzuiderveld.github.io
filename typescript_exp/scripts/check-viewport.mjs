@@ -22,7 +22,7 @@ for (const engine of engines) {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     for (const route of ['/', '/coffee']) {
-      await page.goto(`${base}/#${route}`, { waitUntil: 'load' });
+      await page.goto(`${base}${route}`, { waitUntil: 'load' });
       assert.match(await page.locator('meta[name="viewport"]').getAttribute('content'),
         /(?:^|,)\s*viewport-fit\s*=\s*cover\s*(?:,|$)/,
         `${engine}: iOS must allow drawing into the landscape side areas`);
@@ -87,7 +87,7 @@ for (const engine of engines) {
             { textContent: `div[style*="100vh"] { height: ${height}px !important; }` }));
         });
       }, [1280 / scale, 800 / scale, scale]);
-      await page.goto(`${base}/#/coffee`, { waitUntil: 'load' });
+      await page.goto(`${base}/coffee`, { waitUntil: 'load' });
       await page.waitForTimeout(2400);
       if (zoom === 'pinch') {
         await (await page.context().newCDPSession(page)).send('Input.synthesizePinchGesture',

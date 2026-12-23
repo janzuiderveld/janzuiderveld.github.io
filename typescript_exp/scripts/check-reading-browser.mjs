@@ -71,7 +71,7 @@ async function inspect(browser, engine, viewport, javaScriptEnabled) {
       };
       await checkGrid();
       await capture(page,id+'-grid');
-      await tapLink(page,'#/about',touch);
+      await tapLink(page,'/about',touch);
       await paint(page);
       await checkGrid();
       await capture(page,id+'-about');
@@ -83,7 +83,7 @@ async function inspect(browser, engine, viewport, javaScriptEnabled) {
       assert.equal(await studio.count(), 1);
       assert.equal(await studio.getAttribute('href'), 'mailto:studio@warana.xyz');
       assert.equal(await page.locator('#root pre a').count(), 0);
-      assert.equal(await page.locator('#root a[href="#/commissions"]').count(), 0);
+      assert.equal(await page.locator('#root a[href="/commissions"]').count(), 0);
       const journey = [];
       for(let step=0;step<42;step++){
         const frame=await page.locator('pre').first().textContent();
@@ -122,27 +122,27 @@ async function inspect(browser, engine, viewport, javaScriptEnabled) {
       assert.equal(await studio.evaluate(link => link.parentElement.scrollTop), 0);
       await page.keyboard.press('Home');
       await page.waitForTimeout(280);
-      await tapLink(page,'#/',touch);
+      await tapLink(page,'/',touch);
       await paint(page);
       await checkGrid();
       await capture(page,id+'-back');
-      for (const hash of ['#/presentations','#copy','#coffee']) {
-        await page.goto(base + '/' + hash,{waitUntil:'domcontentloaded'});
+      for (const address of ['/presentations','/#copy','/#/coffee']) {
+        await page.goto(base + address,{waitUntil:'domcontentloaded'});
         await paint(page);
         await checkGrid();
       }
       for (const project of works) {
-        const hash = new URL(project.visual).hash;
+        const path = new URL(project.visual).pathname;
         await page.goto(base+new URL(project.url).pathname);
         assert.equal(await page.locator('h1').textContent(),project.title);
-        const visual = page.locator('a[href="/' + hash + '"]').first();
+        const visual = page.locator('a[href="' + path + '"]').first();
         await visual.click();
         await paint(page);
         await checkGrid();
         await page.goBack();
         await page.waitForURL(base+new URL(project.url).pathname,{timeout:6500});
         const photo = page.locator('a[href$="?photo=1"]').first();
-        assert.equal(await photo.getAttribute('href'),'/' + hash + '?photo=1');
+        assert.equal(await photo.getAttribute('href'),path + '?photo=1');
         await photo.click({noWaitAfter:true});
         await page.waitForSelector('[data-photorealistic-visible="true"]',{state:'attached',timeout:8500});
         assert.ok(page.url().includes('photo=1'),project.title);
@@ -239,7 +239,7 @@ async function inspect(browser, engine, viewport, javaScriptEnabled) {
       assert.ok(overflow<=1,path+' overflows: '+overflow);
       if(entry.slug==='security-machine'){
         assert.equal(await page.locator('meta[name=robots]').count(),0);
-        assert.equal(await page.locator('a[href="/#/security?photo=1"]').count(),1);
+        assert.equal(await page.locator('a[href="/security?photo=1"]').count(),1);
       }
       if(entry.slug==='about'){
         const bio = await page.locator('main').textContent();

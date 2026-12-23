@@ -36,7 +36,7 @@ describe('ASCII About', () => {
       await act(async () => {await vi.advanceTimersByTimeAsync(100)});
       const items = capture.mock.calls.at(-1)?.[0] as TextContentItem[];
       const item = (name:string) => items.find(entry => entry.name === name)!;
-      expect(item('back').text).toBe('[[<<<]](#/)');
+      expect(item('back').text).toBe('[[<<<]](/)');
       expect(items.some(entry=>entry.text.includes('/read/'))).toBe(false);
       expect(item('bio-intro').text).toBe(
         studioIntro.trimEnd() + '\n\nExhibition loans and commissions\n[[studio@warana.xyz](mailto:studio@warana.xyz)]'

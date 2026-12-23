@@ -23,7 +23,7 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
   '.csv': 'text/csv', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 const server = http.createServer(async (request, response) => {
   const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
-  const relative = pathname === '/' ? 'index.html' : pathname.slice(1);
+  const relative = path.extname(pathname) ? pathname.slice(1) : 'index.html';
   if (relative.split('/').includes('..')) { response.writeHead(400).end(); return; }
   let data = await fs.readFile(path.join(fixtures, generation, relative)).catch(() => null);
   if (!data && !pathname.startsWith('/assets/')) data = await fs.readFile(path.resolve('public', relative)).catch(() => null);
@@ -58,7 +58,8 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
       return route.fulfill({ json: { id: 'synthetic-new-deployment' } });
     });
     await page.goto('http://localhost:8000/?keep=1#/coffee?photo=1');
-    await page.waitForURL('**/?keep=1&v=synthetic-new-deployment#/coffee?photo=1');
+    await page.waitForRequest(request => request.url().includes('v=synthetic-new-deployment'));
+    await page.waitForURL('**/coffee?photo=1&keep=1');
     await page.waitForFunction(() => document.querySelector('[data-photorealistic-visible="true"]'));
     await page.waitForTimeout(1500);
     assert.equal(documentRequests, 2, `${name}: refresh loop or missing document refresh`);
@@ -70,18 +71,20 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
     assert.equal(documentRequests, 3, `${name}: reload-loop guard failed`);
     await page.unroute('**/site-version.json?*');
     await page.route('**/site-version.json?*', route => route.abort());
-    await page.goto('http://localhost:8000/#/');
+    await page.goto('http://localhost:8000/');
     await page.waitForTimeout(1800);
     assert.ok((await page.locator('pre').first().textContent()).length > 200);
     await page.unroute('**/site-version.json?*');
     generation = 'old';
     missingChunks = 0;
-    await page.goto(`${deploymentBase}/#/`);
+    await page.goto(`${deploymentBase}/`);
     await page.waitForFunction(() => document.querySelector('pre')?.textContent.length > 200);
     await page.waitForTimeout(1000);
     generation = 'new';
+    // An old link, opened after the release.
     await page.evaluate(() => { window.location.hash = '/fish'; });
-    await page.waitForURL(`${deploymentBase}/?v=${newVersion}#/fish`);
+    await page.waitForURL(`${deploymentBase}/fish`);
+    await page.waitForFunction(id => performance.getEntriesByType('navigation')[0].name.endsWith(`/fish?v=${id}`), newVersion);
     await page.waitForFunction(() => document.querySelector('pre')?.textContent.length > 200);
     assert.ok(missingChunks > 0, `${name}: removed lazy chunk was not requested`);
     console.log(`${name}: stale build recovery, route preservation, repeat-reload guard, offline-manifest fallback and removed lazy chunk recovery passed`);

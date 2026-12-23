@@ -58,6 +58,12 @@ test('development navigation serves the same text routes before a production bui
   assert.match(await get('/robots.txt', 'text/plain'), /Sitemap:/);
   assert.ok(JSON.parse(await get('/read/catalog.json', 'application/json')).pages.length > 20);
   assert.equal((await fetch(url + '/read/private-project/')).status, 404);
+  for (const path of ['/coffee', '/coffee?photo=1', '/coffee/', '/audio-guide']) {
+    const page = await fetch(url + path);
+    assert.equal(page.status, 200, path);
+    assert.match(await page.text(), /src="\/src\/main\.tsx/, path);
+  }
+  assert.equal((await fetch(url + '/no-such-page')).status, 404);
   assert.equal((await fetch(url + '/read/%2e%2e%2fpackage.json')).status, 404);
   assert.equal((await fetch(url + '/docs/jzuiderveld_CV.pdf?utm_source=chatgpt.com', {method:'HEAD'})).headers.get('content-type'), 'application/pdf');
   assert.equal((await fetch(url + '/docs/Jan_Thesis_MMu.pdf', {method:'HEAD'})).headers.get('content-type'), 'application/pdf');
@@ -76,8 +82,10 @@ test('preview distinguishes published documents from missing pages and preserves
   t.after(() => server.close());
   const base = 'http://127.0.0.1:' + server.httpServer.address().port;
   const get = path => fetch(base + path, {signal: AbortSignal.timeout(6000)});
-  assert.match(await (await get('/#guide')).text(), /id="root"/);
-  for (const path of ['/read/unlisted-page/', '/read/no-such-page', '/read/essays/gone/index.md', '/docs/missing.pdf']) {
+  for (const path of ['/', '/#guide', '/coffee', '/coffee/', '/guide?photo=1']) {
+    assert.match(await (await get(path)).text(), /id="root"/, path);
+  }
+  for (const path of ['/no-such-page', '/read/unlisted-page/', '/read/no-such-page', '/read/essays/gone/index.md', '/docs/missing.pdf']) {
     const missing = await get(path);
     assert.equal(missing.status,404,path);
     const errorPage = await missing.text();

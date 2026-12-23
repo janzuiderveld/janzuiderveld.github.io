@@ -1,6 +1,6 @@
 // src/App.tsx
-import { Routes, Route, Navigate } from 'react-router-dom';
-import { lazy, Suspense, type ComponentType } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { lazy, Suspense, useEffect, type ComponentType } from 'react';
 import { loadCurrentPage } from './utils/siteUpdates';
 import './App.css'
 
@@ -30,7 +30,12 @@ const PersonalAudioGuidePage = lazyPage(() => import('./pages/PersonalAudioGuide
 const VendingDemoPage = lazyPage(() => import('./pages/VendingDemoPage'));
 
 function App() {
-  
+  const { pathname } = useLocation();
+  // The document may have been loaded for another page. Phones share this address.
+  useEffect(() => {
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://warana.xyz${pathname}`);
+  }, [pathname]);
+
   return (
     <>
       <Suspense fallback={null}>
@@ -61,10 +66,7 @@ function App() {
         <Route path="/presentations" element={<AllPresentationsPage />} />
         <Route path="/vending" element={<VendingMachineOrganoidPage />} />
         <Route path="/vending-demo" element={<VendingDemoPage />} />
-        <Route path="/vending-machine-organoid" element={<Navigate to="/vending" replace />} />
         <Route path="/guide" element={<PersonalAudioGuidePage />} />
-        <Route path="/audio-guide" element={<Navigate to="/guide" replace />} />
-        <Route path="/personal-audio-guide" element={<Navigate to="/guide" replace />} />
 
         {/* Construction page route */}
         <Route path="/construction" element={<ConstructionPage />} />

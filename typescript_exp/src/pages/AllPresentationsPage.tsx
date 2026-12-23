@@ -75,8 +75,8 @@ function AllPresentationsPage() {
     const tableBlock = [tapeHeader, '', tableText].join('\n');
 
     const textItems: TextContentItem[] = [
-      { name: 'back', text: '[[<<<]](#/about)', x: 2, y: 4, fixed: true },
-      { name: 'home', text: '[[HOME]](#/)', x: 12, y: 4, fixed: true },
+      { name: 'back', text: '[[<<<]](/about)', x: 2, y: 4, fixed: true },
+      { name: 'home', text: '[[HOME]](/)', x: 12, y: 4, fixed: true },
       // { name: 'title', text: 'ALL PRESENTATIONS', x: 0, y: percentFromRow(titleStartRow), centered: true, fontName: 'ascii' },
       {
         name: 'table',

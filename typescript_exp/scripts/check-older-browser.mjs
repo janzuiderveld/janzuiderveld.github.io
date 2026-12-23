@@ -14,7 +14,7 @@ try {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   for (const route of ['/', '/coffee', '/camera?photo=1', '/biodiesellm']) {
-    await page.goto(`${process.env.CHECK_URL || 'http://localhost:8000'}/#${route}`);
+    await page.goto(`${process.env.CHECK_URL || 'http://localhost:8000'}${route}`);
     await page.waitForTimeout(2200);
     assert.deepEqual(errors, [], `${route}: startup errors with older browser APIs`);
     assert.ok((await page.locator('pre').first().textContent()).length > 200, `${route}: missing ASCII`);

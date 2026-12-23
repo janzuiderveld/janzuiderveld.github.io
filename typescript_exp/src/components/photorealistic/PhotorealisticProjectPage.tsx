@@ -90,7 +90,7 @@ function PhotorealisticProjectPage({
   useEffect(() => {
     const textItems: TextContentItem[] = [
       { name: 'title', text: title, x: 0, y: 10, centered: true, fontName: 'ascii' },
-      { name: 'back', text: '[[<<<]](#/)', x: 2, y: 4, fixed: true },
+      { name: 'back', text: '[[<<<]](/)', x: 2, y: 4, fixed: true },
       {
         name: 'text',
         text: bodyText,

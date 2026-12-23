@@ -1,0 +1,28 @@
+{
+  "pages": [
+    "/",
+    "/about",
+    "/presentations",
+    "/up",
+    "/guide",
+    "/security",
+    "/biodiesellm",
+    "/vending",
+    "/camera",
+    "/coffee",
+    "/copy",
+    "/microwave",
+    "/fish",
+    "/conversations-beyond-the-ordinary",
+    "/shedrick",
+    "/touching",
+    "/lasers",
+    "/construction",
+    "/vending-demo"
+  ],
+  "aliases": {
+    "/audio-guide": "/guide",
+    "/personal-audio-guide": "/guide",
+    "/vending-machine-organoid": "/vending"
+  }
+}

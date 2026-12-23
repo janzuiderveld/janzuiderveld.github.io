@@ -26,11 +26,11 @@ describe('ProjectPage photo entry targets', () => {
   it.each([390, 430, 820])('gives touch titles side margins and wraps Audio below Personal at %i px', async width => {
     vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() })));
     render(<MemoryRouter><ProjectPage title="Personal Audio Guide" displayTitle="PERSONAL AUDIO GUIDE"
-      hashPathOverride="guide" titleFontName="ascii" text="Body" asciiArt="@@" photo={{src:'/photo.png',alt:'Guide'}}
+      titleFontName="ascii" text="Body" asciiArt="@@" photo={{src:'/photo.png',alt:'Guide'}}
       align={{offsetX:0,offsetY:0,scaleX:1,scaleY:1}} /></MemoryRouter>);
     await waitFor(() => expect(photoModeSceneSpy).toHaveBeenCalled());
     const items = photoModeSceneSpy.mock.calls.at(-1)![0].textContent as TextContentItem[];
-    expect(items.find(item=>item.name==='back')!.text).toBe('[[<<<]](#/)');
+    expect(items.find(item=>item.name==='back')!.text).toBe('[[<<<]](/)');
     const title = items.find(item=>item.name==='title')!;
     const cellWidth = width < 760 ? 5.4 : 7.8;
     const cols = Math.ceil(width / cellWidth);
@@ -87,7 +87,7 @@ describe('ProjectPage photo entry targets', () => {
     const lastCall = photoModeSceneSpy.mock.calls.at(-1)?.[0] as { asciiClickTargets?: string[] };
     expect(lastCall.asciiClickTargets).toEqual(['hero']);
     const items = photoModeSceneSpy.mock.calls.at(-1)![0].textContent as TextContentItem[];
-    expect(items.find(item => item.name === 'back')!.text).toBe('[[<<<]](#/)');
+    expect(items.find(item => item.name === 'back')!.text).toBe('[[<<<]](/)');
   });
 
   it('forwards custom supplemental photo items and layout augmentation to the shared photo scene', async () => {
@@ -204,6 +204,12 @@ describe('ProjectPage photo entry targets', () => {
     }
     expect(rawBounds['hero-video-0'].maxY).toBeLessThan(hero.minY - 6);
     expect(rawBounds['hero-video-image-0'].minY).toBe(142);
+
+    const text = { minX: 5, maxX: 4 + columns, minY: 20, maxY: 60, fixed: false };
+    const beside = (await layoutFor(4000))({ ...layout, rawBounds: { hero, text } }).rawBounds;
+    for (const name of ['hero-video-0', 'hero-video-image-0']) {
+      expect(beside[name]).toMatchObject({ minX: text.minX, maxX: text.maxX });
+    }
 
     const phone = (30 * charWidth);
     const narrow = (await layoutFor(phone))(layout).rawBounds['hero-video-0'];

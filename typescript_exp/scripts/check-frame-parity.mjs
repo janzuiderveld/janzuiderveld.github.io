@@ -54,6 +54,8 @@ const install = seedRipple => {
     }
   };
   // Scripts and CSV files arrive in real time while the page clock stands still.
+  // Builds from before December 2026 keep the page behind a hash.
+  window.__place = () => (location.hash ? location.hash.replace(/^#\/?/, '/') : location.pathname + location.search);
   window.__load = () => settle(20, 20);
   window.__step = async ms => {
     const target = now + ms;
@@ -86,7 +88,9 @@ const install = seedRipple => {
       [node.dataset.href || node.dataset.asciiClickTarget, node.style.left, node.style.top, node.style.width, node.style.height, node.style.zIndex].join());
     const box = pre.getBoundingClientRect();
     return JSON.stringify([pre.textContent, styled, overlays, box.width, box.height, getComputedStyle(pre).fontSize,
-      Boolean(document.getElementById('white-transition-overlay')), location.hash]);
+      Boolean(document.getElementById('white-transition-overlay')), window.__place()])
+      // Builds from before December 2026 link to #/about and #guide instead of /about and /guide.
+      .replace(/(["'])#\/?/g, '$1/');
   };
 };
 
@@ -122,9 +126,9 @@ const run = async ({ script, steps }) => {
   for (const [action, count] of script) {
     for (let i = 0; i < count; i++) {
       actions[action](i);
-      const { hash: route } = location;
+      const place = window.__place();
       await window.__step(steps[i % steps.length]);
-      if (location.hash !== route) await window.__load();
+      if (window.__place() !== place) await window.__load();
       const shot = window.__snapshot();
       window.__shots.push([action, i, shot]);
       hashes.push(hash(shot));

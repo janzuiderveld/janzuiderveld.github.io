@@ -40,7 +40,7 @@ for (const engine of engines) {
         const page = await context.newPage();
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
-        await page.goto(`${base}/#${route}`, { waitUntil: 'load' });
+        await page.goto(`${base}${route}`, { waitUntil: 'load' });
         await page.waitForTimeout(2400);
         const warning = await page.locator('.compatibility-overlay').count();
         if (label !== 'before') assert.equal(warning, 0, `${name}: compatibility warning`);

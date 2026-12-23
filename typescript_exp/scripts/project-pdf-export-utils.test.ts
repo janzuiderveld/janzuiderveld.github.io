@@ -187,8 +187,8 @@ describe('project pdf export helpers', () => {
   });
 
   it('builds the hosted warana route without export-only query params', () => {
-    expect(buildProjectPdfHostedPageUrl('#/fish?pdf=1&pdfbg=1')).toBe('https://warana.xyz/#/fish');
-    expect(buildProjectPdfHostedPageUrl('coffee?photo=1')).toBe('https://warana.xyz/#/coffee?photo=1');
+    expect(buildProjectPdfHostedPageUrl('#/fish?pdf=1&pdfbg=1')).toBe('https://warana.xyz/fish');
+    expect(buildProjectPdfHostedPageUrl('coffee?photo=1')).toBe('https://warana.xyz/coffee?photo=1');
   });
 
   it('positions the title link below the title while keeping it inside the title blob', () => {

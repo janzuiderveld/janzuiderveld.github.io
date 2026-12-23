@@ -11,7 +11,7 @@ const artist = 'Jan Zuiderveld';
 const homeTitle = artist + ' · ' + siteTitle;
 // Explicit public allowlist. Do not export unpublished assets, backups, or development notes.
 const route = slug => slug ? `${base}${slug}/` : base;
-const visual = path => `${origin}/#${path}`;
+const visual = path => origin + path;
 const xml = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const publicUrl = value => {
   const target = String(value).trim();
@@ -186,6 +186,13 @@ const person = { '@id': origin + '/read/about/#jan-zuiderveld' };
 const site = { '@id': origin + '/#website' };
 const workId = slug => ({ '@id': origin + route(slug) + '#artwork' });
 const reference = r => ({ '@type': 'CreativeWork', name: r.title, url: r.url });
+// What messengers and social sites show for a shared link.
+const preview = (page, url) => `<meta property="og:type" content="${page.kind === 'essay' ? 'article' : 'website'}">
+<meta property="og:site_name" content="${siteTitle}">
+<meta property="og:title" content="${xml(page.subject ? page.title + ' · ' + page.subject : page.title)}">
+<meta property="og:description" content="${xml(page.description)}">
+<meta property="og:url" content="${url}">
+${page.image ? `<meta property="og:image" content="${xml(page.image.url)}">\n<meta property="og:image:alt" content="${xml(page.image.alt)}">` : ''}`;
 function metadata(page, profiles) {
   const webPage = {
     '@type': page.members ? 'CollectionPage' : 'WebPage', '@id': page.url + '#page',
@@ -242,12 +249,7 @@ function metadata(page, profiles) {
     });
   }
   const graphText = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
-  return `<meta property="og:type" content="${page.kind === 'essay' ? 'article' : 'website'}">
-<meta property="og:site_name" content="${siteTitle}">
-<meta property="og:title" content="${xml(page.subject ? page.title + ' · ' + page.subject : page.title)}">
-<meta property="og:description" content="${xml(page.description)}">
-<meta property="og:url" content="${page.url}">
-${page.image ? `<meta property="og:image" content="${xml(page.image.url)}">\n<meta property="og:image:alt" content="${xml(page.image.alt)}">` : ''}
+  return `${preview(page, page.url)}
 <script type="application/ld+json">${graphText}</script>`;
 }
 const languagesFor = copies => [
@@ -406,7 +408,7 @@ function projectPage({slug, title, indexable = true}, path, original, info, ctx)
   ];
   if (aliases?.length) workText.push(label('Also presented as ' + aliases.join(', ')));
   if (award) workText.push(label(award));
-  const formats = [['Visual edition', '/#' + path], [info.photo.label || 'Photographs and media', '/#' + path + '?photo=1']];
+  const formats = [['Visual edition', path], [info.photo.label || 'Photographs and media', path + '?photo=1']];
   if (info.video) formats.push(['Film on Vimeo', 'https://vimeo.com/' + info.video]);
   if (info.film && media(info.film)) formats.push(['Film (MP4)', media(info.film)]);
   if (slug === 'copy-machine' && media('copy/Algorithm_Technical_Paper.pdf')) {
@@ -476,12 +478,12 @@ function agentIndex(works, essays, studioPages, translations, biography) {
 // output destination differ. No user-supplied path is ever read from the disk.
 export async function renderEdition({home, robots, media}) {
   const files = new Map();
-  const [intro, contact, approach, bio, profiles, callout, routes, workInfo, library, sources, programs, full, awards, pubs, dates, copies] = await Promise.all([
+  const [intro, contact, approach, bio, profiles, callout, routes, workInfo, library, sources, programs, full, awards, pubs, dates, copies, sitePages] = await Promise.all([
     asset('studio-intro.txt'), json('studio-contact'), asset('studio-approach.txt'), asset('artist-bio.txt'),
     json('artist-profiles'), asset('audio-guide/public-callout.txt'),
     json('work-routes'), json('works'), json('essays/index'), json('references'),
     csv('selected_presentations'), csv('all_presentations'), csv('selected_awards'),
-    csv('selected_publications'), csv('upcoming_exhibitions'), json('index-translations'),
+    csv('selected_publications'), csv('upcoming_exhibitions'), json('index-translations'), json('site-pages'),
   ]);
   for (const document of pdfEditions) files.set('read/' + document.text, await documentText(document));
   const records = Object.values(routes);
@@ -590,6 +592,30 @@ export async function renderEdition({home, robots, media}) {
       description: home.match(/<meta name="description" content="([^"]+)"/)?.[1] || index.description};
     const head = insert(home,'WARANA_METADATA',metadata(homePage, profiles));
     files.set('index.html',insert(head,'WARANA_PUBLIC_WORK_LINKS',options.html+'\n'+contents(homeWorks).html));
+    // Pages can only answer an address that has a file. '/coffee' reads coffee.html, '/coffee/' the folder.
+    const shell = path => {
+      const page = pages.find(p => p.visual === visual(path));
+      if (!page) throw Error('No text page describes ' + path);
+      const swap = (source, pattern, content) => {
+        if (!pattern.test(source)) throw Error('Missing from index.html: ' + pattern);
+        return source.replace(pattern, () => content);
+      };
+      const text = local(page);
+      let source = insert(home,'WARANA_METADATA',
+        (page.indexable ? '' : '<meta name="robots" content="noindex,follow">\n') + preview(page, visual(path)));
+      source = swap(source, /<meta name="description"[^>]*>/, `<meta name="description" content="${xml(page.description)}" />`);
+      source = swap(source, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${visual(path)}" />`);
+      source = swap(source, /<link rel="alternate" href="\/read\/"[^>]*>/, `<link rel="alternate" href="${text}" type="text/html" title="${xml(page.title)}, text edition" />`);
+      source = swap(source, /<link rel="alternate" href="\/read\/index\.md"[^>]*>/, `<link rel="alternate" href="${text}index.md" type="text/markdown" title="${xml(page.title)} in Markdown" />`);
+      source = swap(source, /<h1>.*?<\/h1>/s, `<h1>${xml(page.title)}</h1>`);
+      return insert(source,'WARANA_PUBLIC_WORK_LINKS',combine(prose(page.summary || page.description), links([[page.title + ', text edition', text], [siteTitle, '/']])).html);
+    };
+    const addresses = sitePages.pages.filter(path => path !== '/').map(path => [path, path]).concat(Object.entries(sitePages.aliases));
+    for (const [address, path] of addresses) {
+      const content = shell(path);
+      files.set(address.slice(1) + '.html', content);
+      files.set(address.slice(1) + '/index.html', content);
+    }
   }
   const listed = pages.filter(p => p.indexable);
   files.set('read/catalog.json', JSON.stringify({

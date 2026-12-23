@@ -57,6 +57,19 @@ describe('stackAroundPicture', () => {
     }
   });
 
+  it('takes the edges of the text when the picture is narrower than it', () => {
+    const text = { minX: 33, maxX: 130, minY: 28, maxY: 50, fixed: false };
+    const bounds = stackAroundPicture({ media, picture, text, fixed: false, metrics });
+    for (const { anchorName, heightRatio } of media) {
+      const { minX, maxX, minY, maxY } = bounds[anchorName];
+      expect([minX, maxX]).toEqual([33, 130]);
+      expect((maxY - minY + 1) * 13).toBeCloseTo(98 * 8 * heightRatio);
+    }
+    const narrowText = { ...text, minX: 55, maxX: 78 };
+    expect(stackAroundPicture({ media, picture, text: narrowText, fixed: false, metrics }))
+      .toEqual(stackAroundPicture({ media, picture, fixed: false, metrics }));
+  });
+
   it('stacks on whole rows without closing the gaps', () => {
     const { film, photo, reel } = stackAroundPicture({ media, picture, fixed: false, metrics });
     for (const { minY } of [film, photo, reel]) expect(Number.isInteger(minY)).toBe(true);

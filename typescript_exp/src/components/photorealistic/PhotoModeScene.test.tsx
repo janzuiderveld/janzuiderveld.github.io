@@ -5,6 +5,7 @@ import { StrictMode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getCurrentCharMetrics } from '../ascii-art2/constants';
 import PhotoModeScene from './PhotoModeScene';
+import type { PhotorealisticLayout } from './PhotorealisticLayer';
 
 const asciiArtGeneratorSpy = vi.fn();
 const photorealisticLayerSpy = vi.fn();
@@ -90,7 +91,7 @@ const getLatestScrollToOffset = () =>
 
 describe('PhotoModeScene resize centering', () => {
   it.each([true, 'always'] as const)('handles an already visible scanner with centerOnEnter=%s', async mode => {
-    window.location.hash = '#/security';
+    window.history.replaceState(null, '', '/security');
     const { charHeight } = getCurrentCharMetrics();
     setViewportSize(900, 110 * charHeight);
     render(<PhotoModeScene textContent={[]} asciiClickTargets={['hero']} centerOnEnter={mode}
@@ -115,7 +116,7 @@ describe('PhotoModeScene resize centering', () => {
     pauseSpy = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
     loadSpy = vi.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(() => {});
     setViewportSize(1280, 720);
-    window.location.hash = '#/fish?photo=1';
+    window.history.replaceState(null, '', '/fish?photo=1');
   });
 
   afterEach(() => {
@@ -124,12 +125,12 @@ describe('PhotoModeScene resize centering', () => {
     pauseSpy.mockRestore();
     loadSpy.mockRestore();
     vi.useRealTimers();
-    window.location.hash = '#/';
+    window.history.replaceState(null, '', '/');
     vi.unstubAllGlobals();
   });
 
   it.each(['touchend', 'touchcancel', 'multitouch', 'blur'])('follows a finger without consuming scroll input and clears on %s', async ending => {
-    window.location.hash = '#/coffee';
+    window.history.replaceState(null, '', '/coffee');
     render(<PhotoModeScene textContent={[]} asciiClickTargets={['hero']} photoItems={[{
       id:'coffee-main', anchorName:'hero',lowSrc:'/coffee.png',highSrc:'/coffee.png',alt:'Coffee'
     }]} />);
@@ -159,7 +160,7 @@ describe('PhotoModeScene resize centering', () => {
   });
 
   it('keeps the ASCII reveal on the rendered character rows after fractional scrolling', async () => {
-    window.location.hash = '#/vending';
+    window.history.replaceState(null, '', '/vending');
     render(<PhotoModeScene textContent={[]} photoItems={[{
       id: 'vending-main', anchorName: 'hero', lowSrc: '/vending.png', highSrc: '/vending.png', alt: 'Vending'
     }]} />);
@@ -185,7 +186,7 @@ describe('PhotoModeScene resize centering', () => {
   });
 
   it('keeps both fades aligned to the ASCII rows, including the first entry', async () => {
-    window.location.hash = '#/coffee';
+    window.history.replaceState(null, '', '/coffee');
     render(<PhotoModeScene textContent={[]} asciiClickTargets={['hero']} photoItems={[{
       id: 'coffee', anchorName: 'hero', lowSrc: '/coffee.png', highSrc: '/coffee.png', alt: 'Coffee'
     }]} />);
@@ -202,7 +203,7 @@ describe('PhotoModeScene resize centering', () => {
   });
 
   it('only accepts artwork bounds for photo entry, independent of the photo alignment or peek radius', async () => {
-    window.location.hash = '#/coffee';
+    window.history.replaceState(null, '', '/coffee');
     render(<PhotoModeScene textContent={[]} asciiClickTargets={['hero']} photoItems={[{
       id: 'coffee', anchorName: 'hero', lowSrc: '/coffee.png', highSrc: '/coffee.png', alt: 'Coffee', offsetX: 50
     }]} />);
@@ -228,7 +229,7 @@ describe('PhotoModeScene resize centering', () => {
   });
 
   it('settles first-entry centering before starting either fade', async () => {
-    window.location.hash = '#/coffee';
+    window.history.replaceState(null, '', '/coffee');
     render(<PhotoModeScene textContent={[]} asciiClickTargets={['hero']} centerOnEnter initialScrollTargetId="target" photoItems={[{
       id: 'coffee', anchorName: 'hero', lowSrc: '/coffee.png', highSrc: '/coffee.png', alt: 'Coffee'
     }]} />);
@@ -237,6 +238,33 @@ describe('PhotoModeScene resize centering', () => {
     expect(photorealisticLayerSpy.mock.calls.at(-1)![0].opacity).toBe(0);
     await act(async () => vi.advanceTimersByTime(50));
     expect(photorealisticLayerSpy.mock.calls.at(-1)![0].opacity).toBe(1);
+  });
+
+  it('makes room for media above the first row in the photo view only, and fades it out in place', async () => {
+    window.history.replaceState(null, '', '/microwave');
+    const film = { minX: 0, maxX: 20, minY: -15, maxY: 60, fixed: false };
+    const addFilm = ({ rawBounds, paddedBounds }: PhotorealisticLayout) => (
+      { rawBounds: { ...rawBounds, film }, paddedBounds: { ...paddedBounds, film } }
+    );
+    render(<PhotoModeScene textContent={[]} asciiClickTargets={['hero']} centerOnEnter layoutAugmenter={addFilm}
+      initialScrollTargetId="film" initialScrollAlignment="start" initialScrollPaddingRows={5} photoItems={[{
+        id: 'microwave', anchorName: 'hero', lowSrc: '/microwave.png', highSrc: '/microwave.png', alt: 'Microwave'
+      }, {
+        id: 'film', anchorName: 'film', mediaType: 'video', kind: 'file', videoSrc: '/film.mp4', alt: 'Film'
+      }]} />);
+    const { charHeight } = getCurrentCharMetrics();
+    const page = () => asciiArtGeneratorSpy.mock.calls.at(-1)![0];
+    const photos = () => photorealisticLayerSpy.mock.calls.at(-1)![0];
+    expect(page()).toMatchObject({ roomAbove: 20 * charHeight, roomAboveOpen: false });
+
+    await act(async () => page().onAsciiClickStart());
+    expect(page()).toMatchObject({ scrollToOffset: -20 * charHeight, roomAboveOpen: true });
+    await act(async () => page().onScrollOffsetChange(-20 * charHeight));
+    await act(async () => vi.advanceTimersByTime(1100));
+    await act(async () => (window as typeof window & { __projectPhotoMode?: { exit: () => void } }).__projectPhotoMode?.exit());
+    expect(page()).toMatchObject({ scrollToOffset: null, roomAboveOpen: false });
+    await act(async () => page().onScrollOffsetChange(0));
+    expect(photos().scrollOffset).toBe(-20 * charHeight);
   });
 
   it('recenters the active photo entry target after viewport resize', async () => {

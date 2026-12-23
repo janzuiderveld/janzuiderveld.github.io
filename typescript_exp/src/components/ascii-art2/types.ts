@@ -9,6 +9,9 @@ export interface AsciiArtGeneratorProps {
   mobileScale?: number;
   nativeLinkLabels?: Record<string, string>;
   maxScrollHeight?: number;
+  // Pixels above the first row that commands may scroll to, and visitors too while open.
+  roomAbove?: number;
+  roomAboveOpen?: boolean;
   onScrollOffsetChange?: (offset: number) => void;
   onLayoutChange?: (layout: AsciiLayoutInfo) => void;
   onAsciiClickStart?: (position: { x: number; y: number }) => void;

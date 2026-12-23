@@ -15,7 +15,7 @@ describe('project pdf collection utils', () => {
       { title: 'Life on _', route: 'camera', fileStem: 'life-on' },
       { title: 'This is not a fish', route: 'fish', fileStem: 'this-is-not-a-fish' },
       { title: 'Vending Machine Organoid', route: 'vending', fileStem: 'vending-machine-organoid' },
-      { title: 'Personal Audio Guide', route: '#guide', fileStem: 'personal-audio-guide' }
+      { title: 'Personal Audio Guide', route: 'guide', fileStem: 'personal-audio-guide' }
     ]);
   });
 
@@ -24,10 +24,10 @@ describe('project pdf collection utils', () => {
     expect(buildProjectPdfCollectionOutputPath('output/pdf/custom.pdf')).toBe('output/pdf/custom.pdf');
   });
 
-  it('keeps the guide route on the bare hash entry expected by the app', () => {
+  it('ends with the guide', () => {
     expect(DEFAULT_PROJECT_PDF_COLLECTION.at(-1)).toEqual({
       title: 'Personal Audio Guide',
-      route: '#guide',
+      route: 'guide',
       fileStem: 'personal-audio-guide'
     });
   });

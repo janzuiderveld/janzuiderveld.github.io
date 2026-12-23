@@ -52,7 +52,7 @@ const HOME_TITLE_WITH_AXES = HOME_TITLE_ASCII.split('\n')
   .map((row, i) => '   ' + row + AXES[i])
   .join('\n');
 const ABOUT_LINK_LABEL = 'ABOUT';
-const ABOUT_LINK_TEXT = `[${ABOUT_LINK_LABEL}](#/about)`;
+const ABOUT_LINK_TEXT = `[${ABOUT_LINK_LABEL}](/about)`;
 const ABOUT_PADDING_X = 3;
 const ABOUT_CORE_PREFIX = '–';
 const ABOUT_CORE_SUFFIX = '–';
@@ -313,20 +313,20 @@ function HomePage({ compatibilityOverlayActive = false }: HomePageProps) {
 
         // Extract individual works from the works text
         const works = [
-          { title: "[[Personal Audio Guide]](#guide)", x: 16, y: 18, name: "work-guide" },
-          { title: "[[Security Machine]](#/security)", x: 18, y: 19, name: "work-security" },
-          { title: "[[B10d13$3L-LLM]](#/biodiesellm)", x: 20, y: 19, name: "work-biodiesellm" },
-          { title: "[[Vending Machine Organoid]](#vending)", x: 24, y: 20, name: "work-vending" },
-          { title: "[[Life on _]](#camera)", x: 19, y: 22, name: "work-camera" },
-          { title: "[[Coffee Machine]](#coffee)", x: 72, y: 39, name: "work-coffee" },
-          { title: "[[Copy Machine]](#copy)", x: 78, y: 55, name: "work-copy" },
-          { title: "[[Microwave]](#microwave)", x: 85, y: 30, name: "work-microwave" },
-          { title: "[[This is not a fish]](#fish)", x: 8, y: 39, name: "work-fish" },
-          { title: "[[Conversations Beyond the Ordinary]](#conversations-beyond-the-ordinary)", x: 40, y: 72, name: "work-conversations" },
-          { title: "[[Shedrick]](#shedrick)", x: 92, y: 22, name: "work-shedrick" },
-          { title: "[[REDACTED(WIP)]](#/construction)", x: 25, y: 49, name: "work-radio" },
-          { title: "[[Touching Distance]](#/construction)", x: 33, y: 80, name: "work-touching" },
-          { title: "[[Lasers]](#/construction)", x: 26, y: 77, name: "work-lasers" },
+          { title: "[[Personal Audio Guide]](/guide)", x: 16, y: 18, name: "work-guide" },
+          { title: "[[Security Machine]](/security)", x: 18, y: 19, name: "work-security" },
+          { title: "[[B10d13$3L-LLM]](/biodiesellm)", x: 20, y: 19, name: "work-biodiesellm" },
+          { title: "[[Vending Machine Organoid]](/vending)", x: 24, y: 20, name: "work-vending" },
+          { title: "[[Life on _]](/camera)", x: 19, y: 22, name: "work-camera" },
+          { title: "[[Coffee Machine]](/coffee)", x: 72, y: 39, name: "work-coffee" },
+          { title: "[[Copy Machine]](/copy)", x: 78, y: 55, name: "work-copy" },
+          { title: "[[Microwave]](/microwave)", x: 85, y: 30, name: "work-microwave" },
+          { title: "[[This is not a fish]](/fish)", x: 8, y: 39, name: "work-fish" },
+          { title: "[[Conversations Beyond the Ordinary]](/conversations-beyond-the-ordinary)", x: 40, y: 72, name: "work-conversations" },
+          { title: "[[Shedrick]](/shedrick)", x: 92, y: 22, name: "work-shedrick" },
+          { title: "[[REDACTED(WIP)]](/construction)", x: 25, y: 49, name: "work-radio" },
+          { title: "[[Touching Distance]](/construction)", x: 33, y: 80, name: "work-touching" },
+          { title: "[[Lasers]](/construction)", x: 26, y: 77, name: "work-lasers" },
         ];
 
         let textItems: TextContentItem[] = [];

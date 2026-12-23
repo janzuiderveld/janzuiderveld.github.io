@@ -12,22 +12,22 @@ const outputRoot = path.resolve('tmp', 'safari-checks', useTechnologyPreview ? '
 const scenarios = [
   {
     name: 'home-desktop-scroll',
-    url: `${baseUrl}/#/`,
+    url: `${baseUrl}/`,
     rect: { width: 1280, height: 720 }
   },
   {
     name: 'coffee-desktop-scroll',
-    url: `${baseUrl}/#/coffee`,
+    url: `${baseUrl}/coffee`,
     rect: { width: 1280, height: 720 }
   },
   {
     name: 'camera-desktop-scroll',
-    url: `${baseUrl}/#/camera`,
+    url: `${baseUrl}/camera`,
     rect: { width: 1280, height: 720 }
   },
   {
     name: 'home-tall-idle',
-    url: `${baseUrl}/#/`,
+    url: `${baseUrl}/`,
     rect: { width: 900, height: 1600 },
     mode: 'idle'
   }
@@ -145,7 +145,7 @@ try {
 const results = [];
 
 try {
-  await driver.get(`${baseUrl}/#/`);
+  await driver.get(`${baseUrl}/`);
   await driver.executeScript(primeSessionStorage);
 
   for (const scenario of scenarios) {

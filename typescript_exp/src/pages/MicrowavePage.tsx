@@ -31,6 +31,7 @@ function MicrowavePage() {
         }
       ]}
       photoInitialScrollTargetId={MICROWAVE_VIDEO_ANCHOR_NAME}
+      photoInitialScrollPaddingRows={5}
       photoCenterOnEnter
     />
   );

@@ -77,31 +77,31 @@ describe('HomePage', () => {
     };
 
     const menu = lastCall.textContent?.find(item => item.name === 'about')?.text;
-    expect(menu).toBe('–   [ABOUT](#/about)   –');
+    expect(menu).toBe('–   [ABOUT](/about)   –');
     expect(lastCall.textContent?.some(item => item.text?.includes('/read/'))).toBe(false);
     expect(lastCall.textContent?.map(item => item.text).join(' ')).not.toMatch(/commissions/i);
     const workItems = (lastCall.textContent ?? []).filter(item => item.name?.startsWith('work-'));
 
-    expect(workItems.filter(item => item.text?.includes('#/security'))).toHaveLength(1);
+    expect(workItems.filter(item => item.text?.includes('/security'))).toHaveLength(1);
     expect(workItems.slice(0, 5)).toEqual([
       expect.objectContaining({
         name: 'work-guide',
-        text: '[[Personal Audio Guide]](#guide)',
+        text: '[[Personal Audio Guide]](/guide)',
         anchorTo: 'upcoming'
       }),
       expect.objectContaining({
         name: 'work-security',
-        text: '[[Security Machine]](#/security)',
+        text: '[[Security Machine]](/security)',
         anchorTo: 'work-guide'
       }),
       expect.objectContaining({
         name: 'work-biodiesellm',
-        text: '[[B10d13$3L-LLM]](#/biodiesellm)',
+        text: '[[B10d13$3L-LLM]](/biodiesellm)',
         anchorTo: 'work-security'
       }),
       expect.objectContaining({
         name: 'work-vending',
-        text: '[[Vending Machine Organoid]](#vending)',
+        text: '[[Vending Machine Organoid]](/vending)',
         anchorTo: 'work-biodiesellm'
       }),
       expect.objectContaining({
