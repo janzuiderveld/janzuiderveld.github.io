@@ -1,7 +1,7 @@
 # B10d13$3L-LLM
 
 HTML: https://warana.xyz/read/biodiesellm/
-Visual edition: https://warana.xyz/#/biodiesellm
+Visual edition: https://warana.xyz/biodiesellm
 
 Initiated by Gökay Atabek in collaboration with Jan Zuiderveld and Ritsert Mans
 
@@ -13,8 +13,8 @@ Performative installation with biodiesel, salvaged hardware, language models and
 
 Also presented as BiodieseLLM
 
-- [Visual edition](<https://warana.xyz/#/biodiesellm>)
-- [Photographs and media](<https://warana.xyz/#/biodiesellm?photo=1>)
+- [Visual edition](<https://warana.xyz/biodiesellm>)
+- [Photographs and media](<https://warana.xyz/biodiesellm?photo=1>)
 
 ## From the visual edition
 

@@ -1,7 +1,7 @@
 # All presentations
 
 HTML: https://warana.xyz/read/presentations/
-Visual edition: https://warana.xyz/#/presentations
+Visual edition: https://warana.xyz/presentations
 
 - [Exhibition documentation and reviews](<https://warana.xyz/read/press/>)
 

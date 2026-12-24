@@ -1,7 +1,7 @@
 # Security Machine
 
 HTML: https://warana.xyz/read/security-machine/
-Visual edition: https://warana.xyz/#/security
+Visual edition: https://warana.xyz/security
 
 Jan Zuiderveld · 2026
 
@@ -11,8 +11,8 @@ Behind the curtains, the conveyor belt moves with the conversation. You give ver
 
 Performative installation with a luggage scanner, a conveyor belt and conversational AI
 
-- [Visual edition](<https://warana.xyz/#/security>)
-- [Edited photograph](<https://warana.xyz/#/security?photo=1>)
+- [Visual edition](<https://warana.xyz/security>)
+- [Edited photograph](<https://warana.xyz/security?photo=1>)
 
 ## From the visual edition
 

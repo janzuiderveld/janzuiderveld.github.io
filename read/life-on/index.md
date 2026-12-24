@@ -1,7 +1,7 @@
 # Life on _
 
 HTML: https://warana.xyz/read/life-on/
-Visual edition: https://warana.xyz/#/camera
+Visual edition: https://warana.xyz/camera
 
 Jan Zuiderveld
 
@@ -13,8 +13,8 @@ Performative installation, broadcast camera, computer vision and AI-generated sp
 
 Also presented as Life on FACT
 
-- [Visual edition](<https://warana.xyz/#/camera>)
-- [Photographs and media](<https://warana.xyz/#/camera?photo=1>)
+- [Visual edition](<https://warana.xyz/camera>)
+- [Photographs and media](<https://warana.xyz/camera?photo=1>)
 - [Film on Vimeo](<https://vimeo.com/1070684213>)
 
 ## From the visual edition

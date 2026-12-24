@@ -1,7 +1,7 @@
 # Microwave
 
 HTML: https://warana.xyz/read/microwave/
-Visual edition: https://warana.xyz/#/microwave
+Visual edition: https://warana.xyz/microwave
 
 Jan Zuiderveld
 
@@ -11,8 +11,8 @@ The guests may have reservations about the conditions under which they were made
 
 Performative sound installation, microwave oven and AI-generated conversation
 
-- [Visual edition](<https://warana.xyz/#/microwave>)
-- [Photographs and media](<https://warana.xyz/#/microwave?photo=1>)
+- [Visual edition](<https://warana.xyz/microwave>)
+- [Photographs and media](<https://warana.xyz/microwave?photo=1>)
 - [Film on Vimeo](<https://vimeo.com/897392617>)
 - [Film (MP4)](<https://warana.xyz/assets/microwave_sample-web-DUciAp-Y.mp4>)
 

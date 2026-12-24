@@ -1,7 +1,7 @@
 # Copy Machine
 
 HTML: https://warana.xyz/read/copy-machine/
-Visual edition: https://warana.xyz/#/copy
+Visual edition: https://warana.xyz/copy
 
 Jan Zuiderveld
 
@@ -13,8 +13,8 @@ Performative installation with audience participation, a Xerox photocopier, pape
 
 Also presented as Dream Machine
 
-- [Visual edition](<https://warana.xyz/#/copy>)
-- [Photographs and media](<https://warana.xyz/#/copy?photo=1>)
+- [Visual edition](<https://warana.xyz/copy>)
+- [Photographs and media](<https://warana.xyz/copy?photo=1>)
 - [Film (MP4)](<https://warana.xyz/assets/copy_machine_sequence_720p-CFzSRHv5.mp4>)
 - [Technical paper (PDF)](<https://warana.xyz/assets/Algorithm_Technical_Paper-BNEJhn67.pdf>)
 

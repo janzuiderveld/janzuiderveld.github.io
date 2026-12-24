@@ -62,7 +62,7 @@ warana.xyz is an artistic studio and evolving host organism for embodied algorit
 # Personal Audio Guide
 
 HTML: https://warana.xyz/read/personal-audio-guide/
-Visual edition: https://warana.xyz/#/guide
+Visual edition: https://warana.xyz/guide
 
 Jan Zuiderveld
 
@@ -72,8 +72,8 @@ Throughout the exhibition, the guide has been taking an interest in you. It has 
 
 Performative sound installation, telephone, conversational AI and voice cloning
 
-- [Visual edition](<https://warana.xyz/#/guide>)
-- [Photographs and media](<https://warana.xyz/#/guide?photo=1>)
+- [Visual edition](<https://warana.xyz/guide>)
+- [Photographs and media](<https://warana.xyz/guide?photo=1>)
 - [Film on Vimeo](<https://vimeo.com/1171945928>)
 
 ## Text from the installation
@@ -106,7 +106,7 @@ museum interpretation · surveillance · consent · synthetic voices
 # Security Machine
 
 HTML: https://warana.xyz/read/security-machine/
-Visual edition: https://warana.xyz/#/security
+Visual edition: https://warana.xyz/security
 
 Jan Zuiderveld · 2026
 
@@ -116,8 +116,8 @@ Behind the curtains, the conveyor belt moves with the conversation. You give ver
 
 Performative installation with a luggage scanner, a conveyor belt and conversational AI
 
-- [Visual edition](<https://warana.xyz/#/security>)
-- [Edited photograph](<https://warana.xyz/#/security?photo=1>)
+- [Visual edition](<https://warana.xyz/security>)
+- [Edited photograph](<https://warana.xyz/security?photo=1>)
 
 ## From the visual edition
 
@@ -159,7 +159,7 @@ security screening · intimacy · access · self-disclosure
 # B10d13$3L-LLM
 
 HTML: https://warana.xyz/read/biodiesellm/
-Visual edition: https://warana.xyz/#/biodiesellm
+Visual edition: https://warana.xyz/biodiesellm
 
 Initiated by Gökay Atabek in collaboration with Jan Zuiderveld and Ritsert Mans
 
@@ -171,8 +171,8 @@ Performative installation with biodiesel, salvaged hardware, language models and
 
 Also presented as BiodieseLLM
 
-- [Visual edition](<https://warana.xyz/#/biodiesellm>)
-- [Photographs and media](<https://warana.xyz/#/biodiesellm?photo=1>)
+- [Visual edition](<https://warana.xyz/biodiesellm>)
+- [Photographs and media](<https://warana.xyz/biodiesellm?photo=1>)
 
 ## From the visual edition
 
@@ -213,7 +213,7 @@ energy use · material infrastructure of AI · human labour
 # Vending Machine Organoid
 
 HTML: https://warana.xyz/read/vending-machine-organoid/
-Visual edition: https://warana.xyz/#/vending
+Visual edition: https://warana.xyz/vending
 
 Xinyi Zhang and Jan Zuiderveld
 
@@ -225,8 +225,8 @@ Performative bioart installation with a vending machine and living neural tissue
 
 Also presented as Organoid Vending Machine
 
-- [Visual edition](<https://warana.xyz/#/vending>)
-- [Photographs and media](<https://warana.xyz/#/vending?photo=1>)
+- [Visual edition](<https://warana.xyz/vending>)
+- [Photographs and media](<https://warana.xyz/vending?photo=1>)
 - [Film on Vimeo](<https://vimeo.com/1179367379>)
 
 ## From the visual edition
@@ -275,7 +275,7 @@ biological computing · automation · labour · organoid intelligence
 # Life on _
 
 HTML: https://warana.xyz/read/life-on/
-Visual edition: https://warana.xyz/#/camera
+Visual edition: https://warana.xyz/camera
 
 Jan Zuiderveld
 
@@ -287,8 +287,8 @@ Performative installation, broadcast camera, computer vision and AI-generated sp
 
 Also presented as Life on FACT
 
-- [Visual edition](<https://warana.xyz/#/camera>)
-- [Photographs and media](<https://warana.xyz/#/camera?photo=1>)
+- [Visual edition](<https://warana.xyz/camera>)
+- [Photographs and media](<https://warana.xyz/camera?photo=1>)
 - [Film on Vimeo](<https://vimeo.com/1070684213>)
 
 ## From the visual edition
@@ -344,7 +344,7 @@ the museum gaze · live narration · spectatorship · documentary
 # Coffee Machine
 
 HTML: https://warana.xyz/read/coffee-machine/
-Visual edition: https://warana.xyz/#/coffee
+Visual edition: https://warana.xyz/coffee
 
 Jan Zuiderveld · 2023
 
@@ -354,8 +354,8 @@ The queue becomes an audience. Strangers watch one another negotiate with an alg
 
 Performative installation, coffee vending machine and conversational AI
 
-- [Visual edition](<https://warana.xyz/#/coffee>)
-- [Photographs and media](<https://warana.xyz/#/coffee?photo=1>)
+- [Visual edition](<https://warana.xyz/coffee>)
+- [Photographs and media](<https://warana.xyz/coffee?photo=1>)
 - [Film on Vimeo](<https://vimeo.com/897392617>)
 
 ## From the visual edition
@@ -478,7 +478,7 @@ emotional labour · automated decision-making · participatory art · humour
 # Copy Machine
 
 HTML: https://warana.xyz/read/copy-machine/
-Visual edition: https://warana.xyz/#/copy
+Visual edition: https://warana.xyz/copy
 
 Jan Zuiderveld
 
@@ -490,8 +490,8 @@ Performative installation with audience participation, a Xerox photocopier, pape
 
 Also presented as Dream Machine
 
-- [Visual edition](<https://warana.xyz/#/copy>)
-- [Photographs and media](<https://warana.xyz/#/copy?photo=1>)
+- [Visual edition](<https://warana.xyz/copy>)
+- [Photographs and media](<https://warana.xyz/copy?photo=1>)
 - [Film (MP4)](<https://warana.xyz/assets/copy_machine_sequence_720p-CFzSRHv5.mp4>)
 - [Technical paper (PDF)](<https://warana.xyz/assets/Algorithm_Technical_Paper-BNEJhn67.pdf>)
 
@@ -576,7 +576,7 @@ authorship · printmaking · human–computer collaboration · machine learning
 # Microwave
 
 HTML: https://warana.xyz/read/microwave/
-Visual edition: https://warana.xyz/#/microwave
+Visual edition: https://warana.xyz/microwave
 
 Jan Zuiderveld
 
@@ -586,8 +586,8 @@ The guests may have reservations about the conditions under which they were made
 
 Performative sound installation, microwave oven and AI-generated conversation
 
-- [Visual edition](<https://warana.xyz/#/microwave>)
-- [Photographs and media](<https://warana.xyz/#/microwave?photo=1>)
+- [Visual edition](<https://warana.xyz/microwave>)
+- [Photographs and media](<https://warana.xyz/microwave?photo=1>)
 - [Film on Vimeo](<https://vimeo.com/897392617>)
 - [Film (MP4)](<https://warana.xyz/assets/microwave_sample-web-DUciAp-Y.mp4>)
 
@@ -646,7 +646,7 @@ synthetic media · consumer culture · advertising · satire
 # This is not a fish
 
 HTML: https://warana.xyz/read/this-is-not-a-fish/
-Visual edition: https://warana.xyz/#/fish
+Visual edition: https://warana.xyz/fish
 
 Jan Zuiderveld
 
@@ -656,8 +656,8 @@ The fish has a remarkably good idea of what interests its audience. It asks.
 
 Performative installation with an animatronic singing fish, conversation and generated music
 
-- [Visual edition](<https://warana.xyz/#/fish>)
-- [Photographs and media](<https://warana.xyz/#/fish?photo=1>)
+- [Visual edition](<https://warana.xyz/fish>)
+- [Photographs and media](<https://warana.xyz/fish?photo=1>)
 - [Film on Vimeo](<https://vimeo.com/1153081771>)
 
 ## From the visual edition
@@ -684,7 +684,7 @@ personalisation · social media · parasocial relationships · performance
 # Conversations Beyond the Ordinary
 
 HTML: https://warana.xyz/read/conversations-beyond-the-ordinary/
-Visual edition: https://warana.xyz/#/conversations-beyond-the-ordinary
+Visual edition: https://warana.xyz/conversations-beyond-the-ordinary
 
 Jan Zuiderveld
 
@@ -696,8 +696,8 @@ Ensemble of three performative installations with embodied AI
 
 Honorary Mention, Interactive Art +, Prix Ars Electronica 2024
 
-- [Visual edition](<https://warana.xyz/#/conversations-beyond-the-ordinary>)
-- [Photographs and media](<https://warana.xyz/#/conversations-beyond-the-ordinary?photo=1>)
+- [Visual edition](<https://warana.xyz/conversations-beyond-the-ordinary>)
+- [Photographs and media](<https://warana.xyz/conversations-beyond-the-ordinary?photo=1>)
 - [Film (MP4)](<https://warana.xyz/assets/iii_mini_docu-web-nrUwxnOg.mp4>)
 
 ## From the visual edition
@@ -757,7 +757,7 @@ everyday technology · technological animism · office rituals · participation
 # Shedrick
 
 HTML: https://warana.xyz/read/shedrick/
-Visual edition: https://warana.xyz/#/shedrick
+Visual edition: https://warana.xyz/shedrick
 
 Jan Zuiderveld · 2024
 
@@ -767,8 +767,8 @@ At Waking Life in 2024, the conversation took place through a closed door. If yo
 
 Performative architectural installation with a talking shed, doorbell and lock
 
-- [Visual edition](<https://warana.xyz/#/shedrick>)
-- [Photographs and media](<https://warana.xyz/#/shedrick?photo=1>)
+- [Visual edition](<https://warana.xyz/shedrick>)
+- [Photographs and media](<https://warana.xyz/shedrick?photo=1>)
 
 ## From the visual edition
 
@@ -926,7 +926,7 @@ Exhibitions, criticism and conversations about the work of Jan Zuiderveld and co
 # Jan Zuiderveld
 
 HTML: https://warana.xyz/read/about/
-Visual edition: https://warana.xyz/#/about
+Visual edition: https://warana.xyz/about
 
 Jan Zuiderveld is a Dutch artist and researcher working at the intersection of artificial intelligence, behavioural psychology and contemporary installation art. His practice investigates the emergence of technological animism in everyday life.
 
@@ -1011,7 +1011,7 @@ In Bucharest, the keynote [Perceiving Aliveness in Embodied AI](<https://cinetic
 # Exhibition calendar
 
 HTML: https://warana.xyz/read/upcoming/
-Visual edition: https://warana.xyz/#/up
+Visual edition: https://warana.xyz/up
 
 | Work | Event | Location | Dates as listed |
 | --- | --- | --- | --- |
@@ -1026,7 +1026,7 @@ Visual edition: https://warana.xyz/#/up
 # All presentations
 
 HTML: https://warana.xyz/read/presentations/
-Visual edition: https://warana.xyz/#/presentations
+Visual edition: https://warana.xyz/presentations
 
 - [Exhibition documentation and reviews](<https://warana.xyz/read/press/>)
 

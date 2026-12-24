@@ -1,7 +1,7 @@
 # This is not a fish
 
 HTML: https://warana.xyz/read/this-is-not-a-fish/
-Visual edition: https://warana.xyz/#/fish
+Visual edition: https://warana.xyz/fish
 
 Jan Zuiderveld
 
@@ -11,8 +11,8 @@ The fish has a remarkably good idea of what interests its audience. It asks.
 
 Performative installation with an animatronic singing fish, conversation and generated music
 
-- [Visual edition](<https://warana.xyz/#/fish>)
-- [Photographs and media](<https://warana.xyz/#/fish?photo=1>)
+- [Visual edition](<https://warana.xyz/fish>)
+- [Photographs and media](<https://warana.xyz/fish?photo=1>)
 - [Film on Vimeo](<https://vimeo.com/1153081771>)
 
 ## From the visual edition

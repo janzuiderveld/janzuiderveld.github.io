@@ -1,7 +1,7 @@
 # Coffee Machine
 
 HTML: https://warana.xyz/read/coffee-machine/
-Visual edition: https://warana.xyz/#/coffee
+Visual edition: https://warana.xyz/coffee
 
 Jan Zuiderveld · 2023
 
@@ -11,8 +11,8 @@ The queue becomes an audience. Strangers watch one another negotiate with an alg
 
 Performative installation, coffee vending machine and conversational AI
 
-- [Visual edition](<https://warana.xyz/#/coffee>)
-- [Photographs and media](<https://warana.xyz/#/coffee?photo=1>)
+- [Visual edition](<https://warana.xyz/coffee>)
+- [Photographs and media](<https://warana.xyz/coffee?photo=1>)
 - [Film on Vimeo](<https://vimeo.com/897392617>)
 
 ## From the visual edition

@@ -1,7 +1,7 @@
 # Lasers
 
 HTML: https://warana.xyz/read/lasers/
-Visual edition: https://warana.xyz/#/lasers
+Visual edition: https://warana.xyz/lasers
 
 Lasers is staged here as a placeholder page while the full project archive is assembled.
 

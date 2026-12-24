@@ -1,7 +1,7 @@
 # Vending Machine Organoid
 
 HTML: https://warana.xyz/read/vending-machine-organoid/
-Visual edition: https://warana.xyz/#/vending
+Visual edition: https://warana.xyz/vending
 
 Xinyi Zhang and Jan Zuiderveld
 
@@ -13,8 +13,8 @@ Performative bioart installation with a vending machine and living neural tissue
 
 Also presented as Organoid Vending Machine
 
-- [Visual edition](<https://warana.xyz/#/vending>)
-- [Photographs and media](<https://warana.xyz/#/vending?photo=1>)
+- [Visual edition](<https://warana.xyz/vending>)
+- [Photographs and media](<https://warana.xyz/vending?photo=1>)
 - [Film on Vimeo](<https://vimeo.com/1179367379>)
 
 ## From the visual edition

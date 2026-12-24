@@ -1,7 +1,7 @@
 # Jan Zuiderveld
 
 HTML: https://warana.xyz/read/about/
-Visual edition: https://warana.xyz/#/about
+Visual edition: https://warana.xyz/about
 
 Jan Zuiderveld is a Dutch artist and researcher working at the intersection of artificial intelligence, behavioural psychology and contemporary installation art. His practice investigates the emergence of technological animism in everyday life.
 

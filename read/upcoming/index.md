@@ -1,7 +1,7 @@
 # Exhibition calendar
 
 HTML: https://warana.xyz/read/upcoming/
-Visual edition: https://warana.xyz/#/up
+Visual edition: https://warana.xyz/up
 
 | Work | Event | Location | Dates as listed |
 | --- | --- | --- | --- |

@@ -1,7 +1,7 @@
 # Conversations Beyond the Ordinary
 
 HTML: https://warana.xyz/read/conversations-beyond-the-ordinary/
-Visual edition: https://warana.xyz/#/conversations-beyond-the-ordinary
+Visual edition: https://warana.xyz/conversations-beyond-the-ordinary
 
 Jan Zuiderveld
 
@@ -13,8 +13,8 @@ Ensemble of three performative installations with embodied AI
 
 Honorary Mention, Interactive Art +, Prix Ars Electronica 2024
 
-- [Visual edition](<https://warana.xyz/#/conversations-beyond-the-ordinary>)
-- [Photographs and media](<https://warana.xyz/#/conversations-beyond-the-ordinary?photo=1>)
+- [Visual edition](<https://warana.xyz/conversations-beyond-the-ordinary>)
+- [Photographs and media](<https://warana.xyz/conversations-beyond-the-ordinary?photo=1>)
 - [Film (MP4)](<https://warana.xyz/assets/iii_mini_docu-web-nrUwxnOg.mp4>)
 
 ## From the visual edition

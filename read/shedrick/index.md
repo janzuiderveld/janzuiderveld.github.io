@@ -1,7 +1,7 @@
 # Shedrick
 
 HTML: https://warana.xyz/read/shedrick/
-Visual edition: https://warana.xyz/#/shedrick
+Visual edition: https://warana.xyz/shedrick
 
 Jan Zuiderveld · 2024
 
@@ -11,8 +11,8 @@ At Waking Life in 2024, the conversation took place through a closed door. If yo
 
 Performative architectural installation with a talking shed, doorbell and lock
 
-- [Visual edition](<https://warana.xyz/#/shedrick>)
-- [Photographs and media](<https://warana.xyz/#/shedrick?photo=1>)
+- [Visual edition](<https://warana.xyz/shedrick>)
+- [Photographs and media](<https://warana.xyz/shedrick?photo=1>)
 
 ## From the visual edition
 

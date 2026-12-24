@@ -1,7 +1,7 @@
 # Personal Audio Guide
 
 HTML: https://warana.xyz/read/personal-audio-guide/
-Visual edition: https://warana.xyz/#/guide
+Visual edition: https://warana.xyz/guide
 
 Jan Zuiderveld
 
@@ -11,8 +11,8 @@ Throughout the exhibition, the guide has been taking an interest in you. It has 
 
 Performative sound installation, telephone, conversational AI and voice cloning
 
-- [Visual edition](<https://warana.xyz/#/guide>)
-- [Photographs and media](<https://warana.xyz/#/guide?photo=1>)
+- [Visual edition](<https://warana.xyz/guide>)
+- [Photographs and media](<https://warana.xyz/guide?photo=1>)
 - [Film on Vimeo](<https://vimeo.com/1171945928>)
 
 ## Text from the installation

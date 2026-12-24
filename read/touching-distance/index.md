@@ -1,7 +1,7 @@
 # Touching Distance
 
 HTML: https://warana.xyz/read/touching-distance/
-Visual edition: https://warana.xyz/#/touching
+Visual edition: https://warana.xyz/touching
 
 Touching Distance is staged here as a placeholder page while the full project archive is assembled.
 
