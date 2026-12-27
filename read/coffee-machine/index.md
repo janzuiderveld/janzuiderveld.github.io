@@ -11,6 +11,8 @@ The queue becomes an audience. Strangers watch one another negotiate with an alg
 
 Performative installation, coffee vending machine and conversational AI
 
+170 × 36 × 57 cm, from 1.5 m². One socket, internet by cable, set up within a day. Production sheet on request: [studio@warana.xyz](<mailto:studio@warana.xyz>)
+
 - [Visual edition](<https://warana.xyz/coffee>)
 - [Photographs and media](<https://warana.xyz/coffee?photo=1>)
 - [Film on Vimeo](<https://vimeo.com/897392617>)

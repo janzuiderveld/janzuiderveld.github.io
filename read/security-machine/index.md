@@ -11,6 +11,8 @@ Behind the curtains, the conveyor belt moves with the conversation. You give ver
 
 Performative installation with a luggage scanner, a conveyor belt and conversational AI
 
+178 × 370 × 129 cm, approx 1,100 kg, approx 6.7 × 2.3 m with free space. One 16 A socket, internet, no stairs on the way in, set up in approx 2 days. Production sheet on request: [studio@warana.xyz](<mailto:studio@warana.xyz>)
+
 - [Visual edition](<https://warana.xyz/security>)
 - [Edited photograph](<https://warana.xyz/security?photo=1>)
 

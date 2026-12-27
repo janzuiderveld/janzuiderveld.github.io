@@ -11,6 +11,8 @@ Your credit depends on the activity of living neural tissue. There is a perfectl
 
 Performative bioart installation with a vending machine and living neural tissue
 
+88 × 72 × 32 cm on a wall that carries approx 80 kg, with a monitor beside it. One socket, internet at all times, laboratory hours booked ahead, set up in approx 1 day. Production sheet on request: [studio@warana.xyz](<mailto:studio@warana.xyz>)
+
 Also presented as Organoid Vending Machine
 
 - [Visual edition](<https://warana.xyz/vending>)

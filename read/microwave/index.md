@@ -11,6 +11,8 @@ The guests may have reservations about the conditions under which they were made
 
 Performative sound installation, microwave oven and AI-generated conversation
 
+Approx 28 × 46 × 32 cm on a pedestal, from 1.5 m². One socket, internet by cable, set up within a day. Production sheet on request: [studio@warana.xyz](<mailto:studio@warana.xyz>)
+
 - [Visual edition](<https://warana.xyz/microwave>)
 - [Photographs and media](<https://warana.xyz/microwave?photo=1>)
 - [Film on Vimeo](<https://vimeo.com/897392617>)

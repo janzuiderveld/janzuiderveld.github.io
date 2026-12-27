@@ -11,6 +11,8 @@ You take hold of the pedestal and wheel it across the gallery. You can choose wh
 
 Performative installation, broadcast camera, computer vision and AI-generated speech
 
+Approx 147 × 80 × 75 cm, on wheels, runs on batteries. Smooth floor wherever visitors push it, set up in approx half a day. Production sheet on request: [studio@warana.xyz](<mailto:studio@warana.xyz>)
+
 Also presented as Life on FACT
 
 - [Visual edition](<https://warana.xyz/camera>)

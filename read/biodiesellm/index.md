@@ -11,6 +11,8 @@ Language models hold a conversation. A printer records the exchange. A person re
 
 Performative installation with biodiesel, salvaged hardware, language models and a printer
 
+Outdoors only. 277 × 290 cm, 280 cm high, approx 6.5 × 6.2 m with free space. Makes its own power from biodiesel. Set up in approx 2 days. Production sheet on request: [studio@warana.xyz](<mailto:studio@warana.xyz>)
+
 Also presented as BiodieseLLM
 
 - [Visual edition](<https://warana.xyz/biodiesellm>)

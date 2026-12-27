@@ -11,6 +11,8 @@ Throughout the exhibition, the guide has been taking an interest in you. It has 
 
 Performative sound installation, telephone, conversational AI and voice cloning
 
+1 to 3 signs and 4 to 8 small Bluetooth beacons across the whole exhibition. Visitors use their own phone. One socket per sign and one for the laptop, internet, phone reception in every room, set up within 4 days. Production sheet on request: [studio@warana.xyz](<mailto:studio@warana.xyz>)
+
 - [Visual edition](<https://warana.xyz/guide>)
 - [Photographs and media](<https://warana.xyz/guide?photo=1>)
 - [Film on Vimeo](<https://vimeo.com/1171945928>)
