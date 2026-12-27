@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect, useCallback, useMemo } from 'react';
 import NativeLinkTargets from './NativeLinkTargets';
+import { endLinkAtPicture } from './hooks/useLinks';
 import { AsciiArtGeneratorProps, Size, LinkPosition, TextBounds } from './types';
 import { 
   SCALE_FACTOR, 
@@ -492,7 +493,7 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
   const { 
     updateLinkOverlays, 
     handleClick 
-  } = useLinks(size, textPositionCache, scrollOffsetRef, handleLinkClick, textRef, isScrolling, disableLinks);
+  } = useLinks(size, textPositionCache, scrollOffsetRef, handleLinkClick, textRef, isScrolling, disableLinks, asciiClickHitAreas);
 
   // Update the ref with the real function
   useEffect(() => {
@@ -1096,7 +1097,9 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
               const verticalOffset = Math.ceil(CHAR_HEIGHT * 2.0);
               // Apply the Safari offset correction to the top position
               const top = Math.floor(linkY * CHAR_HEIGHT) - verticalOffset - safariOffsetCorrection;
-              const height = Math.ceil(CHAR_HEIGHT * 8); // Very large height for better hit detection on mobile
+              // Very large height for better hit detection on mobile, but not over the picture
+              const height = endLinkAtPicture(
+                { left, top, width, height: Math.ceil(CHAR_HEIGHT * 8) }, (linkY + 1) * CHAR_HEIGHT, asciiClickHitAreas);
               
                 return (
                   <div 

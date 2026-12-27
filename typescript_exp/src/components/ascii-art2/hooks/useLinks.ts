@@ -11,6 +11,21 @@ import {
 import { LinkPosition, Size, TextPositionCacheResult } from '../types';
 import { isMail } from '../../../utils/siteAddresses';
 
+const NO_PICTURES: PictureArea[] = [];
+
+export interface PictureArea { left: number; top: number; width: number; height: number }
+
+// The area around a link reaches several rows below its words, for fingers. It ends where a
+// picture that opens its photo begins. A link beside or on the picture keeps its whole area.
+export const endLinkAtPicture = (
+  area: { left: number; top: number; width: number; height: number },
+  wordsBottom: number,
+  pictures: PictureArea[]
+): number => pictures.reduce((height, picture) => {
+  const overlaps = picture.left < area.left + area.width && picture.left + picture.width > area.left;
+  return overlaps && picture.top >= wordsBottom ? Math.min(height, picture.top - area.top) : height;
+}, area.height);
+
 export const useLinks = (
   size: Size,
   textPositionCache: TextPositionCacheResult,
@@ -18,7 +33,8 @@ export const useLinks = (
   startWhiteout: (position: { x: number; y: number }, targetUrl: string) => void,
   textRef: React.RefObject<HTMLPreElement>,
   externalScrollingRef?: React.MutableRefObject<boolean>,
-  disabled: boolean = false
+  disabled: boolean = false,
+  pictures: PictureArea[] = NO_PICTURES
 ) => {
   const linkPositionsRef = useRef<LinkPosition[]>([]);
   const internalScrollingRef = useRef(false);
@@ -54,11 +70,11 @@ export const useLinks = (
       const left = Math.max(0, Math.floor(link.startX * CHAR_WIDTH) - margin);
       const width = Math.ceil((link.endX - link.startX + 1) * CHAR_WIDTH) + (margin * 2);
       const top = Math.floor(linkY * CHAR_HEIGHT) - verticalOffset - safariOffset;
-      const height = hitHeight;
+      const height = endLinkAtPicture({ left, top, width, height: hitHeight }, (linkY + 1) * CHAR_HEIGHT, pictures);
 
       const right = left + width;
       const bottom = top + height;
-      const withinOverlay = relativeX >= left && relativeX <= right && relativeY >= top && relativeY <= bottom;
+      const withinOverlay = relativeX >= left && relativeX <= right && relativeY >= top && relativeY < bottom;
 
       if (!withinOverlay) {
         continue;
@@ -84,7 +100,7 @@ export const useLinks = (
       link: closest.link,
       normalized: { x: normalizedX, y: normalizedY }
     };
-  }, [calculateSafariOffset, scrollOffsetRef, size.height, size.width, textPositionCache.bounds, textRef]);
+  }, [calculateSafariOffset, scrollOffsetRef, size.height, size.width, textPositionCache.bounds, textRef, pictures]);
 
   // Keep the local ref aligned with the most recent link map so coordinate fallback stays accurate
   useEffect(() => {
@@ -356,6 +372,12 @@ export const useLinks = (
     const relativeX = e.clientX - rect.left;
     const relativeY = e.clientY - rect.top;
     
+    // The search below reaches even further than the areas around the links.
+    if (pictures.some(({ left, top, width, height }) =>
+      relativeX >= left && relativeX < left + width && relativeY >= top && relativeY < top + height)) {
+      return;
+    }
+
     const gridX = Math.floor(relativeX / CHAR_WIDTH);
     // For Safari, compensate the click Y position with the same offset logic
     // This aligns the detection with the visual position of the links
@@ -383,7 +405,7 @@ export const useLinks = (
         return triggerWhiteout(link.url);
       }
     }
-  }, [calculateSafariOffset, disabled, resolveClosestLink, size.height, size.width, textPositionCache.bounds, scrollOffsetRef, startWhiteout, textRef]);
+  }, [calculateSafariOffset, disabled, resolveClosestLink, size.height, size.width, textPositionCache.bounds, scrollOffsetRef, startWhiteout, textRef, pictures]);
 
   // Force update link overlays when scroll position changes
   useEffect(() => {
