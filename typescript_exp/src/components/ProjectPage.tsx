@@ -11,6 +11,8 @@ import {
 } from './photorealistic/PhotorealisticLayer';
 import { resolveVisibleBounds, stackAroundPicture, type PictureSubject } from './photorealistic/supplementalLayout';
 import { getViewportSize } from '../utils/viewport';
+import productionLines from '../assets/production-lines.json';
+import studioContact from '../assets/studio-contact.json';
 
 type PhotoAlign = {
   offsetX: number;
@@ -132,6 +134,16 @@ type ProjectPageProps = {
 
 const DEFAULT_MEDIA_GAP = 6;
 const COMPACT_LAYOUT_QUERY = '(max-width: 759px), (pointer: coarse)';
+
+// Size and needs of a work, for curators.
+const getProductionText = (title: string) => {
+  const line = (productionLines.works as Record<string, string | undefined>)[title];
+  const { contact } = studioContact;
+  return line && `${line}\n\n${productionLines.request} [[${contact}]](mailto:${contact})`;
+};
+
+// Rows of spaces at the end of a picture count as part of it.
+const countEmptyRowsBelow = (art: string) => art.replace(/\n+$/, '').split('\n').reverse().findIndex(row => row.trim() !== '');
 
 const ProjectPage = ({
   title,
@@ -267,6 +279,8 @@ const ProjectPage = ({
 
   useEffect(() => {
     setIsLoading(true);
+    const heroArt = compactLayout ? compactAsciiArt : asciiArt;
+    const productionText = getProductionText(title);
     const textItems: TextContentItem[] = [
       {
         name: 'title', text: renderedTitle, x: 0, y: 10, centered: true, fontName: titleFontName,
@@ -334,12 +348,27 @@ const ProjectPage = ({
           text: renderedTitle,
           x: 0,
           y: 0,
-          preRenderedAscii: compactLayout ? compactAsciiArt : asciiArt,
+          preRenderedAscii: heroArt,
           centered: true,
           anchorTo: 'text' as const,
           anchorPoint: 'bottomCenter' as const,
           anchorOffsetY: heroAnchorOffsetY
-        }]
+        },
+        ...(productionText
+          ? [{
+            name: 'production',
+            text: productionText,
+            x: 0,
+            y: 0,
+            centered: true,
+            maxWidthPercent: 60,
+            alignment: 'left' as const,
+            anchorTo: heroName,
+            anchorPoint: 'bottomCenter' as const,
+            // As far below the picture as a text stands below its title.
+            anchorOffsetY: 4 - countEmptyRowsBelow(heroArt)
+          }]
+          : [])]
         : [])
     ];
 
@@ -366,6 +395,7 @@ const ProjectPage = ({
     renderedTitle,
     showHero,
     heroAnchorOffsetY,
+    title,
     titleCalloutText,
     titleCalloutOffsetY,
     titleFontName

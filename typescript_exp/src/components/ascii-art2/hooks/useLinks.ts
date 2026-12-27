@@ -9,6 +9,7 @@ import {
   SAFARI_LINK_OFFSET_FACTOR
 } from '../constants';
 import { LinkPosition, Size, TextPositionCacheResult } from '../types';
+import { isMail } from '../../../utils/siteAddresses';
 
 export const useLinks = (
   size: Size,
@@ -198,6 +199,8 @@ export const useLinks = (
       const touch = e.touches[0];
 
       const proximityMatch = resolveClosestLink(touch.clientX, touch.clientY);
+      // A tap on a mail address ends in a click, which opens it. A swipe that starts there scrolls.
+      if (proximityMatch && isMail(proximityMatch.link.url)) return;
       if (proximityMatch) {
         e.preventDefault();
         e.stopPropagation();

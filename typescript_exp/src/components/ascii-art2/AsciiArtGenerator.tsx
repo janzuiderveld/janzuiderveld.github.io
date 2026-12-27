@@ -23,7 +23,7 @@ import {
   useAnimation
 } from './hooks';
 import { createFieldRenderer } from './fieldRenderer';
-import { openLink } from '../../utils/siteAddresses';
+import { isMail, openLink } from '../../utils/siteAddresses';
 import { getViewportSize } from '../../utils/viewport';
 import {
   hasHandledAutoWhiteInPage,
@@ -246,6 +246,11 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
   }, [isPhotoParam, startWhiteout]);
   const handleLinkClick = useCallback((position: { x: number; y: number }, url: string) => {
     if (handlePhotoLink(position, url)) {
+      return;
+    }
+    // Nothing loads behind a mail address, so the page would stay white after a fade.
+    if (isMail(url)) {
+      openLink(url);
       return;
     }
     const hasActiveOverlay = Boolean(cursor.whiteOverlay?.active);
@@ -1199,6 +1204,9 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
                         }
                       }
                       
+                      // A tap on a mail address ends in a click, which opens it. A swipe that starts there scrolls.
+                      if (isMail(closestLink.url)) return;
+
                       const normalizedX = (touchX / (size.width || 1)) * 2 - 1;
                       const normalizedY = (touchY / (size.height || 1)) * 2 - 1;
                       

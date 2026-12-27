@@ -368,6 +368,28 @@ test('the studio address is below the introduction and Security Machine is linke
   assert.ok(![...files.values()].some(content=>content.includes('#/commissions')));
 });
 
+test('size, needs and the studio address stand under the text of the works that have a production sheet', async () => {
+  const { files, pages } = await renderEdition({home:'',robots:'',media:()=>''});
+  const {request, works} = JSON.parse(await readFile(new URL('../src/assets/production-lines.json', import.meta.url), 'utf8'));
+  const listed = pages.filter(p=>p.kind==='work');
+  assert.deepEqual(Object.keys(works).filter(title=>!listed.some(p=>p.title===title)), []);
+  for (const page of listed) {
+    const file = 'read/'+page.slug+'/index.';
+    const main = new JSDOM(files.get(file+'html')).window.document.querySelector('main');
+    const line = works[page.title];
+    const found = [...main.querySelectorAll('p')].filter(p=>p.textContent.includes(request));
+    assert.equal(found.length, line ? 1 : 0, page.slug);
+    assert.equal(files.get(file+'md').split(request).length, line ? 2 : 1, page.slug);
+    if (!line) continue;
+    assert.equal(found[0].textContent, line+' '+request+' studio@warana.xyz');
+    assert.equal(found[0].querySelector('a').getAttribute('href'), 'mailto:studio@warana.xyz');
+    assert.equal(found[0].previousElementSibling.textContent, page.medium);
+    for (const name of [file+'md', 'llms-full.txt']) {
+      assert.ok(files.get(name).includes('\n\n'+line+' '+request+' [studio@warana.xyz](<mailto:studio@warana.xyz>)\n'), name);
+    }
+  }
+});
+
 test('every address of the animated site has a file that describes that page', async () => {
   const home = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const { files, pages } = await renderEdition({home,robots:'',media: name => '/assets/' + encodeURIComponent(name)});

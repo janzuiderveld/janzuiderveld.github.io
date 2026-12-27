@@ -267,6 +267,21 @@ describe('PhotoModeScene resize centering', () => {
     expect(photos().scrollOffset).toBe(-20 * charHeight);
   });
 
+  it('ends the photo view below its lowest photo, while the ASCII page goes on to the text under it', async () => {
+    window.history.replaceState(null, '', '/microwave');
+    render(<PhotoModeScene textContent={[]} asciiClickTargets={['hero']} photoItems={[{
+      id: 'microwave', anchorName: 'hero', lowSrc: '/microwave.png', highSrc: '/microwave.png', alt: 'Microwave'
+    }]} />);
+    const { charHeight } = getCurrentCharMetrics();
+    const page = () => asciiArtGeneratorSpy.mock.calls.at(-1)![0];
+    expect(page().maxScrollHeight).toBe(121 * charHeight);
+    await act(async () => page().onAsciiClickStart());
+    expect(page().maxScrollHeight).toBe(101 * charHeight);
+    await act(async () => vi.advanceTimersByTime(1100));
+    await act(async () => (window as typeof window & { __projectPhotoMode?: { exit: () => void } }).__projectPhotoMode?.exit());
+    expect(page().maxScrollHeight).toBe(121 * charHeight);
+  });
+
   it('recenters the active photo entry target after viewport resize', async () => {
     render(
       <PhotoModeScene

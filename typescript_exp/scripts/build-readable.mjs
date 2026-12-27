@@ -395,7 +395,7 @@ function projectPage({slug, title, indexable = true}, path, original, info, ctx)
   if (!indexable) return packagePage(slug, title, title + ' · Project archive in preparation.', [prose(original)],
     {visual: visualUrl, indexable});
   if (!info) throw Error('Missing work information for ' + slug);
-  const {essays, documents, records, media, archive, callout} = ctx;
+  const {essays, documents, records, media, archive, callout, production, contact} = ctx;
   const {summary, detail, medium, role, aliases, award, year, topics, creators = [artist]} = info;
   const references = documents.filter(r => r.works?.includes(slug));
   const events = references.filter(r => r.event).map(({event, url}) => ({...event, url}))
@@ -406,6 +406,11 @@ function projectPage({slug, title, indexable = true}, path, original, info, ctx)
     prose(summary + '\n\n' + detail),
     label(medium),
   ];
+  const needs = production.works[title];
+  if (needs) {
+    const [text, to] = [needs + ' ' + production.request + ' ', 'mailto:' + contact.contact];
+    workText.push({html: `<p class="note">${xml(text)}${anchor(contact.contact, to)}</p>`, md: text + mdLink(contact.contact, to)});
+  }
   if (aliases?.length) workText.push(label('Also presented as ' + aliases.join(', ')));
   if (award) workText.push(label(award));
   const formats = [['Visual edition', path], [info.photo.label || 'Photographs and media', path + '?photo=1']];
@@ -478,12 +483,12 @@ function agentIndex(works, essays, studioPages, translations, biography) {
 // output destination differ. No user-supplied path is ever read from the disk.
 export async function renderEdition({home, robots, media}) {
   const files = new Map();
-  const [intro, contact, approach, bio, profiles, callout, routes, workInfo, library, sources, programs, full, awards, pubs, dates, copies, sitePages] = await Promise.all([
+  const [intro, contact, approach, bio, profiles, callout, routes, workInfo, library, sources, programs, full, awards, pubs, dates, copies, sitePages, production] = await Promise.all([
     asset('studio-intro.txt'), json('studio-contact'), asset('studio-approach.txt'), asset('artist-bio.txt'),
     json('artist-profiles'), asset('audio-guide/public-callout.txt'),
     json('work-routes'), json('works'), json('essays/index'), json('references'),
     csv('selected_presentations'), csv('all_presentations'), csv('selected_awards'),
-    csv('selected_publications'), csv('upcoming_exhibitions'), json('index-translations'), json('site-pages'),
+    csv('selected_publications'), csv('upcoming_exhibitions'), json('index-translations'), json('site-pages'), json('production-lines'),
   ]);
   for (const document of pdfEditions) files.set('read/' + document.text, await documentText(document));
   const records = Object.values(routes);
@@ -496,7 +501,7 @@ export async function renderEdition({home, robots, media}) {
     ...full,...extraRows.filter(row=>!full.some(other=>editionKey(other)===editionKey(row)))
   ]).sort((a,b)=>Number(b.year)-Number(a.year));
   const essays = await essayPages(library, workInfo);
-  const ctx = {essays, documents, records, media, archive, callout, workInfo};
+  const ctx = {essays, documents, records, media, archive, callout, workInfo, production, contact};
   const projects = await Promise.all(Object.entries(routes).map(async ([path, work]) =>
     projectPage(work, path, await asset(work.file), workInfo[work.slug], ctx)));
   const works = projects.filter(p => p.indexable);

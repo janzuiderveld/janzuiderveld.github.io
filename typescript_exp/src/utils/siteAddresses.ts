@@ -64,6 +64,9 @@ export const isSitePage = (url: string) => {
   return origin === window.location.origin && toPage(pathname) !== null;
 };
 
+/** A mail address opens the mail program. The page itself stays as it is. */
+export const isMail = (url: string) => url.startsWith('mailto:');
+
 /** Opens a page of the site in place. PDFs, the text edition and other sites load normally. */
 export const openLink = (url: string, load = loadDocument) => {
   if (!isSitePage(url)) {

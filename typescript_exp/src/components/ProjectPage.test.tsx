@@ -1,6 +1,7 @@
 import { act, cleanup, render, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import productionLines from '../assets/production-lines.json';
 import { getCurrentCharMetrics } from './ascii-art2/constants';
 import ProjectPage from './ProjectPage';
 import { PhotorealisticLayout } from './photorealistic/PhotorealisticLayer';
@@ -66,6 +67,20 @@ describe('ProjectPage photo entry targets', () => {
     await waitFor(() => expect(getTitle().maxWidthPercent).toBe(88));
     unmount();
     expect(remove).toHaveBeenCalledWith(...(api === 'modern' ? ['change', listener] : [listener]));
+  });
+
+  it.each([
+    ['gives a listed work a blob with its size, needs and the studio address', 'Coffee Machine', '/coffee',
+      `${productionLines.works['Coffee Machine']}\n\nProduction sheet on request: [[studio@warana.xyz]](mailto:studio@warana.xyz)`],
+    ['gives other works no such blob', 'Shedrick', '/shedrick', undefined],
+    ['leaves it out of PDF exports', 'Coffee Machine', '/coffee?pdf=1', undefined]
+  ])('%s', async (_, title, address, expected) => {
+    render(<MemoryRouter initialEntries={[address]}><ProjectPage title={title} text={'Body copy.\n'} asciiArt="@@"
+      photo={{src:'/photo.png',alt:title}} align={{offsetX:0,offsetY:0,scaleX:1,scaleY:1}} /></MemoryRouter>);
+    await waitFor(() => expect(photoModeSceneSpy).toHaveBeenCalled());
+    const items = photoModeSceneSpy.mock.calls.at(-1)![0].textContent as TextContentItem[];
+    expect(items.find(item => item.name === 'production')?.text).toBe(expected);
+    expect(items.find(item => item.name === 'text')!.text).toBe('Body copy.\n');
   });
 
   it('keeps photo entry bound to the hero target instead of the title text', async () => {

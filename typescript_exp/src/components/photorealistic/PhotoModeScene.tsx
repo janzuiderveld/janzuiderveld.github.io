@@ -726,7 +726,10 @@ const PhotoModeScene = ({
 
   const maxPhotoScrollHeight = useMemo(() => {
     const bounds = mergedPhotoLayout.rawBounds;
-    const boundValues = Object.values(bounds);
+    // The photo view ends below its lowest photo. On the ASCII page text can stand under the picture.
+    const boundValues = roomAboveOpen
+      ? photoItems.map(({ anchorName }) => bounds[anchorName]).filter(Boolean)
+      : Object.values(bounds);
     if (!boundValues.length) {
       return undefined;
     }
@@ -739,7 +742,7 @@ const PhotoModeScene = ({
     });
 
     return (maxY + 1) * CHAR_HEIGHT;
-  }, [mergedPhotoLayout.rawBounds]);
+  }, [mergedPhotoLayout.rawBounds, photoItems, roomAboveOpen]);
 
   useEffect(() => {
     hoverLayoutRef.current = mergedPhotoLayout;
