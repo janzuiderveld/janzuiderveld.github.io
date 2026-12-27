@@ -130,4 +130,4 @@ It's a coffee machine. You thanked it. You meant it.
 emotional labour · automated decision-making · participatory art · humour
 
 - [All references](<https://warana.xyz/read/press/>)
-- [Exhibition enquiries](<mailto:jan@warana.xyz>)
+- [Exhibition enquiries](<mailto:studio@warana.xyz>)

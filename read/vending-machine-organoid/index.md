@@ -58,4 +58,4 @@ Photos: Gaia D'Arrigo / Conflux, Keilepand, Rotterdam, 2026.
 biological computing · automation · labour · organoid intelligence
 
 - [All references](<https://warana.xyz/read/press/>)
-- [Exhibition enquiries](<mailto:jan@warana.xyz>)
+- [Exhibition enquiries](<mailto:studio@warana.xyz>)

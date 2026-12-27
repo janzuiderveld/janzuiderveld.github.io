@@ -66,4 +66,4 @@ The choice of a microwave amplifies these dynamics: an appliance synonymous with
 synthetic media · consumer culture · advertising · satire
 
 - [All references](<https://warana.xyz/read/press/>)
-- [Exhibition enquiries](<mailto:jan@warana.xyz>)
+- [Exhibition enquiries](<mailto:studio@warana.xyz>)

@@ -49,4 +49,4 @@ It begins to form an image of you. You begin to feel seen.
 security screening · intimacy · access · self-disclosure
 
 - [All references](<https://warana.xyz/read/press/>)
-- [Exhibition enquiries](<mailto:jan@warana.xyz>)
+- [Exhibition enquiries](<mailto:studio@warana.xyz>)

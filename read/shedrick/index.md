@@ -39,4 +39,4 @@ Until visitors opened up and vocalized what it is they really wanted (something 
 hospitality · access · conversation · intimacy
 
 - [All references](<https://warana.xyz/read/press/>)
-- [Exhibition enquiries](<mailto:jan@warana.xyz>)
+- [Exhibition enquiries](<mailto:studio@warana.xyz>)

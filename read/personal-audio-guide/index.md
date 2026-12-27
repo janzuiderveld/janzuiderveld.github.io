@@ -40,4 +40,4 @@ The work stages AI in its already familiar social form: as service, convenience,
 museum interpretation · surveillance · consent · synthetic voices
 
 - [All references](<https://warana.xyz/read/press/>)
-- [Exhibition enquiries](<mailto:jan@warana.xyz>)
+- [Exhibition enquiries](<mailto:studio@warana.xyz>)

@@ -67,4 +67,4 @@ These objects function together to create a feedback loop where outputs become i
 everyday technology · technological animism · office rituals · participation
 
 - [All references](<https://warana.xyz/read/press/>)
-- [Exhibition enquiries](<mailto:jan@warana.xyz>)
+- [Exhibition enquiries](<mailto:studio@warana.xyz>)

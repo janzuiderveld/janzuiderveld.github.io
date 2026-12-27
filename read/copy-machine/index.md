@@ -94,4 +94,4 @@ By repurposing the photocopier, Copy Machine grounds contemporary debates about 
 authorship · printmaking · human–computer collaboration · machine learning
 
 - [All references](<https://warana.xyz/read/press/>)
-- [Exhibition enquiries](<mailto:jan@warana.xyz>)
+- [Exhibition enquiries](<mailto:studio@warana.xyz>)

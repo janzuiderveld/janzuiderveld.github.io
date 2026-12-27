@@ -32,4 +32,4 @@ By mirroring the behavior of social media performers, or perhaps revealing how s
 personalisation · social media · parasocial relationships · performance
 
 - [All references](<https://warana.xyz/read/press/>)
-- [Exhibition enquiries](<mailto:jan@warana.xyz>)
+- [Exhibition enquiries](<mailto:studio@warana.xyz>)

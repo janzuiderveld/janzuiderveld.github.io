@@ -50,4 +50,4 @@ Photos: [Tom Mesic](<https://photos.ars.electronica.art/picture.php?/15662>), Ar
 energy use · material infrastructure of AI · human labour
 
 - [All references](<https://warana.xyz/read/press/>)
-- [Exhibition enquiries](<mailto:jan@warana.xyz>)
+- [Exhibition enquiries](<mailto:studio@warana.xyz>)
