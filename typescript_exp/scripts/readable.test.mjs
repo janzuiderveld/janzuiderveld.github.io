@@ -390,6 +390,18 @@ test('size, needs and the studio address stand under the text of the works that 
   }
 });
 
+test('exhibition enquiries go to the studio from the page of every work', async () => {
+  const { files, pages } = await renderEdition({home:'',robots:'',media:()=>''});
+  const works = pages.filter(p=>p.kind==='work');
+  assert.ok(works.length);
+  for (const {slug} of works) {
+    const file = 'read/'+slug+'/index.';
+    const links = [...new JSDOM(files.get(file+'html')).window.document.querySelectorAll('a')];
+    assert.deepEqual(links.filter(a=>a.textContent==='Exhibition enquiries').map(a=>a.getAttribute('href')), ['mailto:studio@warana.xyz'], slug);
+    assert.ok(files.get(file+'md').includes('[Exhibition enquiries](<mailto:studio@warana.xyz>)'), slug);
+  }
+});
+
 test('every address of the animated site has a file that describes that page', async () => {
   const home = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const { files, pages } = await renderEdition({home,robots:'',media: name => '/assets/' + encodeURIComponent(name)});

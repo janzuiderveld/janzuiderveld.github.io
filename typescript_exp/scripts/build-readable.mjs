@@ -439,7 +439,7 @@ function projectPage({slug, title, indexable = true}, path, original, info, ctx)
     workText.push(section('Further reading', docs(ordered.slice(0, 5))));
     if (ordered.length > 5) workText.push(folded('More references', docs(ordered.slice(5))));
   }
-  workText.push(label(topics.join(' · ')), links([['All references',route('press')], ['Exhibition enquiries', 'mailto:jan@warana.xyz']]));
+  workText.push(label(topics.join(' · ')), links([['All references',route('press')], ['Exhibition enquiries', 'mailto:' + contact.contact]]));
   return packagePage(slug, title, info.description, workText, { kind:'work', visual:visualUrl, summary, medium, role,
     aliases, award, year, topics, creators, image, references, events });
 }
