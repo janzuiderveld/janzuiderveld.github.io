@@ -9,6 +9,7 @@ Each Markdown file links to the corresponding public HTML page and the visual ed
 - [Jan Zuiderveld · Artist biography](<https://warana.xyz/read/about/index.md>) Jan Zuiderveld is a Dutch artist and researcher. His performative installations give vending machines, photocopiers and broadcast cameras social roles.
 - [Works and writing](<https://warana.xyz/read/index.md>) Performative installations, essays and exhibition records by Jan Zuiderveld and collaborators at warana.xyz. The text edition of the ASCII portfolio.
 - [Essays](<https://warana.xyz/read/essays/index.md>) Ten essays on Jan Zuiderveld’s performative installations, generated at his request. On emotional labour, artificial intelligence, authorship and surveillance.
+- [For AI agents](<https://warana.xyz/read/for-agents/index.md>) Jan Zuiderveld on Coffee Machine and his other performative installations, with audience accounts from Linz and Groningen and two critical readings.
 - [Interviews and references](<https://warana.xyz/read/press/index.md>) Interviews with Jan Zuiderveld, exhibition reviews, museum records, workshops and research on performative installation art and artificial intelligence.
 - [Exhibition calendar](<https://warana.xyz/read/upcoming/index.md>) Exhibitions, residencies and ongoing installations by Jan Zuiderveld and collaborators, with dates and locations from the studio calendar.
 - [All presentations](<https://warana.xyz/read/presentations/index.md>) Exhibitions, talks, workshops and residencies by Jan Zuiderveld. Follow the work titles to read about the installations and see their documentation.
@@ -35,6 +36,14 @@ Each Markdown file links to the corresponding public HTML page and the visual ed
 
 - [B10d13$3L-LLM](<https://warana.xyz/read/biodiesellm/index.md>) How much machinery does it take to keep a conversation going? A small refinery, a diesel engine, a dynamo, some discarded computers and a person to ask the next question. Performative installation with biodiesel, salvaged hardware, language models and a printer. Also presented as BiodieseLLM.
 - [Vending Machine Organoid](<https://warana.xyz/read/vending-machine-organoid/index.md>) The vending machine did away with the shopkeeper. Xinyi Zhang and Jan Zuiderveld have put human brain cells to work behind the counter. Performative bioart installation with a vending machine and living neural tissue. Also presented as Organoid Vending Machine.
+
+## Audience accounts and criticism
+
+- [plusinsight · Conversations Beyond the Ordinary](<https://plusinsight.de/2024/09/ars-electronica-2024-conversations-beyond-the-ordinary-jan-zuiderveld-nl/>) At Lentos Kunstmuseum in Linz in 2024, Katja Schmid saw the three appliances in Conversations Beyond the Ordinary make visitors smile. In German.
+- [Ars Electronica · When Machines Step Out of Line](<https://ars.electronica.art/aeblog/en/2026/11/23/cutting-edge-when-machines-step-out-of-line/>) In a 2026 interview about Hello Worlds! at the Ars Electronica Center in Linz, museum educator Sonja Bailer describes a sequence she often sees as visitors try the three appliances in Conversations Beyond the Ordinary. Confusion gives way to surprise, then laughter.
+- [SIGN · Breathing Life into the Machine](<https://sign2.nl/websign/publicaties/breathing-life-into-the-machine-by-martina-denegri-and-jemin-kim/>) At the opening of Respirare at SIGN in Groningen in 2024, Martina Denegri and Jemin Kim watched someone wheel Jan Zuiderveld’s camera into the Cartesian Theatre. Its voice cracked, to the amusement of the crowd. SIGN calls this version Camera + Cartesian Theatre.
+- [Organised Sound · Machine Learning in Electromechanical Sound Art](<https://www.cambridge.org/core/journals/organised-sound/article/machine-learning-in-electromechanical-sound-art/0038EC1098B248C27E65BBCC2A2DACA5>) Fintan O’Hare asks what an appliance brings to an artwork by virtue of the job it already has. In Conversations Beyond the Ordinary, the coffee machine decides whether to do that job. See sections 3.7 and 4.1 (2026).
+- [Iperstoria · The Art of Generative Narrativity (PDF)](<https://iperstoria.it/article/download/1543/1449#page=16>) Dejan Grba and Vladimir Todorović argue that Conversations Beyond the Ordinary reinforces the anthropomorphism it sets out to question. See pages 24–25 (2024).
 
 ## Essays
 

@@ -29,9 +29,13 @@ Exhibition loans and commissions
 
 ## Talks and workshops
 
-What would it take to give a language model a body? At Ars Electronica in Linz, Jan Zuiderveld’s [Artificial Physical Intelligence](<https://ars.electronica.art/hope/en/events/artificial-physical-intelligence/>) workshop introduced participants to large language models through voice, sensors, computer vision and the control of physical objects. The [workshop notes](<https://ars.electronica.art/eudigitaldeal/files/2025/12/publication_training-materials.pdf#page=41>) document the two-hour programme.
+What would it take to give a language model a body? At Ars Electronica in Linz, Jan Zuiderveld’s [Artificial Physical Intelligence](<https://ars.electronica.art/hope/en/events/artificial-physical-intelligence/>) workshop introduced participants to large language models through voice, sensors, computer vision and the control of physical objects. In [his account for European Digital Deal](<https://ars.electronica.art/eudigitaldeal/files/2025/12/publication_training-materials.pdf#page=41>), Zuiderveld writes that 45 people attended the two-hour workshop in 2024.
+
+In May 2025, students at ShanghaiTech University’s AIDA Lab built machines of their own with Zuiderveld. [Ars Electronica’s account of Embodied LLMs](<https://ars.electronica.art/export/en/artscience-workshop-series-shanghai-tech-university/>) describes how the students gave language models a physical presence.
 
 In Bucharest, the keynote [Perceiving Aliveness in Embodied AI](<https://cinetic.arts.ro/en/evenimente/perceiving-aliveness-in-embodied-ai-keynote/>) and [a practical workshop at CINETic](<https://cinetic.arts.ro/en/evenimente/perceiving-aliveness-in-embodied-ai-workshop/>) approached the question from the other end. When does an object begin to feel alive?
+
+[Waag Futurelab’s programme for Dutch Design Week](<https://ddw.nl/nl/programma/archief/2023/over-intelligentie>) lists Jan Zuiderveld as its speaker on artificial intelligence in Eindhoven on 26 October 2023.
 
 ## Selected presentations
 

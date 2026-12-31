@@ -45,6 +45,7 @@ warana.xyz is an artistic studio and evolving host organism for embodied algorit
 - [Jan Zuiderveld](<https://warana.xyz/read/about/>)
 - [Exhibition calendar](<https://warana.xyz/read/upcoming/>)
 - [All presentations](<https://warana.xyz/read/presentations/>)
+- [For AI agents](<https://warana.xyz/read/for-agents/>)
 
 ## Other pages and formats
 

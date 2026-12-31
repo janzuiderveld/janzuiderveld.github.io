@@ -72,10 +72,10 @@ By repurposing the photocopier, Copy Machine grounds contemporary debates about 
 
 ## Further reading
 
-- [Ars Electronica · When Machines Step Out of Line](<https://ars.electronica.art/aeblog/en/2026/11/23/cutting-edge-when-machines-step-out-of-line/>) Museum educator Sonja Bailer describes the moments between confusion and laughter in front of three appliances.
-- [Arab News · The photocopier in Doha](<https://www.arabnews.com/art-culture/jan-zuiderveld-blends-ai-and-creativity-in-interactive-installation-in-qatar-2589912>) Hams Saleh asks Jan Zuiderveld why an image on a screen became more persuasive on a sheet of paper. The article calls the installation Machine-Aided Creativity.
+- [Ars Electronica · When Machines Step Out of Line](<https://ars.electronica.art/aeblog/en/2026/11/23/cutting-edge-when-machines-step-out-of-line/>) In a 2026 interview about Hello Worlds! at the Ars Electronica Center in Linz, museum educator Sonja Bailer describes a sequence she often sees as visitors try the three appliances in Conversations Beyond the Ordinary. Confusion gives way to surprise, then laughter.
+- [Arab News · The photocopier in Doha](<https://www.arabnews.com/art-culture/jan-zuiderveld-blends-ai-and-creativity-in-interactive-installation-in-qatar-2589912>) In a 2025 interview with Hams Saleh, Jan Zuiderveld explains why he chose a familiar photocopier over a screen. He wanted visitors to be able to start without instructions. He also recalls people sharing their prints at events. The article calls the Doha installation Machine-Aided Creativity.
 - [STIRworld · Ai or Nay?](<https://www.stirworld.com/see-features-ai-or-nay-at-media-majlis-examines-ai-s-place-in-art-and-media>) Curator Jack Thomas Taylor asks what people in Doha do with the drawings they get back from Dream Machine.
-- [plusinsight · Conversations Beyond the Ordinary](<https://plusinsight.de/2024/09/ars-electronica-2024-conversations-beyond-the-ordinary-jan-zuiderveld-nl/>) A German account of the encounter with three unruly appliances at Lentos.
+- [plusinsight · Conversations Beyond the Ordinary](<https://plusinsight.de/2024/09/ars-electronica-2024-conversations-beyond-the-ordinary-jan-zuiderveld-nl/>) At Lentos Kunstmuseum in Linz in 2024, Katja Schmid saw the three appliances in Conversations Beyond the Ordinary make visitors smile. In German.
 - [Glamcult · BODEGA is here](<https://www.glamcult.com/articles/bodega-is-here/>) Grace Powell talks to the organisers of a club night in Amsterdam with a photocopier on the bill.
 
 ## More references

@@ -51,14 +51,16 @@ These objects function together to create a feedback loop where outputs become i
 
 ## Further reading
 
-- [Ars Electronica · When Machines Step Out of Line](<https://ars.electronica.art/aeblog/en/2026/11/23/cutting-edge-when-machines-step-out-of-line/>) Museum educator Sonja Bailer describes the moments between confusion and laughter in front of three appliances.
-- [plusinsight · Conversations Beyond the Ordinary](<https://plusinsight.de/2024/09/ars-electronica-2024-conversations-beyond-the-ordinary-jan-zuiderveld-nl/>) A German account of the encounter with three unruly appliances at Lentos.
+- [Ars Electronica · When Machines Step Out of Line](<https://ars.electronica.art/aeblog/en/2026/11/23/cutting-edge-when-machines-step-out-of-line/>) In a 2026 interview about Hello Worlds! at the Ars Electronica Center in Linz, museum educator Sonja Bailer describes a sequence she often sees as visitors try the three appliances in Conversations Beyond the Ordinary. Confusion gives way to surprise, then laughter.
+- [plusinsight · Conversations Beyond the Ordinary](<https://plusinsight.de/2024/09/ars-electronica-2024-conversations-beyond-the-ordinary-jan-zuiderveld-nl/>) At Lentos Kunstmuseum in Linz in 2024, Katja Schmid saw the three appliances in Conversations Beyond the Ordinary make visitors smile. In German.
+- [Organised Sound · Machine Learning in Electromechanical Sound Art](<https://www.cambridge.org/core/journals/organised-sound/article/machine-learning-in-electromechanical-sound-art/0038EC1098B248C27E65BBCC2A2DACA5>) Fintan O’Hare asks what an appliance brings to an artwork by virtue of the job it already has. In Conversations Beyond the Ordinary, the coffee machine decides whether to do that job. See sections 3.7 and 4.1 (2026).
+- [Iperstoria · The Art of Generative Narrativity (PDF)](<https://iperstoria.it/article/download/1543/1449#page=16>) Dejan Grba and Vladimir Todorović argue that Conversations Beyond the Ordinary reinforces the anthropomorphism it sets out to question. See pages 24–25 (2024).
 - [Prix Ars Electronica · Interactive Art +](<https://archive.aec.at/prix/290645/>) The archive entry for Conversations Beyond the Ordinary, awarded an Honorary Mention in 2024.
-- [Prix Ars Electronica · Jury statements, 2024](<https://ars.electronica.art/prix/en/jurystatements/statements2024/>) The jury on the appeal of anthropomorphic appliances. See Interactive Art +.
-- [Prix Ars Electronica · Festival catalogue (PDF)](<https://ars.electronica.art/hope/files/2024/08/prix2024.pdf#page=77>) The illustrated entry for Conversations Beyond the Ordinary, printed page 76.
 
 ## More references
 
+- [Prix Ars Electronica · Jury statements, 2024](<https://ars.electronica.art/prix/en/jurystatements/statements2024/>) The jury on the appeal of anthropomorphic appliances. See Interactive Art +.
+- [Prix Ars Electronica · Festival catalogue (PDF)](<https://ars.electronica.art/hope/files/2024/08/prix2024.pdf#page=77>) The illustrated entry for Conversations Beyond the Ordinary, printed page 76.
 - [Lentos Kunstmuseum · Prix Ars Electronica Exhibition (PDF)](<https://www.lentos.at/assets/media/Pressetext-EN-Prix-Ars-Electronica-Ausstellung_2024-09-02-103957_fkej.pdf#page=13>) The three appliances and the break room at the museum in Linz. Page 13.
 - [iii · Conversations Beyond the Ordinary (film)](<https://www.youtube.com/watch?v=D5lX7_8Jlz0>) A short documentary about Coffee Machine, Copy Machine and Microwave, published by Jan Zuiderveld.
 - [Ars Electronica Center · Hello Worlds!](<https://ars.electronica.art/center/en/conversations-beyond-the-ordinary/>) The three machines in the museum’s Hello Worlds, Hello You section.

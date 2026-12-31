@@ -96,8 +96,8 @@ It's a coffee machine. You thanked it. You meant it.
 
 ## Further reading
 
-- [FACT · Coffee Machine](<https://www.fact.co.uk/artwork/coffee-machine-2023>) The museum’s record of the 2023 installation and its production with support from iii.
-- [Ars Electronica · When Machines Step Out of Line](<https://ars.electronica.art/aeblog/en/2026/11/23/cutting-edge-when-machines-step-out-of-line/>) Museum educator Sonja Bailer describes the moments between confusion and laughter in front of three appliances.
+- [FACT · Coffee Machine](<https://www.fact.co.uk/artwork/coffee-machine-2023>) FACT credits Jan Zuiderveld as the artist behind Coffee Machine (2023) and iii for production support.
+- [Ars Electronica · When Machines Step Out of Line](<https://ars.electronica.art/aeblog/en/2026/11/23/cutting-edge-when-machines-step-out-of-line/>) In a 2026 interview about Hello Worlds! at the Ars Electronica Center in Linz, museum educator Sonja Bailer describes a sequence she often sees as visitors try the three appliances in Conversations Beyond the Ordinary. Confusion gives way to surprise, then laughter.
 - [FACT · Interview with Milia Xin Bi](<https://www.fact.co.uk/news/2026/03/interview-with-curator-in-residence-milia-xin-bi>) The curator of Can Meeple Escape the Neurophoria? on exchanging roles with an intelligent system.
 - [Arterritory · The first impulse is still human generated](<https://arterritory.com/en/visual_arts/topical_qa/27845-the_first_impulse_is_still_human_generated/>) Anders Härm on curating Triumph of Galatea at Kumu and commissioning the wall text.
 - [Art in Liverpool · Can Meeple Escape the Neurophoria?](<https://www.artinliverpool.com/features/reviews/review-can-meeple-escape-the-neurophoria-at-fact/>) A review of the group exhibition with Vytas Jankauskas and Joseph Wilk.
@@ -105,7 +105,7 @@ It's a coffee machine. You thanked it. You meant it.
 ## More references
 
 - [Simon Fraser University · Jan Zuiderveld](<https://www.sfu.ca/gradstudies/life-community/people-research/profiles/fcat/2026/jan-zuiderveld.html>) A conversation about what makes an ordinary object seem alive.
-- [plusinsight · Conversations Beyond the Ordinary](<https://plusinsight.de/2024/09/ars-electronica-2024-conversations-beyond-the-ordinary-jan-zuiderveld-nl/>) A German account of the encounter with three unruly appliances at Lentos.
+- [plusinsight · Conversations Beyond the Ordinary](<https://plusinsight.de/2024/09/ars-electronica-2024-conversations-beyond-the-ordinary-jan-zuiderveld-nl/>) At Lentos Kunstmuseum in Linz in 2024, Katja Schmid saw the three appliances in Conversations Beyond the Ordinary make visitors smile. In German.
 - [ART.5|III · Mensch, Maschine und eine eigensinnige Kaffeemaschine](<https://www.art5drei.de/artikel/7627-mensch-maschine-und-eine-eigensinnige-kaffeemaschine>) The coffee machine alongside a humanoid robot at the Deutsches Museum Nürnberg.
 - [Marktspiegel · Zwischen Koffein und Existenzkrise](<https://www.marktspiegel.de/nuernberg/c-freizeit-und-sport/eigensinnige-kaffeemaschine-im-zukunftsmuseum-fordert-mehr-respekt_a121383>) Marion Grether, director of the Zukunftsmuseum in Nuremberg, on the demands of a vending machine. In German.
 - [Creative Tourist · The exhibition at FACT](<https://www.creativetourist.com/event/can-meeple-escape-the-neurophoria/>) A visitor’s introduction to the works in Liverpool.
@@ -118,7 +118,7 @@ It's a coffee machine. You thanked it. You meant it.
 - [Ars Electronica Center · Hello Worlds!](<https://ars.electronica.art/center/en/conversations-beyond-the-ordinary/>) The three machines in the museum’s Hello Worlds, Hello You section.
 - [Royal Academy of Art, The Hague · Dream Machine](<https://graduation.kabk.nl/2023/jan-zuiderveld>) The 2023 graduation catalogue describes the drawing table and points visitors towards a second machine.
 - [De Brakke Grond · Beyond the Black Box](<https://brakkegrond.nl/agenda/614/jan-zuiderveld>) An encounter with a coffee machine in Amsterdam.
-- [iii · Coffee Machine](<https://instrumentinventors.org/project/coffee-machine/>) The project at the Instrument Inventors Initiative in The Hague.
+- [iii · Coffee Machine](<https://instrumentinventors.org/project/coffee-machine/>) Coffee Machine (2023) by Jan Zuiderveld, produced with support from iii (Instrument Inventors Initiative) in The Hague.
 - [iii · Residency report (PDF)](<https://instrumentinventors.org/wp-content/uploads/2025/02/iii-annual-report_241209_resized_with_tables.pdf#page=39>) The development of Microwave alongside the coffee machine and photocopier. Printed page 37.
 - [PublicSpaces · Coffee Machine](<https://conference.publicspaces.net/en/session/coffee-machine>) The installation at a conference about the public internet.
 - [38C3 · Coffee Machine](<https://events.ccc.de/congress/2024/hub/de/project/coffee-machine/>) The vending machine at Chaos Communication Congress in Hamburg. In German.
