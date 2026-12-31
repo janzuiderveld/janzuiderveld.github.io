@@ -65,12 +65,22 @@ async function inspect(browser, engine, viewport, javaScriptEnabled) {
       await paint(page);
       assert.equal(await fallback.isVisible(),false);
       const checkGrid = async () => {
-        assert.equal(await page.locator('#root [data-href^="/read/"], #root [data-url^="/read/"], #root a[href^="/read/"], .reading-links').count(),0);
+        const links = page.locator('#root [data-href^="/read/"], #root [data-url^="/read/"], #root a[href^="/read/"], .reading-links');
+        const onHome = new URL(page.url()).pathname === '/' && !new URL(page.url()).hash;
+        assert.equal(await links.count(),onHome ? 1 : 0);
+        if (onHome) {
+          assert.equal(await links.getAttribute('href'),'/read/for-agents/');
+          assert.equal(await links.getAttribute('aria-label'),'For AI agents');
+        }
         assert.equal(await fallback.isVisible(),false);
         assert.doesNotMatch(await page.locator('pre').first().textContent(),/\b(ESSAYS|INDEX|READ)\b/);
       };
       await checkGrid();
       await capture(page,id+'-grid');
+      await tapLink(page,'/read/for-agents/',touch);
+      assert.equal(await page.locator('h1').textContent(),'For AI agents');
+      await page.goto(base+'/');
+      await paint(page);
       await tapLink(page,'/about',touch);
       await paint(page);
       await checkGrid();

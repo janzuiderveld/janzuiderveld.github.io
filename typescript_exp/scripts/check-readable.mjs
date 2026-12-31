@@ -21,7 +21,8 @@ test('all editorial routes generate equivalent HTML and source Markdown', async 
   await writeFile(join(out, 'robots.txt'), 'User-agent: GPTBot\nDisallow: /\n');
   await writeFile(join(out, 'index.html'), await readFile(new URL('../index.html', import.meta.url), 'utf8'));
   const pages = await buildReadable(out);
-  assert.equal(pages.length, 35);
+  assert.equal(pages.length, 36);
+  assert.ok(pages.some(p => p.slug === 'for-agents' && p.indexable));
   assert.ok((await readFile(join(out, 'docs/Jan_Thesis_MMu.pdf'))).subarray(0,5).toString()==='%PDF-');
   assert.ok((await readFile(join(out, 'icon_small.png'))).length>0);
   const read = name => readFile(join(out, name), 'utf8');

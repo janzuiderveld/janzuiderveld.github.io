@@ -1,7 +1,8 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { CHAR_HEIGHT } from './constants';
 import NativeLinkTargets from './NativeLinkTargets';
+import AsciiArtGenerator from './AsciiArtGenerator';
 
 const href = 'mailto:studio@warana.xyz';
 const link = { textKey: 'bio', url: href, startX: 2, endX: 18, y: 92 };
@@ -14,6 +15,28 @@ const props = {
 };
 
 afterEach(() => { cleanup(); props.go.mockReset(); });
+
+it('can keep a single footer target alongside the existing animated links', async () => {
+  vi.useFakeTimers();
+  try {
+    const content = [
+      {text:'[ABOUT](/about)', x:0, y:25, centered:true},
+      {text:'[For AI agents](/read/for-agents/)', x:0, y:75, centered:true},
+    ];
+    const { container } = render(<AsciiArtGenerator textContent={content} disableLinks={false}
+      nativeLinkLabels={{ '/read/for-agents/':'For AI agents' }} />);
+    await act(async () => { await vi.advanceTimersByTimeAsync(100); });
+    expect(container.querySelector('pre')).not.toHaveAttribute('aria-hidden');
+    expect(container.querySelector('pre a[href="/about"]')).toBeInTheDocument();
+    expect(container.querySelectorAll('a[href="/read/for-agents/"]')).toHaveLength(1);
+    const footer = screen.getByRole('link', {name:'For AI agents'});
+    expect(footer.tabIndex).toBe(0);
+    expect(footer).toHaveAttribute('href','/read/for-agents/');
+    expect(container.querySelector('nav a[href="/about"]')).toBeNull();
+  } finally {
+    vi.useRealTimers();
+  }
+});
 
 it('keeps one focus target for each destination and brings offscreen links into view', () => {
   const ui = render(<NativeLinkTargets {...props} />);

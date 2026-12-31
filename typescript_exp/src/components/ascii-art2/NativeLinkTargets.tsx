@@ -4,6 +4,7 @@ import type { LinkPosition, TextPositionCacheResult } from './types';
 import { isSitePage, openLink } from '../../utils/siteAddresses';
 
 interface Props {
+  ariaLabel?: string;
   links: LinkPosition[];
   bounds: TextPositionCacheResult['bounds'];
   labels: Record<string, string>;
@@ -23,7 +24,7 @@ const openInPlace = (event: MouseEvent<HTMLAnchorElement>, url: string) => {
 
 // The animated grid paints the letters. Keep real anchors outside the frame
 // writer so a full word has one stable focus target as the background moves.
-export default function NativeLinkTargets({ links, bounds, labels, width, height, offset, max, go }: Props) {
+export default function NativeLinkTargets({ ariaLabel = 'About', links, bounds, labels, width, height, offset, max, go }: Props) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
@@ -43,7 +44,7 @@ export default function NativeLinkTargets({ links, bounds, labels, width, height
 
   const seen = new Set<string>();
   const ordered = [...links].sort((a,b) => a.y - b.y || a.startX - b.startX);
-  return <nav aria-label="About" className="ascii-native-links">
+  return <nav aria-label={ariaLabel} className="ascii-native-links">
     {ordered.map((link, index) => {
       const { url, startX, endX } = link;
       const first = !seen.has(url);

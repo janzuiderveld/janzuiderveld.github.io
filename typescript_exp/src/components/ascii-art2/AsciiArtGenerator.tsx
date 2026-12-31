@@ -703,7 +703,9 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
       !cursorState.whiteout?.active;
   }, [cursorRef, suppressTextCharacters]);
 
-  // Animation
+  // With animated links enabled, only the explicitly labelled URLs use a
+  // single native anchor. Other links keep their original grid behaviour.
+  const allNative = Boolean(nativeLinkLabels) && disableLinks;
   useAnimation(
     textRef,
     size,
@@ -716,7 +718,7 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
     pauseAnimation,
     undefined,
     shouldOverlayTextCharacters,
-    Boolean(nativeLinkLabels)
+    allNative || nativeLinkLabels
   );
 
   // Resize handling
@@ -971,7 +973,7 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
       )}
       
       <pre
-        aria-hidden={nativeLinkLabels ? true : undefined}
+        aria-hidden={allNative || undefined}
         ref={textRef}
         style={{
           position: 'absolute',
@@ -1043,7 +1045,9 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
       )}
       
       {nativeLinkLabels && <NativeLinkTargets
-        links={textPositionCache.links} bounds={textPositionCache.bounds}
+        ariaLabel={allNative ? 'About' : 'Footer'}
+        links={allNative ? textPositionCache.links : textPositionCache.links.filter(link => nativeLinkLabels[link.url])}
+        bounds={textPositionCache.bounds}
         labels={nativeLinkLabels} width={size.width || 0} height={size.height || 0}
         offset={scrollOffset} max={maxScroll} go={value => {
           scrollVelocity.current = 0;
@@ -1068,6 +1072,7 @@ const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
           }}
         >
           {linkPositions.map((link, index) => {
+            if (nativeLinkLabels?.[link.url]) return null;
             // Get fixed status from textPositionCache
             const isFixed = textPositionCache.bounds[link.textKey]?.fixed || false;
             

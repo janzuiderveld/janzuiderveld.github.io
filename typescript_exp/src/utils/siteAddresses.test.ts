@@ -78,7 +78,7 @@ describe('navigation', () => {
     expect(window.history.length).toBe(length + 1);
   });
 
-  it.each(['/docs/jzuiderveld_CV.pdf', '/read/', 'mailto:jan@warana.xyz', 'https://arxiv.org/abs/2601.20546', 'https://example.com/coffee'])('leaves %s to the browser', url => {
+  it.each(['/docs/jzuiderveld_CV.pdf', '/read/', '/read/for-agents/', 'mailto:jan@warana.xyz', 'https://arxiv.org/abs/2601.20546', 'https://example.com/coffee'])('leaves %s to the browser', url => {
     const router = vi.fn();
     const load = vi.fn();
     window.addEventListener('popstate', router);

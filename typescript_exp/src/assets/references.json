@@ -2,26 +2,28 @@
   "Conversations and criticism": [
     {
       "title": "Ars Electronica · When Machines Step Out of Line",
-      "note": "Museum educator Sonja Bailer describes the moments between confusion and laughter in front of three appliances.",
+      "note": "In a 2026 interview about Hello Worlds! at the Ars Electronica Center in Linz, museum educator Sonja Bailer describes a sequence she often sees as visitors try the three appliances in Conversations Beyond the Ordinary. Confusion gives way to surprise, then laughter.",
       "url": "https://ars.electronica.art/aeblog/en/2026/11/23/cutting-edge-when-machines-step-out-of-line/",
       "works": [
         "conversations-beyond-the-ordinary",
         "coffee-machine",
         "copy-machine",
         "microwave"
-      ]
+      ],
+      "key": "bailer"
     },
     {
       "title": "SIGN · Breathing Life into the Machine",
-      "note": "Martina Denegri and Jemin Kim discuss the camera, its dependence on visitors and what happens when it sees its own thought process.",
+      "note": "At the opening of Respirare at SIGN in Groningen in 2024, Martina Denegri and Jemin Kim watched someone wheel Jan Zuiderveld’s camera into the Cartesian Theatre. Its voice cracked, to the amusement of the crowd. SIGN calls this version Camera + Cartesian Theatre.",
       "url": "https://sign2.nl/websign/publicaties/breathing-life-into-the-machine-by-martina-denegri-and-jemin-kim/",
       "works": [
         "life-on"
-      ]
+      ],
+      "key": "sign"
     },
     {
       "title": "Arab News · The photocopier in Doha",
-      "note": "Hams Saleh asks Jan Zuiderveld why an image on a screen became more persuasive on a sheet of paper. The article calls the installation Machine-Aided Creativity.",
+      "note": "In a 2025 interview with Hams Saleh, Jan Zuiderveld explains why he chose a familiar photocopier over a screen. He wanted visitors to be able to start without instructions. He also recalls people sharing their prints at events. The article calls the Doha installation Machine-Aided Creativity.",
       "url": "https://www.arabnews.com/art-culture/jan-zuiderveld-blends-ai-and-creativity-in-interactive-installation-in-qatar-2589912",
       "works": [
         "copy-machine"
@@ -90,14 +92,33 @@
     },
     {
       "title": "plusinsight · Conversations Beyond the Ordinary",
-      "note": "A German account of the encounter with three unruly appliances at Lentos.",
+      "note": "At Lentos Kunstmuseum in Linz in 2024, Katja Schmid saw the three appliances in Conversations Beyond the Ordinary make visitors smile. In German.",
       "url": "https://plusinsight.de/2024/09/ars-electronica-2024-conversations-beyond-the-ordinary-jan-zuiderveld-nl/",
       "works": [
         "conversations-beyond-the-ordinary",
         "coffee-machine",
         "copy-machine",
         "microwave"
-      ]
+      ],
+      "key": "schmid"
+    },
+    {
+      "title": "Organised Sound · Machine Learning in Electromechanical Sound Art",
+      "note": "Fintan O’Hare asks what an appliance brings to an artwork by virtue of the job it already has. In Conversations Beyond the Ordinary, the coffee machine decides whether to do that job. See sections 3.7 and 4.1 (2026).",
+      "url": "https://www.cambridge.org/core/journals/organised-sound/article/machine-learning-in-electromechanical-sound-art/0038EC1098B248C27E65BBCC2A2DACA5",
+      "works": [
+        "conversations-beyond-the-ordinary"
+      ],
+      "key": "ohare"
+    },
+    {
+      "title": "Iperstoria · The Art of Generative Narrativity (PDF)",
+      "note": "Dejan Grba and Vladimir Todorović argue that Conversations Beyond the Ordinary reinforces the anthropomorphism it sets out to question. See pages 24–25 (2024).",
+      "url": "https://iperstoria.it/article/download/1543/1449#page=16",
+      "works": [
+        "conversations-beyond-the-ordinary"
+      ],
+      "key": "grba"
     },
     {
       "title": "ART.5|III · Mensch, Maschine und eine eigensinnige Kaffeemaschine",
@@ -222,7 +243,7 @@
     },
     {
       "title": "FACT · Coffee Machine",
-      "note": "The museum’s record of the 2023 installation and its production with support from iii.",
+      "note": "FACT credits Jan Zuiderveld as the artist behind Coffee Machine (2023) and iii for production support.",
       "featured": true,
       "url": "https://www.fact.co.uk/artwork/coffee-machine-2023",
       "works": [
@@ -304,7 +325,7 @@
     },
     {
       "title": "Ars Electronica · Conversations Beyond the Ordinary",
-      "note": "The break room at the 2024 festival in Linz.",
+      "note": "Jan Zuiderveld brought Coffee Machine, Copy Machine and Microwave together as Conversations Beyond the Ordinary at the 2024 festival in Linz.",
       "event": {
         "name": "Prix Ars Electronica Exhibition",
         "location": "Lentos Kunstmuseum, Linz, Austria",
@@ -542,7 +563,7 @@
     },
     {
       "title": "iii · Coffee Machine",
-      "note": "The project at the Instrument Inventors Initiative in The Hague.",
+      "note": "Coffee Machine (2023) by Jan Zuiderveld, produced with support from iii (Instrument Inventors Initiative) in The Hague.",
       "url": "https://instrumentinventors.org/project/coffee-machine/",
       "works": [
         "coffee-machine"
@@ -759,13 +780,20 @@
     },
     {
       "title": "European Digital Deal · Workshop materials (PDF)",
-      "note": "Jan Zuiderveld’s Artificial Physical Intelligence workshop on voices, sensors and language models. See printed pages 40 and 41.",
-      "url": "https://ars.electronica.art/eudigitaldeal/files/2025/12/publication_training-materials.pdf#page=41"
+      "note": "In his account for European Digital Deal, Jan Zuiderveld reports that 45 people attended his two-hour workshop Artificial Physical Intelligence at Ars Electronica in Linz in 2024. The group discussed how to connect language models to sensors, voices and hardware. See printed pages 40–41.",
+      "url": "https://ars.electronica.art/eudigitaldeal/files/2025/12/publication_training-materials.pdf#page=41",
+      "key": "linz"
     },
     {
       "title": "ShanghaiTech University · Beyond Silos 跨越界线",
-      "note": "The Future Sensing workshop at the School of Creativity and Art, 2025. In Chinese.",
+      "note": "ShanghaiTech University announced Jan Zuiderveld’s 2025 workshop with the AIDA Lab as Beyond Silos. Ars Electronica describes the workshop under the title Embodied LLMs. In Chinese.",
       "url": "https://www.shanghaitech.edu.cn/2025/0425/c14750a1110475/page.htm"
+    },
+    {
+      "title": "Ars Electronica · ArtScience Workshop Series",
+      "note": "At ShanghaiTech University in May 2025, students in the AIDA Lab built machines that gave language models a physical presence. Ars Electronica describes Jan Zuiderveld’s workshop as Embodied LLMs.",
+      "url": "https://ars.electronica.art/export/en/artscience-workshop-series-shanghai-tech-university/",
+      "key": "shanghai"
     },
     {
       "title": "ShanghaiTech University · Future Sensing 感知未来",
@@ -802,7 +830,7 @@
     },
     {
       "title": "Dutch Design Week · Over Intelligentie",
-      "note": "Jan Zuiderveld on artificial intelligence in Waag Futurelab’s programme in Eindhoven, 26 October 2023. In Dutch.",
+      "note": "Waag Futurelab lists Jan Zuiderveld as the speaker on artificial intelligence at Dutch Design Week in Eindhoven on 26 October 2023. In Dutch.",
       "url": "https://ddw.nl/nl/programma/archief/2023/over-intelligentie",
       "presentations": [
         {
@@ -813,7 +841,8 @@
           "year": "2023",
           "title": "Artificial Intelligence - Beyond the Doomsday Scenarios, Back to Reality"
         }
-      ]
+      ],
+      "key": "waag"
     }
   ]
 }

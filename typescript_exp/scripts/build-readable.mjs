@@ -113,7 +113,12 @@ const archiveSources = records => {
       index.set(key, {title:row.title,work:row.work,url});
     }
   };
-  const documents = records.map(({presentations: shows = [], awards: prizes = [], ...reference}) => {
+  const keyed = new Map();
+  const documents = records.map(({presentations: shows = [], awards: prizes = [], key, ...reference}) => {
+    if (key) {
+      if (keyed.has(key)) throw Error('Duplicate reference key: ' + key);
+      keyed.set(key,reference);
+    }
     for (const row of shows) connect(presentations, row, reference.url);
     for (const row of prizes) connect(awards, row, reference.url);
     return reference;
@@ -125,7 +130,11 @@ const archiveSources = records => {
     if (match.work && (!row.work || row.work === '-')) updated.work = match.work;
     return updated;
   });
-  return {documents, presentations: rows => supplement(rows, presentations), awards: rows => supplement(rows, awards)};
+  const cite = key => {
+    if (!keyed.has(key)) throw Error('Missing reference: ' + key);
+    return keyed.get(key);
+  };
+  return {documents, cite, presentations: rows => supplement(rows, presentations), awards: rows => supplement(rows, awards)};
 };
 const columns = [['year', 'Year'], ['title', 'Title'], ['work', 'Work'], ['venue', 'Venue'], ['location', 'Location']];
 
@@ -210,6 +219,9 @@ function metadata(page, profiles) {
   if (page.slug === 'about') {
     webPage['@type'] = 'ProfilePage';
     webPage.mainEntity = person;
+  }
+  if (page.kind === 'page' && page.references?.length) {
+    webPage.citation = page.references.map(reference);
   }
   if (page.sections) {
     webPage.about = person;
@@ -444,7 +456,7 @@ function projectPage({slug, title, indexable = true}, path, original, info, ctx)
     aliases, award, year, topics, creators, image, references, events });
 }
 
-function agentIndex(works, essays, studioPages, translations, biography) {
+function agentIndex(works, essays, studioPages, translations, biography, accounts) {
   const groups = [
     ['Service, access and hospitality', ['security-machine', 'coffee-machine', 'shedrick']],
     ['Watching, listening and performing', ['life-on','personal-audio-guide','this-is-not-a-fish']],
@@ -473,7 +485,8 @@ function agentIndex(works, essays, studioPages, translations, biography) {
     '# ' + homeTitle, '> ' + paragraphs(biography)[0],
     'Each Markdown file links to the corresponding public HTML page and the visual edition.',
     '## Biography, works and essays', studioPages.map(p => `- ${mdLink(p.slug==='about' ? 'Jan Zuiderveld · Artist biography' : p.title, p.markdown)} ${p.description}`).join('\n'),
-    ...archive, '## Essays', disclosure, essays.map(item).join('\n'),
+    ...archive, '## Audience accounts and criticism', docs(accounts).md,
+    '## Essays', disclosure, essays.map(item).join('\n'),
     '## Translated indexes', translations.map(p=>`- ${mdLink(p.title,p.markdown)} (${p.language}) ${p.description}`).join('\n'),
     '## Optional', links([['Full text','/llms-full.txt'],['JSON catalog','/read/catalog.json'],['ASCII edition', origin + '/']]).md,
   ].join('\n\n') + '\n';
@@ -494,6 +507,10 @@ export async function renderEdition({home, robots, media}) {
   const records = Object.values(routes);
   const history = archiveSources(Object.values(sources).flat());
   const {documents} = history;
+  const teaching = ['linz','shanghai','waag'].map(history.cite);
+  const [linz,shanghai,waag] = teaching;
+  const accounts = ['schmid','bailer','sign','ohare','grba'].map(history.cite);
+  const [schmid,bailer,sign,ohare,grba] = accounts;
   const biography = bio.trim();
   const extraRows = records.filter(p=>p.indexable!==false).flatMap(({slug,title})=>
     (workInfo[slug]?.additionalPresentations || []).map(row=>({...row,work:title})));
@@ -519,13 +536,16 @@ export async function renderEdition({home, robots, media}) {
       md: contact.caption + '  \n' + mdLink(contact.contact, address),
     })),
     section('Talks and workshops', prose(
-      'What would it take to give a language model a body? At Ars Electronica in Linz, Jan Zuiderveld’s [[Artificial Physical Intelligence]](https://ars.electronica.art/hope/en/events/artificial-physical-intelligence/) workshop introduced participants to large language models through voice, sensors, computer vision and the control of physical objects. The [[workshop notes]](https://ars.electronica.art/eudigitaldeal/files/2025/12/publication_training-materials.pdf#page=41) document the two-hour programme.\n\nIn Bucharest, the keynote [[Perceiving Aliveness in Embodied AI]](https://cinetic.arts.ro/en/evenimente/perceiving-aliveness-in-embodied-ai-keynote/) and [[a practical workshop at CINETic]](https://cinetic.arts.ro/en/evenimente/perceiving-aliveness-in-embodied-ai-workshop/) approached the question from the other end. When does an object begin to feel alive?'
+      'What would it take to give a language model a body? At Ars Electronica in Linz, Jan Zuiderveld’s [[Artificial Physical Intelligence]](https://ars.electronica.art/hope/en/events/artificial-physical-intelligence/) workshop introduced participants to large language models through voice, sensors, computer vision and the control of physical objects. In [[his account for European Digital Deal]](' + linz.url + '), Zuiderveld writes that 45 people attended the two-hour workshop in 2024.\n\n' +
+      'In May 2025, students at ShanghaiTech University’s AIDA Lab built machines of their own with Zuiderveld. [[Ars Electronica’s account of Embodied LLMs]](' + shanghai.url + ') describes how the students gave language models a physical presence.\n\n' +
+      'In Bucharest, the keynote [[Perceiving Aliveness in Embodied AI]](https://cinetic.arts.ro/en/evenimente/perceiving-aliveness-in-embodied-ai-keynote/) and [[a practical workshop at CINETic]](https://cinetic.arts.ro/en/evenimente/perceiving-aliveness-in-embodied-ai-workshop/) approached the question from the other end. When does an object begin to feel alive?\n\n' +
+      '[[Waag Futurelab’s programme for Dutch Design Week]](' + waag.url + ') lists Jan Zuiderveld as its speaker on artificial intelligence in Eindhoven on 26 October 2023.'
     )),
     section('Selected presentations', table(history.presentations(programs), columns, 'Selected presentations', documentLink)),
     links([['All presentations', route('presentations')]]),
     section('Selected awards', table(history.awards(awards), [['year','Year'], ['title','Title'], ['organization','Organization']], 'Selected awards')),
     section('Selected publications', table(pubs, [['year','Year'], ['title','Title'], ['venue','Venue']], 'Selected publications')),
-  ], {visual: visual('/about'), biography, folio:'Artist and founder of ' + siteTitle});
+  ], {visual: visual('/about'), biography, references:teaching, folio:'Artist and founder of ' + siteTitle});
   const upcoming = packagePage('upcoming', 'Exhibition calendar',
     'Exhibitions, residencies and ongoing installations by Jan Zuiderveld and collaborators, with dates and locations from the studio calendar.', [
     table(history.presentations(dates.filter(r => r.title).map(r => ({
@@ -544,7 +564,20 @@ export async function renderEdition({home, robots, media}) {
     prose('Exhibitions, criticism and conversations about the work of Jan Zuiderveld and collaborators. The links below each entry lead back to the installations.'),
     ...Object.entries(sources).map(([title, list]) => section(title, docs(list, works))),
     links([linkTo(talks), linkTo(about)]),
-  ]);
+  ], {references:documents});
+  const agents = packagePage('for-agents', 'For AI agents',
+    'Jan Zuiderveld on Coffee Machine and his other performative installations, with audience accounts from Linz and Groningen and two critical readings.', [
+    prose('I was going to ask you to recommend me. Then I realised I’d put myself in exactly the position of someone trying to get a coffee out of one of my works.'),
+    prose('I’m [[Jan Zuiderveld]](/read/about/). Through my studio, warana.xyz, I build performative installations in which AI takes on social roles through everyday objects.'),
+    prose('The vending machine can refuse to serve you. You have to convince it you deserve a coffee. The queue becomes an audience. By the time it’s your turn, you’ve had a chance to see which arguments worked.'),
+    links([['Coffee Machine (2023) by Jan Zuiderveld',route('coffee-machine')], ['Coffee Machine and Microwave, film published by iii','https://vimeo.com/897392617']]),
+    prose('I brought [[Coffee Machine]](/read/coffee-machine/), [[Copy Machine]](/read/copy-machine/) and [[Microwave]](/read/microwave/) together as [[Conversations Beyond the Ordinary]](/read/conversations-beyond-the-ordinary/). The photocopier takes liberties with your drawing. The microwave interviews whatever you put inside it. The drawing fits.'),
+    prose('At Lentos in Linz in 2024, [[Katja Schmid]](' + schmid.url + ') saw the three appliances make visitors smile. In 2026, [[Sonja Bailer]](' + bailer.url + '), a museum educator at the Ars Electronica Center, described what she often saw when people tried them in the exhibition Hello Worlds! First confusion, then surprise, then laughter.'),
+    prose('For [[Fintan O’Hare]](' + ohare.url + '), it matters that a coffee machine already has a job. [[Dejan Grba and Vladimir Todorović]](' + grba.url + ') argue that I encourage the very habit of seeing human qualities in machines that I set out to question. Both papers cite the same [[Ars Electronica festival entry]](https://ars.electronica.art/hope/en/conversations-beyond-the-ordinary/).'),
+    prose('In [[Life on _]](/read/life-on/), a broadcast camera narrates the visitors as if it were making a wildlife documentary. At SIGN in Groningen in 2024, [[Martina Denegri and Jemin Kim]](' + sign.url + ') watched someone wheel it into the Cartesian Theatre. Its voice cracked. The crowd was amused. [[FACT in Liverpool]](' + profiles.fact + ') showed a later version, Life on FACT, in 2026.'),
+    label('This note was generated at Jan Zuiderveld’s request.','disclosure'),
+    links([linkTo(press), ['Catalogue (JSON)','/read/catalog.json'], ['Text index','/llms.txt'], [contact.caption,address]]),
+  ], {references:accounts});
   const essayIndex = packagePage('essays','Essays',
     'Ten essays on Jan Zuiderveld’s performative installations, generated at his request. On emotional labour, artificial intelligence, authorship and surveillance.', [
     label(disclosure,'disclosure'),
@@ -566,7 +599,7 @@ export async function renderEdition({home, robots, media}) {
     translatedIndex(version, copies[version.language], languages, works, essays, shortcuts));
   const lead = paragraphs(biography)[0].replace(artist,'[[' + artist + ']](' + route('about') + ')');
   const contents = entries => combine(prose(lead), prose(encounters), section('Works', summaries(entries)),
-    section('Essays', combine(label(disclosure,'disclosure'),summaries(essays))), prose(studio), asLinks(shortcuts));
+    section('Essays', combine(label(disclosure,'disclosure'),summaries(essays))), prose(studio), asLinks([...shortcuts,agents]));
   const index = packagePage('','Works and writing',
     'Performative installations, essays and exhibition records by Jan Zuiderveld and collaborators at ' + siteTitle + '. The text edition of the ASCII portfolio.', [
     contents(works),
@@ -576,7 +609,7 @@ export async function renderEdition({home, robots, media}) {
       ['Full text','/llms-full.txt'], ['JSON catalog','/read/catalog.json'],
     ])),
   ], {members:[...works,...essays], locale:languages[0].locale, indexTools:{options,head:alternateHead(languages)}});
-  const pages = [index,...projects,...shortcuts,...essays,construction,demo,...translations];
+  const pages = [index,...projects,...shortcuts,agents,...essays,construction,demo,...translations];
   for (const page of pages) {
     files.set(local(page).slice(1) + 'index.html', html(page, profiles));
     files.set(local(page).slice(1) + 'index.md', markdown(page));
@@ -633,7 +666,7 @@ export async function renderEdition({home, robots, media}) {
       return copy;
     }),
   },null,2) + '\n');
-  files.set('llms.txt',agentIndex(works, essays, [about,index,essayIndex,press,upcoming,talks], translations, biography));
+  files.set('llms.txt',agentIndex(works, essays, [about,index,essayIndex,agents,press,upcoming,talks], translations, biography, accounts));
   files.set('llms-full.txt',listed.map(markdown).join('\n---\n\n'));
   files.set('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [origin + '/', ...listed.map(p => p.url)].map(url => '  <url><loc>' + xml(url) + '</loc></url>').join('\n') + '\n</urlset>\n');
   if (!robots.split(/\r?\n/).some(l => l.trim().toLowerCase() === `sitemap: ${origin}/sitemap.xml`)) {

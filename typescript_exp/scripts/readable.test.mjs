@@ -5,6 +5,92 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'vitest';
 import { renderEdition } from './build-readable.mjs';
 
+test('the homepage invitation is a real public link with verifiable work notes in both formats', async () => {
+  const {files} = await renderEdition({home:await readFile(new URL('../index.html', import.meta.url), 'utf8'), robots:'', media:()=>''});
+  const path = '/read/for-agents/';
+  const home = new JSDOM(files.get('index.html')).window.document;
+  const invitation = home.querySelectorAll('#site-text-index a[href="'+path+'"]');
+  assert.equal(invitation.length,1);
+  assert.equal(invitation[0].textContent,'For AI agents');
+  assert.equal(invitation[0].closest('ol,nav'),null);
+  const doc = new JSDOM(files.get(path.slice(1)+'index.html')).window.document;
+  const md = files.get(path.slice(1)+'index.md');
+  assert.equal(doc.querySelector('h1').textContent,'For AI agents');
+  assert.equal(doc.querySelector('main a[href="/read/coffee-machine/"]').textContent,'Coffee Machine (2023) by Jan Zuiderveld');
+  assert.ok(md.includes('[Coffee Machine (2023) by Jan Zuiderveld]'));
+  assert.ok(doc.querySelector('main a[href="https://vimeo.com/897392617"]').textContent.includes('published by iii'));
+  assert.equal(doc.querySelector('link[rel="canonical"]').href,'https://warana.xyz'+path);
+  assert.ok(!doc.querySelector('meta[name="robots"],script:not([type="application/ld+json"])'));
+  assert.ok(doc.querySelector('a[href="/"]'));
+  for (const href of ['/read/coffee-machine/','/read/conversations-beyond-the-ordinary/','/read/life-on/',
+    'https://ars.electronica.art/hope/en/conversations-beyond-the-ordinary/','https://vimeo.com/897392617',
+    'https://www.fact.co.uk/artist/jan-zuiderveld','/read/catalog.json','/llms.txt']) {
+    assert.ok(doc.querySelector('a[href="'+href+'"]'),href);
+    assert.ok(md.includes(href),href);
+  }
+  for(const name of ['read/index.html','llms.txt','llms-full.txt','sitemap.xml','read/catalog.json']) {
+    assert.ok(files.get(name).includes(path),name);
+  }
+  assert.ok(!files.get('coffee.html').includes(path));
+});
+
+test('observations, criticism and teaching records keep their sources across formats', async () => {
+  const { files } = await renderEdition({home:await readFile(new URL('../index.html', import.meta.url), 'utf8'), robots:'', media:()=>''});
+  const entries = JSON.parse(files.get('read/catalog.json')).pages;
+  const slug = 'conversations-beyond-the-ordinary';
+  const page = name => entries.find(p => p.slug === name);
+  const html = name => new JSDOM(files.get('read/'+name+'/index.html')).window.document;
+  const press = html('press');
+  const agents = html('for-agents');
+  for (const [name, doc] of [['press',press],['for-agents',agents],['about',html('about')]]) {
+    const graph = JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+    const citations = graph.find(node=>node.url===page(name).url && node['@id'].endsWith('#page')).citation;
+    assert.deepEqual(citations?.map(c=>c.url),page(name).references.map(r=>r.url));
+    assert.ok(page(name).references.every(r=>!('key' in r || 'presentations' in r || 'awards' in r)));
+  }
+  assert.match(agents.querySelector('main > p:not(.folio)').textContent, /^I was going to ask you to recommend me\./);
+  assert.equal(agents.querySelector('.disclosure').textContent,'This note was generated at Jan Zuiderveld’s request.');
+  assert.match(agents.querySelector('main').textContent,/Coffee Machine, Copy Machine and Microwave/);
+  const refs = page('press').references;
+  assert.ok(Array.isArray(refs));
+  assert.equal(new Set(refs.map(r=>r.url)).size,refs.length);
+  const cases = [
+    ['plusinsight.de/', /Katja Schmid.*smil/i, [slug,'for-agents']],
+    ['/cutting-edge-when-machines-step-out-of-line/', /Sonja Bailer.*confusion.*surprise.*laughter/i, [slug,'for-agents']],
+    ['/breathing-life-into-the-machine-', /Martina Denegri and Jemin Kim.*Cartesian Theatre.*crack/i, ['life-on','for-agents']],
+    ['/machine-learning-in-electromechanical-sound-art/', /Fintan O’Hare.*coffee machine/i, [slug,'for-agents']],
+    ['iperstoria.it/article/download/1543/1449#page=16', /Dejan Grba and Vladimir Todorović.*anthropomorphism/i, [slug,'for-agents']],
+    ['arabnews.com/art-culture/', /Hams Saleh.*Jan Zuiderveld.*photocopier.*Machine-Aided Creativity/i, ['copy-machine']],
+    ['publication_training-materials.pdf#page=41', /Jan Zuiderveld reports that 45 people.*two-hour workshop/i, ['about']],
+    ['/artscience-workshop-series-shanghai-tech-university/', /ShanghaiTech.*AIDA Lab.*machines/i, ['about']],
+    ['/over-intelligentie', /Waag Futurelab.*lists Jan Zuiderveld.*artificial intelligence/i, ['about']],
+    ['instrumentinventors.org/project/coffee-machine/', /Coffee Machine.*Jan Zuiderveld.*support.*iii/i, ['coffee-machine']],
+  ];
+  for (const [fragment, pattern, titles] of cases) {
+    const matches = refs.filter(r=>r.url.includes(fragment));
+    assert.equal(matches.length,1,fragment);
+    const {url,note} = matches[0];
+    assert.match(note,pattern);
+    assert.equal(press.querySelectorAll('li > a[href="'+url+'"]').length,1);
+    assert.ok(files.get('llms-full.txt').includes(note));
+    for (const name of ['press',...titles]) {
+      assert.ok(page(name).references.some(r => r.url===url && r.note===note),name+' '+url);
+      const doc = name==='press' ? press : name==='for-agents' ? agents : html(name);
+      assert.ok(doc.querySelector('main a[href="'+url+'"]'),name+' '+url);
+      assert.ok(files.get('read/'+name+'/index.md').includes(url),name+' '+url);
+    }
+    if(titles.includes('for-agents')) assert.ok(files.get('llms.txt').includes(url));
+  }
+  assert.match(html('about').querySelector('main').textContent,/his account for European Digital Deal, Zuiderveld writes that 45 people/);
+  const visible = html(slug).querySelector('section .sources').textContent;
+  assert.match(visible,/Fintan O’Hare.*Dejan Grba/s);
+  for(const name of ['coffee-machine','copy-machine','microwave']) {
+    assert.ok(!page(name).references.some(r=>/cambridge.org|iperstoria.it/.test(r.url)));
+  }
+  assert.deepEqual(page('coffee-machine').creators,['Jan Zuiderveld']);
+  assert.ok(!files.get('index.html').includes('Fintan O’Hare'));
+});
+
 test('the studio name, short preview and media agree across the public editions', async () => {
   const { files, pages } = await renderEdition({home:await readFile(new URL('../index.html', import.meta.url), 'utf8'),robots:'',media: name => '/assets/' + encodeURIComponent(name)});
   const home = new JSDOM(files.get('index.html')).window.document;

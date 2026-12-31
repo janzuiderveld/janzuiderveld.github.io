@@ -330,7 +330,8 @@ export const renderFrameToPreElement = (
 const BOLD_ITALIC = '<span style="font-weight:bold; font-style:italic; text-shadow: 0px 0px 1px #000;">$</span>';
 const BOLD = '<span style="font-weight:bold; text-shadow: 0px 0px 1px #000;">$</span>';
 const ITALIC = '<span style="font-style:italic;">$</span>';
-const NATIVE_LINK = '<span class="ascii-link native-link-letter">$</span>';
+const NATIVE_LINK = '<span class="ascii-link native-link-letter" aria-hidden="true">$</span>';
+type NativeLinks = boolean | Record<string, string>;
 const linkTemplate = (url: string) => (
   `<a href="${url}" style="color:rgb(63, 52, 219); text-decoration: underline; cursor: pointer;" data-link-url="${url}" class="ascii-link" target="_blank" onclick="window.open('${url}', '_blank')">$</a>`
 );
@@ -372,7 +373,7 @@ const buildTextLayer = (
   text: TextPositionCacheResult,
   { rows, cols }: CharacterGrid,
   scrolledRow: number,
-  nativeLinkTargets: boolean
+  nativeLinkTargets: NativeLinks
 ): TextLayer => {
   const styleMap = new Map<number, string>();
   const characters: TextLayer['characters'] = [];
@@ -382,7 +383,8 @@ const buildTextLayer = (
     if (y < 0 || y >= rows) {
       continue;
     }
-    const template = nativeLinkTargets ? NATIVE_LINK : linkTemplate(link.url);
+    const native = nativeLinkTargets === true || (nativeLinkTargets && nativeLinkTargets[link.url]);
+    const template = native ? NATIVE_LINK : linkTemplate(link.url);
     for (let x = Math.max(0, link.startX); x <= link.endX && x < cols; x++) {
       styleMap.set(y * cols + x, template);
     }
@@ -455,7 +457,7 @@ export const useAnimation = (
   isPaused: boolean = false,
   setLinkClicked?: React.Dispatch<React.SetStateAction<string | null>>,
   shouldOverlayTextCharacters: () => boolean = () => true,
-  nativeLinkTargets = false
+  nativeLinkTargets: NativeLinks = false
 ) => {
   const nextFrameTimeRef = useRef<number>(0);
 
