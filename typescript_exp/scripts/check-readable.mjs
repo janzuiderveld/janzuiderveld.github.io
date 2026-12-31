@@ -79,7 +79,10 @@ test('all editorial routes generate equivalent HTML and source Markdown', async 
     assert.ok(markdown.endsWith(prefix + 'index.md'));
     assert.equal(sitemap.includes(url + '</loc>'), indexable);
     assert.ok(html.includes(`property="og:url" content="${url}"`));
-    if (slug && indexable) assert.ok(fallback.includes(`href="/${prefix}"`), `Homepage lacks ${prefix}`);
+    if (slug === 'for-agents') {
+      assert.ok(home.split('</head>')[0].includes(`rel="describedby" type="text/html" href="${url}"`));
+      assert.ok(!fallback.includes(prefix));
+    } else if (slug && indexable) assert.ok(fallback.includes(`href="/${prefix}"`), `Homepage lacks ${prefix}`);
     if (slug && !indexable) assert.ok(!fallback.includes(`href="/${prefix}"`));
     if (slug) assert.ok(index.includes(`href="/${prefix}"`));
   }

@@ -61,26 +61,21 @@ async function inspect(browser, engine, viewport, javaScriptEnabled) {
   try {
     await page.goto(base+'/',{waitUntil:'load'});
     const fallback = page.locator('#site-text-index');
+    const note = '/read/for-agents/';
+    assert.equal(await page.locator('head link[rel="describedby"]').getAttribute('href'),'https://warana.xyz'+note);
+    assert.equal(await page.locator('body a[href*="'+note+'"], body [data-href*="'+note+'"]').count(),0);
+    assert.doesNotMatch(await fallback.textContent(),/For AI agents/i);
     if(javaScriptEnabled){
       await paint(page);
       assert.equal(await fallback.isVisible(),false);
       const checkGrid = async () => {
         const links = page.locator('#root [data-href^="/read/"], #root [data-url^="/read/"], #root a[href^="/read/"], .reading-links');
-        const onHome = new URL(page.url()).pathname === '/' && !new URL(page.url()).hash;
-        assert.equal(await links.count(),onHome ? 1 : 0);
-        if (onHome) {
-          assert.equal(await links.getAttribute('href'),'/read/for-agents/');
-          assert.equal(await links.getAttribute('aria-label'),'For AI agents');
-        }
+        assert.equal(await links.count(),0);
         assert.equal(await fallback.isVisible(),false);
         assert.doesNotMatch(await page.locator('pre').first().textContent(),/\b(ESSAYS|INDEX|READ)\b/);
       };
       await checkGrid();
       await capture(page,id+'-grid');
-      await tapLink(page,'/read/for-agents/',touch);
-      assert.equal(await page.locator('h1').textContent(),'For AI agents');
-      await page.goto(base+'/');
-      await paint(page);
       await tapLink(page,'/about',touch);
       await paint(page);
       await checkGrid();
@@ -172,6 +167,10 @@ async function inspect(browser, engine, viewport, javaScriptEnabled) {
       await fallback.locator('a[href="/read/essays/"]').click();
       await page.waitForURL(base+'/read/essays/');
     }
+    await page.goto(base+'/read/');
+    await page.getByRole('link',{name:'For AI agents',exact:true}).click();
+    await page.waitForURL(base+note);
+    assert.equal(await page.locator('h1').textContent(),'For AI agents');
     await page.goto(base+'/read/essays/');
     assert.equal(await page.locator('ol a').count(),10);
     await capture(page,id+'-essays');

@@ -102,8 +102,6 @@ const WORKS_HEADING = '==Works==';
 // Leaves a single row of ASCII between the clouds around the upcoming list and the works.
 const UPCOMING_TO_WORKS_OFFSET_Y = BLOB_REACH_ROWS * 2 + 2 - BLOB_PADDING;
 const WORKS_HEADING_TO_FIRST_WORK_ROWS = 4;
-const AGENT_URL = '/read/for-agents/';
-const FOOTER_LINKS = { [AGENT_URL]: 'For AI agents' };
 
 const getStableScatterOffset = (key: string) => {
   let hash = 0;
@@ -387,13 +385,7 @@ function HomePage({ compatibilityOverlayActive = false }: HomePageProps) {
               isTitle: false,
               useSmallFont: true
             };
-          }),
-          {
-            name: 'agents', text: `[${FOOTER_LINKS[AGENT_URL]}](${AGENT_URL})`,
-            x: 0, y: 0, centered: true, alignment: 'center',
-            anchorTo: works[works.length - 1].name, anchorPoint: 'bottomCenter',
-            anchorOffsetY: BLOB_REACH_ROWS * 2 + 3 - BLOB_PADDING
-          }
+          })
         ];
 
         const applyTextItems = () => {
@@ -453,8 +445,6 @@ function HomePage({ compatibilityOverlayActive = false }: HomePageProps) {
         // Pass the dynamically generated textContent
         <AsciiArtGenerator
           textContent={textContent}
-          nativeLinkLabels={FOOTER_LINKS}
-          disableLinks={false}
           mobileScale={mobileScale}
           initialScrollOffset={initialScrollOffset ?? undefined}
           onLayoutChange={handleLayoutChange}

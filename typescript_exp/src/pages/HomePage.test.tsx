@@ -2,7 +2,7 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import HomePage from './HomePage';
-import { BLOB_PADDING, BLOB_REACH_ROWS } from '../components/ascii-art2/constants';
+import { BLOB_PADDING } from '../components/ascii-art2/constants';
 import { buildPlane } from '../components/ascii-art2/hooks/useBlobCache';
 import type { AsciiLayoutInfo } from '../components/ascii-art2/types';
 
@@ -78,7 +78,7 @@ describe('HomePage', () => {
 
     const menu = lastCall.textContent?.find(item => item.name === 'about')?.text;
     expect(menu).toBe('–   [ABOUT](/about)   –');
-    expect(lastCall.textContent?.slice(0, -1).some(item => item.text?.includes('/read/'))).toBe(false);
+    expect(lastCall.textContent?.some(item => item.text?.includes('/read/'))).toBe(false);
     expect(lastCall.textContent?.map(item => item.text).join(' ')).not.toMatch(/commissions/i);
     const workItems = (lastCall.textContent ?? []).filter(item => item.name?.startsWith('work-'));
 
@@ -111,18 +111,12 @@ describe('HomePage', () => {
     ]);
   });
 
-  it('places a single invitation below the final work with two clear rows between the clouds', async () => {
+  it('ends at the final work without a focusable agent link or an extra row', async () => {
     render(<HomePage />);
     await act(async () => { await vi.advanceTimersByTimeAsync(200); });
-    const { textContent, nativeLinkLabels, disableLinks } = asciiArtGeneratorSpy.mock.calls.at(-1)![0];
-    expect(textContent.at(-2).name).toBe('work-lasers');
-    expect(textContent.at(-1)).toMatchObject({
-      text: '[For AI agents](/read/for-agents/)', centered: true, x: 0,
-      anchorTo: 'work-lasers', anchorPoint: 'bottomCenter',
-      anchorOffsetY: 2 * BLOB_REACH_ROWS + 3 - BLOB_PADDING
-    });
-    expect(nativeLinkLabels).toEqual({ '/read/for-agents/': 'For AI agents' });
-    expect(disableLinks).toBe(false);
+    const { textContent, nativeLinkLabels } = asciiArtGeneratorSpy.mock.calls.at(-1)![0];
+    expect(textContent.at(-1).name).toBe('work-lasers');
+    expect(nativeLinkLabels?.['/read/for-agents/']).toBeUndefined();
   });
 
   it('heads the works with a centred title in the style of the upcoming list', async () => {

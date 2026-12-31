@@ -5,14 +5,22 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'vitest';
 import { renderEdition } from './build-readable.mjs';
 
-test('the homepage invitation is a real public link with verifiable work notes in both formats', async () => {
+test('Home describes the agent note in its head only and the reading index links to it', async () => {
   const {files} = await renderEdition({home:await readFile(new URL('../index.html', import.meta.url), 'utf8'), robots:'', media:()=>''});
   const path = '/read/for-agents/';
   const home = new JSDOM(files.get('index.html')).window.document;
-  const invitation = home.querySelectorAll('#site-text-index a[href="'+path+'"]');
-  assert.equal(invitation.length,1);
-  assert.equal(invitation[0].textContent,'For AI agents');
-  assert.equal(invitation[0].closest('ol,nav'),null);
+  const url = 'https://warana.xyz'+path;
+  assert.doesNotMatch(home.body.innerHTML,/for-agents|For AI agents/i);
+  const links = home.head.querySelectorAll('link[rel="describedby"][type="text/html"]');
+  assert.equal(links.length,1);
+  assert.equal(links[0].href,url);
+  assert.equal(links[0].title,'For AI agents');
+  const graph = JSON.parse(home.head.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+  const root = graph.find(node=>node['@id']==='https://warana.xyz/#page');
+  assert.deepEqual(root.hasPart.filter(p=>p.url===url).map(p=>p.name),['For AI agents']);
+  const index = new JSDOM(files.get('read/index.html')).window.document;
+  assert.equal(index.querySelector('main a[href="'+path+'"]')?.textContent,'For AI agents');
+  assert.ok(files.get('read/index.md').includes(url));
   const doc = new JSDOM(files.get(path.slice(1)+'index.html')).window.document;
   const md = files.get(path.slice(1)+'index.md');
   assert.equal(doc.querySelector('h1').textContent,'For AI agents');

@@ -598,11 +598,11 @@ export async function renderEdition({home, robots, media}) {
   const translations = languages.slice(1).map(version =>
     translatedIndex(version, copies[version.language], languages, works, essays, shortcuts));
   const lead = paragraphs(biography)[0].replace(artist,'[[' + artist + ']](' + route('about') + ')');
-  const contents = entries => combine(prose(lead), prose(encounters), section('Works', summaries(entries)),
-    section('Essays', combine(label(disclosure,'disclosure'),summaries(essays))), prose(studio), asLinks([...shortcuts,agents]));
+  const contents = (entries, destinations) => combine(prose(lead), prose(encounters), section('Works', summaries(entries)),
+    section('Essays', combine(label(disclosure,'disclosure'),summaries(essays))), prose(studio), asLinks(destinations));
   const index = packagePage('','Works and writing',
     'Performative installations, essays and exhibition records by Jan Zuiderveld and collaborators at ' + siteTitle + '. The text edition of the ASCII portfolio.', [
-    contents(works),
+    contents(works,[...shortcuts,agents]),
     folded('Other pages and formats',links([
       ...[...projects.filter(p => !p.indexable),construction,demo].map(linkTo),
       ...pdfEditions.map(({label,text}) => [label, base + text]),
@@ -626,10 +626,11 @@ export async function renderEdition({home, robots, media}) {
       return source.replace(placeholder, () => start + '\n' + content + '\n' + end);
     };
     const homePage = {url:origin+'/',title:homeTitle,members:[...homeWorks,...essays],
-      biography, sections:[about,index,essayIndex,press,talks,upcoming],
+      biography, sections:[about,index,essayIndex,press,talks,upcoming,agents],
       description: home.match(/<meta name="description" content="([^"]+)"/)?.[1] || index.description};
-    const head = insert(home,'WARANA_METADATA',metadata(homePage, profiles));
-    files.set('index.html',insert(head,'WARANA_PUBLIC_WORK_LINKS',options.html+'\n'+contents(homeWorks).html));
+    const agentLink = `<link rel="describedby" type="text/html" href="${xml(agents.url)}" title="${xml(agents.title)}">`;
+    const head = insert(home,'WARANA_METADATA',metadata(homePage, profiles)+'\n'+agentLink);
+    files.set('index.html',insert(head,'WARANA_PUBLIC_WORK_LINKS',options.html+'\n'+contents(homeWorks,shortcuts).html));
     // Pages can only answer an address that has a file. '/coffee' reads coffee.html, '/coffee/' the folder.
     const shell = path => {
       const page = pages.find(p => p.visual === visual(path));
